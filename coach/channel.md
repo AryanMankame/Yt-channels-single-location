@@ -146,3 +146,15 @@ One umbrella format: "a surprising fact about YOUR life → the hidden physics b
 8. How did a student explain the stock market 5 years before Einstein explained atoms? [#7]
 9. Why has your zodiac sign shifted? (Earth wobbles) [#16] First belief test: astronomy facts, respectful tone.
 10. If #9 did fine: How is astrology like an old machine learning model? [#6]. If #9 drew anger or flopped: Why do market crashes follow the same math as earthquakes? [#10]
+
+## Max's own Bridge ideas (2026-12-18, all Unchecked on YouTube)
+| Idea | Bridge | Notes to verify |
+|---|---|---|
+| How old is the water in your chai? | Cosmology × chai | A 2014 *Science* study (Cleeves et al.) found up to half of Earth's water is older than the Sun. Payoff: your morning chai is partly older than the Sun. |
+| Why can't you make proper chai on Mount Everest? | Air pressure × chai | Water boils at about 70°C at the summit. Payoff: the same physics is why your pressure cooker cooks dal faster. |
+| How do Diwali fireworks and space telescopes use the same trick? | Spectroscopy × Diwali | Each element burns its own colour (strontium red, barium green, copper blue); that's how we read what stars are made of. Seasonal: best before Diwali. |
+| How many particles from space pass through your body every second? | Cosmic rays × body | Fits right after "particle added 4,096 votes". Muon flux is about 1 per cm² per minute at sea level; work out the per-body number carefully. |
+| Why is Makar Sankranti slowly moving to a later date? | Earth's wobble × festival | Precession; Sankranti now falls on Jan 15 more often than before. Pairs with "Why has your zodiac sign shifted?". Seasonal: post before mid-January. |
+| Why were days shorter when dinosaurs lived? | Moon × your calendar | A day was about 23.5 hours roughly 70 million years ago (a 2020 shell study). Possibly crowded. |
+| How did Aryabhata know Earth spins, 1,500 years ago? | Indian history × astronomy | Aryabhatiya, 499 CE. Might be covered by Indian channels. |
+| Why does the stock market run on GPS satellite clocks? | Space × money | Trading systems timestamp orders using GPS-synced time; verify the regulation details. Bridges to idea #8. |
