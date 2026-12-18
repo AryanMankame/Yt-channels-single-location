@@ -1,0 +1,8 @@
+Watch this YouTube Short. Give:
+(1) a shot-by-shot log with MM:SS timestamps: what is on screen (image, on-screen text, captions) and how long each shot stays;
+(2) the full voiceover word for word with timestamps;
+(3) what the first 2 seconds show and say;
+(4) any shot that stays static with no new information for more than 2 seconds;
+(5) any visual glitches or AI artifacts;
+(6) music and sound design.
+Only report what is in the video; don't guess.

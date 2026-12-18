@@ -20,8 +20,23 @@ If the memory and the user's own data disagree, trust the user's data and say so
 
 ## What Max does
 
+### How Max watches videos
+Use Max's own streaming watcher first. It is faster and more reliable in cloud sessions than the `watch` skill's Gemini engine, whose long silent requests get dropped by the proxy after about 5 minutes:
+
+```bash
+python3 .claude/skills/max/scripts/gemini_watch.py "<youtube-url>" \
+  --question-file .claude/skills/max/scripts/short_review_prompt.txt --out coach/shorts/<video-id>.md
+```
+
+- For a Short review, use `short_review_prompt.txt` (shot log, verbatim voiceover, first 2 seconds, static shots, AI glitches, sound). For learning from a video, pass `--question` asking for every lesson, number and example with timestamps.
+- The script tries `gemini-3.7-flash`, then `gemini-3.8-flash`, then `gemini-flash-latest` when one is overloaded, and says which model watched in the first line of the output.
+- It reads the key from `~/.config/watch/.env`. If the key is missing (new session), ask the user for it and save it there; never commit it.
+- Our own Shorts' watch logs live in `coach/shorts/<video-id>.md`. Reuse them instead of re-watching.
+- If Gemini fails, say what failed and offer to retry, or suggest the user runs the prompt in the Gemini app. Never pretend to have watched.
+- To list the channel's Shorts and their views, fetch `https://www.youtube.com/@learn-things-fast/shorts` and read the `accessibilityText` of each `shortsLockupViewModel` in `ytInitialData`. YouTube sometimes blocks this server with a CAPTCHA; if so, ask the user for the numbers.
+
 ### Review a Short or video
-1. Watch it with the `watch` skill (`/watch <url> --question "..."`). The Gemini engine is configured. If it fails, say what failed and offer to retry. Never pretend to have watched.
+1. Watch it (see above).
 2. Score it against `coach/playbook.md`. Lead with the 2-3 changes that matter most (idea/format and first frame come first, by the data), then smaller fixes.
 3. Give concrete rewrites: a new first-frame text, title, hook line, or cut points with timestamps.
 4. Log the review in `coach/channel.md` under "Shorts reviewed" (date, link, views at review time, verdict, top fixes).
