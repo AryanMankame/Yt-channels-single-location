@@ -6,9 +6,39 @@
 - **Visual style so far:** cinematic AI-generated images (astronauts, black holes, cities), burned-in white captions with a dark outline near the bottom.
 - **Coach:** Max (see `.claude/skills/max/SKILL.md`).
 
-## Audience
-- **Demographics: unknown.** They are only visible in YouTube Studio (Analytics → Audience). Ask the user for: top geographies, age and gender, and for each Short the "viewed vs. swiped away" percentage (Analytics → Content → Shorts).
-- **Until we have them:** write for a global, English-speaking audience. The Shorts are narrated in English, and topics have included the UK (a £330M bank failure) and the US. India-specific angles (chai, Indian gold, festivals) are optional local flavour, not the default. (The user asked not to restrict ideas to India, 2026-12-18.)
+## Audience (YouTube Studio, last 28 days: Nov 20 – Dec 17, 2026)
+Channel created Nov 15, 2026. 15 uploads (12 Shorts + 3 long-form).
+
+| Metric | Value |
+|---|---|
+| Views | 6,198 (Shorts 98%, long-form 119 views) |
+| Engaged views | 3,172 |
+| Watch time | 44.8 h; average view duration 0:48 |
+| Impressions / CTR | 10,250 / 6.64% |
+| Subscribers | +11 (18 total) |
+| Likes / comments / shares | 125 / 5 / 23 |
+| Unique viewers | 2,893 (2,758 new, 21 returning) |
+| Traffic sources | Shorts feed 67%, **YouTube search 25%**, browse 4%, other 3% |
+| Gender | **98.8% male** |
+| Age | 25–34: 36%, 35–44: 26%, 45–54: 14%, 18–24: 11% |
+| Countries | **US 22%, India 20%**, UK 3%, Canada 2%, Germany 2% |
+
+Top Shorts ("stayed to watch" = viewed vs. swiped away):
+| Short | Views | Avg view | Stayed |
+|---|---|---|---|
+| How Bitcoin Works in 100 Seconds | 1,705 | 1:07 | **82.8%** (17.3 h watch time, 2–3x any other Short) |
+| What Happens When Two Neutron Stars Collide? | 1,317 | 0:38 | 62.7% |
+| Why the B-2 Bomber Has No Tail | 1,201 | 0:34 | 56.7% |
+| How does a telescope see galaxies…? | 1,043 | 0:44 | 61.7% |
+| 99% of the Internet Travels Underwater | 302 | 0:45 | 63.4% |
+
+**What it means (Max, 2026-12-18):**
+- **Global, US ≈ India.** Ideas must work for both; an India angle is fine as flavour, not the default.
+- **The audience is adult men, mostly 25–44, into tech, money, engineering and space.** Bitcoin (money × tech) is the standout, and the B-2 (military engineering) did well despite the lowest stay rate. Lean into tech, money and engineering bridges; belief topics (astrology, zodiac) fit this audience poorly, so move them to reserve.
+- **Search brings 25% of views.** Titles should be the question people actually type ("How does X work", "Why does X…"), keyword first. Evergreen "how it works" explainers keep earning from search.
+- **The stay rate isn't everything.** Underwater internet kept 63%, as well as the hits, but got only 302 views: the topic got less push (S1: the idea drives 77%).
+- **Almost nobody returns (21 of 2,893).** Use a visible series tag and end each Short by teasing the next one in the series.
+- **Still needed:** the stay rate of the flops (both black hole Shorts, Knight Capital, bank failure, GTA 6) to test the "AI visuals lose viewers in the first seconds" idea.
 
 ## Goals
 _To fill in: the user's goals (views, subscribers, monetization, timeline)._
@@ -130,26 +160,28 @@ After 5, re-run the audit and see which of them beat 3x normal (about 890 views)
 ## Decisions
 - **2026-12-18, new channel or keep this one?** Max's advice: keep Learn Things Fast. The name fits the winning format (simple explainers); 4 of 12 Shorts already reached 3x normal; S1 says to change the *concept*, not the channel, and to give a concept 10–20 uploads. Restarting would only throw away 18 subscribers and the hit history. Revisit after the next 10 on-recipe Shorts. If the user wants to keep making disaster/business stories, that could become a separate channel later, not now.
 
-## Posting plan: next 10 Shorts (set 2026-12-18, titles revised the same day)
-One umbrella format: "a surprising fact about YOUR life → the hidden physics behind it". Same motion-graphics diagram style for all, the question on screen in frame 1, a twist within 5 seconds, a "you" payoff. Numbers in brackets refer to the user's idea list.
+## Posting plan: next 10 Shorts (revised 2026-12-18 after Studio data)
+Format: "a surprising fact about YOUR life/money/tech → the hidden physics behind it". How/Why/What titles phrased as search queries, motion-graphics diagrams, the question on screen in frame 1, a twist within 5 seconds, a "you" payoff, a series tag, and an end line teasing the next Short. Numbers in brackets refer to the user's idea list. Reordered toward tech, money and engineering because Studio shows an adult-male tech audience and Bitcoin as the standout.
 
-**Title rule (the user spotted this):** all 4 hits had How/Why/What question titles, also shown on screen ("How Bitcoin Works", "What Happens When Two Neutron Stars Collide?", "Why the B-2 Bomber Has No Tail", "How does a telescope see galaxies…"). Statement titles and hooks were in the flops. So every title is a How/Why/What question, with the surprising fact inside it. Questions alone aren't enough: "How Did We Photograph a Black Hole?" (104) and "Does Your Body Slow Down…" (49) were questions too, but with AI-cinematic visuals and long static shots. Also prefer How/Why/What over yes/no questions.
+**Run 1**
+1. How did the gold in your jewellery come from dead stars? [#9] Space hit × money.
+2. How did a particle from space add 4,096 votes to an election? [#11] Tech. Say "most likely".
+3. Why do trading firms pay millions to beat the speed of light? [#8] Money × physics; explainer, not a disaster story.
+4. How much younger are you because Earth flies through space at 370 km/s? [#1] Say "relative to the Big Bang's afterglow".
+5. How did a student explain the stock market 5 years before Einstein explained atoms? [#7]
 
-**Run 1: space × you**
-1. How did the gold in your jewellery come from dead stars? [#9] Rides the 1.3K neutron star hit. (Global version; "Indian homes" only if Studio shows a mostly Indian audience.)
-2. How much younger are you because Earth flies through space at 370 km/s? [#1] Say "relative to the Big Bang's afterglow"; about 30 min over 80 years.
-3. How did a particle from space add 4,096 votes to an election? [#11] Say "most likely" a cosmic ray.
-4. Remake of the black hole body Short with a new title: What happens to your heartbeat near a black hole? [#2] Diagrams, question in frame 1, Einstein and 1971 early. Wait 7 days on the original first (re-check about 2026-12-24); remake only if it stays well under normal. New title, new visuals and a tightened script, so it is new work, not a re-upload. Once the remake is live, consider unlisting the original so two near-identical Shorts don't compete.
-5. Why do spacecraft still use "old" computer chips? [#13] Links to #3's cosmic rays. User to check crowding first.
+**Optional and timely:** How do New Year's fireworks and space telescopes use the same trick? (post before Dec 31)
 
-**Checkpoint:** hit = 3x normal (about 890 views). If one Short hits, make the next ones on its angle (S1 streak) before continuing the list.
+**Checkpoint:** hit = 3x normal (about 890 views). If one hits, make the next ones on its angle first (S1 streak).
 
-**Run 2: widen to body, home and money (same format)**
-6. Why does a mouse's heart beat 500 times a minute, but an elephant's only 30? [#4]
-7. Why do WiFi and microwave ovens use the same frequency? [#12]
-8. How did a student explain the stock market 5 years before Einstein explained atoms? [#7]
-9. Why has your zodiac sign shifted? (Earth wobbles) [#16] First belief test: astronomy facts, respectful tone.
-10. If #9 did fine: How is astrology like an old machine learning model? [#6]. If #9 drew anger or flopped: Why do market crashes follow the same math as earthquakes? [#10]
+**Run 2**
+6. What happens to your heartbeat near a black hole? (remake of #2; only if the original is still well under normal on about Dec 24; new title, diagrams, tighter script; unlist the original once it's live)
+7. Why do spacecraft still use "old" computer chips? [#13]
+8. Why does the stock market run on GPS satellite clocks? (Max's bridge)
+9. Why do WiFi and microwave ovens use the same frequency? [#12]
+10. Why do market crashes follow the same math as earthquakes? [#10]
+
+**Reserve:** mouse vs. elephant heartbeat [#4]; is aging just physics [#3]; zodiac shift [#16]; astrology as machine learning [#6] (weak fit for a 99% male tech audience); water older than the Sun; tea on Everest; North Star; Makar Sankranti (regional).
 
 ## Max's own Bridge ideas (2026-12-18, all Unchecked on YouTube)
 | Idea | Bridge | Notes to verify |
