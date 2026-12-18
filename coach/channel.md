@@ -67,12 +67,14 @@ Caveat: only 12 Shorts, of different ages (the black hole body Short is 1 day ol
 
 **Plan (S1: run the next 5 on the recipe):** commit to the format **"How/why does [mind-blowing space or science thing] work?"** with motion-graphic explainers, the question on screen in frame 1, and a "you" payoff. Stop AI-cinematic visuals and disaster stories for now.
 
-Next 5 candidates (question on screen in frame 1 → twist within 5s → diagrams → "you" payoff):
-1. **Remake: "Does your body slow down near a black hole?"** in the motion-graphics style. Same strong script, with the question in frame 1, Einstein and the 1971 clocks teased early, and diagrams instead of AI shots.
-2. **"Why is space dark if there are trillions of stars?"** Twist: the universe has an age. Payoff: the darkness is proof the universe had a beginning.
-3. **"How do we know what the Sun is made of if no one's been there?"** Twist: light carries a fingerprint (spectroscopy). Payoff: you can read a star's ingredients from its light.
-4. **"How did Voyager send photos from 24 billion km away?"** Twist: its transmitter is about as powerful as a fridge light bulb. Payoff: we're still hearing from it today.
-5. **"What would happen if a neutron star came near Earth?"** Follows up the 1.3K hit with a new twist (S1: ride the streak).
+~~First idea list (rejected by the user, 2026-12-18):~~ Olbers' paradox, the Sun's composition, Voyager, a neutron star near Earth. The user was right: these are the classic topics every science channel and AI idea generator repeats, which breaks S1's "avoid well-known stories". Lesson saved in the playbook: familiar *format*, fresh *topic*.
+
+Next 5 candidates, take 2 (news from December 2026 + a counterintuitive question; verify each claim in the original paper or press release before scripting):
+1. **"Mercury is the closest planet to the Sun. So why did it take 8 years to get there?"** BepiColombo just arrived (launched 2018), and with Japan's Mio two spacecraft now orbit Mercury. Twist: falling toward the Sun makes you go *faster*; you must brake, using flybys of Earth, Venus and Mercury. Payoff: reaching the Sun is harder than leaving the solar system.
+2. **"Scientists shot a diamond at 6,500 mph. Part of it turned into pencil lead."** A December study: diamond partly converted to graphite on impact, absorbing energy. Twist: diamond and graphite are the same atoms in a different arrangement. Payoff: "diamonds are forever" isn't true. Engineering, like the B-2 hit.
+3. **"Two stars are moving too fast. Was Newton wrong?"** A 3D model of 36 wide binary star pairs found 2 faster than Newtonian gravity allows. Twist: if it holds, dark matter might not exist. Must state it's 2 pairs and depends on the model's assumptions.
+4. **"How do you photograph 300 million stars in one picture?"** NASA's Roman Space Telescope released its first images. Twist: it sees 100x Hubble's area in one shot. Payoff: zoom into one dot of the image and it's a sun with its own planets.
+5. **"We might have just found the first moons outside our solar system."** Three possible exomoons reported. Twist: why moons are so hard to see (tiny dips in an already-tiny dip of starlight). Payoff: moons, not planets, may be the best places for alien life. Must say "unconfirmed".
 After 5, re-run the audit and see which of them beat 3x normal (about 890 views).
 
 ## Shorts reviewed
