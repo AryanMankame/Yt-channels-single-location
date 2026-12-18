@@ -34,7 +34,46 @@ Views were read from the public channel page. Watch logs are in `coach/shorts/<i
 - Only 12 Shorts so far (S1's audit uses 20). Normal (median) ≈ **295 views**; hit threshold (3x) ≈ **890 views**.
 - **Hits:** Bitcoin in 100 Seconds (1.7K), Neutron Stars Collide (1.3K), B-2 Bomber No Tail (1.2K), Telescope sees galaxies (1K).
 - **Flops:** the two tech-failure stories (28, 48 views).
-- **First read:** topics are spread across space, tech, finance and gaming, which S1 calls the losing "random topics" pattern. The hits are all "how/why does X work" explainers about a big, awe-inducing thing; the story-of-a-disaster format flopped twice. To confirm with the watch logs.
+- **First read:** topics are spread across space, tech, finance and gaming, which S1 calls the losing "random topics" pattern. The hits are all "how/why does X work" explainers about a big, awe-inducing thing; the story-of-a-disaster format flopped twice.
+
+### Hits vs. flops, from the watch logs (2026-12-18)
+Caveat: only 12 Shorts, of different ages (the black hole body Short is 1 day old). These are patterns to test, not proof.
+
+| Short | Views | Visual style | Static shots >2s | AI artifacts | Hook (first 2s) |
+|---|---|---|---|---|---|
+| Bitcoin in 100s | 1.7K | paper-cutout motion graphics, new element every 0.5–1.5s | none | none | "No bank, no boss, 21M coins", then the question "who stops people cheating?" at 0:05 |
+| Neutron stars collide | 1.3K | clean 3D/2D motion graphics, labelled scale comparisons | none | none | Question on screen + "Imagine two stars… the size of a city" |
+| B-2 Bomber no tail | 1.2K | 3D CAD-style motion graphics, blueprint diagrams, labels | none | none | Question on screen ("Why does the B-2 look so unusual?") + "Most aircraft share the same basic parts…" |
+| Telescope sees galaxies | 1K | motion-graphic diagrams, labelled | none | none | Question on screen and spoken, then the twist "it's looking into the past" at 0:04 |
+| Quantum computing in 100s | 626 | HUD motion graphics | none | none | Title badge + "A paradigm shift in hardware…" (jargon, no gap) |
+| Underwater internet | 299 | motion graphics | none | none | Ocean shot + "Every time you watch a video…" |
+| AI models "think" | 292 | paper-cutout motion graphics | 6s, 3s | none | "Stop calling it thinking." |
+| GTA 6 $4B | 201 | gameplay footage + text cards | 23s with no overlay, then 7–9s cards | none | Car driving + "13 years of development…" |
+| Photograph a black hole | 104 | AI cinematic + CGI | 9s, 8s, 10s | yes (lens, control rooms, hands) | "Nothing escapes a black hole. Not even light." |
+| Body slows near black hole | 49 | AI cinematic | 8.3s, 6.2s, 6.1s, 5.2s, 4.8s | yes (watch dial, logo, faces) | "Near a black hole, time slows down." |
+| Bank failure | 48 | UI motion graphics | 5s | none | "Imagine you open your banking app and see a stranger's money." |
+| Knight Capital $440M bug | 28 | static UI slides | 17s, 22s, 23s | none | "On the morning of August 1st, 2012…" |
+
+**What the hits share (the recipe so far):**
+1. **The topic:** "how/why does [huge, awe-inspiring thing] work?", explained simply. Space and big-tech explainers; nothing gloomy. [S2 sharing emotions: awe and surprise]
+2. **The question on screen from frame 1**, often spoken too, then a twist answer within about 5 seconds ("it's looking into the past"). [S1 first frame, S2 curiosity gap]
+3. **Explanatory motion graphics with something new every 1–2 seconds**: diagrams, labels, counters, scale comparisons ("a teaspoon weighs billions of tons", "Earth vs. a 20 km star"). Zero static shots, zero AI glitches. [S2 cut dead space]
+4. **A payoff about the viewer:** "The gold around you may have a cosmic origin", "it's showing its ancient past". [S2 identity, shareable fact]
+
+**What the flops share:**
+- **AI-cinematic visuals:** both AI-image Shorts flopped (104, 49), with long pretty shots that carry no information, even though the topic (black holes) is the same as the hits'. This fits S2's restaurant case: polish without information loses. S1 says style doesn't matter; the difference here looks like **information density**, not polish.
+- **Disaster or business stories** (Knight Capital 28, bank failure 48, GTA 6 201) are a different format and audience from the explainers, and two of them had long static slides.
+- **Weak hooks:** a statement ("Near a black hole, time slows down") or a date ("On the morning of August 1st, 2012…") instead of a question or a surprise.
+
+**Plan (S1: run the next 5 on the recipe):** commit to the format **"How/why does [mind-blowing space or science thing] work?"** with motion-graphic explainers, the question on screen in frame 1, and a "you" payoff. Stop AI-cinematic visuals and disaster stories for now.
+
+Next 5 candidates (question on screen in frame 1 → twist within 5s → diagrams → "you" payoff):
+1. **Remake: "Does your body slow down near a black hole?"** in the motion-graphics style. Same strong script, with the question in frame 1, Einstein and the 1971 clocks teased early, and diagrams instead of AI shots.
+2. **"Why is space dark if there are trillions of stars?"** Twist: the universe has an age. Payoff: the darkness is proof the universe had a beginning.
+3. **"How do we know what the Sun is made of if no one's been there?"** Twist: light carries a fingerprint (spectroscopy). Payoff: you can read a star's ingredients from its light.
+4. **"How did Voyager send photos from 24 billion km away?"** Twist: its transmitter is about as powerful as a fridge light bulb. Payoff: we're still hearing from it today.
+5. **"What would happen if a neutron star came near Earth?"** Follows up the 1.3K hit with a new twist (S1: ride the streak).
+After 5, re-run the audit and see which of them beat 3x normal (about 890 views).
 
 ## Shorts reviewed
 
