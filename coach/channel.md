@@ -95,3 +95,6 @@ After 5, re-run the audit and see which of them beat 3x normal (about 890 views)
   4. **AI artifacts:** gibberish watch dial and bezel text, a distorted NASA logo, melted faces in the crowd at 0:49–0:53.
   5. **Good:** captions throughout, a clear Hook → Problem → Story → Payoff arc, the payoff "Everyone else got older, you didn't", and the ending loops back to the opening shot.
 - **Re-check with S2 (2026-12-18):** add authority in the first 2 seconds ("Einstein said…" or "Scientists proved this in 1971"). Check for long static AI shots with no new information (needs a full watch). "Your body IS a clock" is a strong shareable fact; land it as the payoff. Example first-frame text: "Near a black hole, you'd come home younger than your kids."
+
+## Decisions
+- **2026-12-18, new channel or keep this one?** Max's advice: keep Learn Things Fast. The name fits the winning format (simple explainers); 4 of 12 Shorts already reached 3x normal; S1 says to change the *concept*, not the channel, and to give a concept 10–20 uploads. Restarting would only throw away 18 subscribers and the hit history. Revisit after the next 10 on-recipe Shorts. If the user wants to keep making disaster/business stories, that could become a separate channel later, not now.
