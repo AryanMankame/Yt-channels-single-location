@@ -6,14 +6,32 @@ The merged rulebook for Learn Things Fast. Every rule carries a source tag (see 
 - The idea and format explain about **77% of views**; animation and editing quality barely separate winners from flops. [S1]
 - Use **one format a viewer understands in one second**, and repeat it with a fresh idea every upload. [S1]
 - Avoid: random topics, a new visual style every week, retelling stories everyone already knows. [S1]
-- Candidate format for this channel: "Everyday question → mind-blowing science answer" (for example "Does your body slow down near a black hole?"). [Max, from S1]
+- **Familiarity beats originality.** A format the brain has never seen confuses viewers, and confusion makes them scroll. Formats they already know trigger "I liked this before" (the mere exposure effect). [S2]
+- **The Format Steal:** don't invent formats; find one already pulling millions of views in the niche and put your topic inside it. Buldak went from stuck at 300K followers to 1.8M followers and 900M views in 12 months this way. [S2]
+- **Steal the format, never the script.** S1 warns that copied templates and word-for-word scripts get filtered as mass-produced; S2 says to borrow proven *structures*. Both hold: borrow the structure, write every idea, script and visual yourself. [S1, S2]
+- The scroll filter asks three questions in under a second: Seen something like this and liked it? Something unexpected happening? About me or my life? Every Short needs at least one yes. [S2]
+- Viewers care about what a thing *means to them* (identity, emotion), not what it *is*. Keep asking "why does anyone care?" until you reach their life (means-end chain theory). [S2]
+- Candidate format for this channel: "Everyday question → mind-blowing science answer" (for example "Does your body slow down near a black hole?"). Before committing, check which science-Shorts formats are already pulling millions. [Max, from S1 and S2]
 
 ## 2. Hook and first frame
 - The first frame, **watched on mute**, must show what is happening and why it's interesting before anyone speaks. [S1]
 - Put the craziest part or the payoff in the first second; explain it afterwards. [S1]
 - Shorts that fail the first frame stall at the **1K wall** (9.3% of Shorts stall at 1,000–1,778 views): the small test audience swipes away, so YouTube stops showing it to more people. [S1]
+- **Open a curiosity gap in the first 2 seconds**, and don't close it until the payoff. Close it too early and viewers leave. [S2]
+- Hooks should trigger **curiosity, disbelief, or identity recognition** ("this is about me"). Never open on the thing itself; that reads as an ad. [S2]
+- **Authority in the first 2 seconds** is a trust shortcut. Without a face or credential, borrow the science's: "Einstein predicted…", "Scientists flew atomic clocks…", "NASA measured…". [S2]
+- The hook must be **explainable in one sentence**, or people won't share it. [S2]
 
-## 3. Things that barely matter (don't waste effort)
+## 3. Story, editing and sharing
+- **Every script: Hook → Problem → Story → Payoff.** Inside a story, viewers stop arguing and keep watching. [S2]
+- **Cut any frame that isn't delivering new information.** Each cut resets the viewer's attention clock. A 2.2M-view Buldak video used clips only a few seconds long, with zero dead space. [S2]
+- For AI-image Shorts: a new shot or new on-screen information every 1–2 seconds. Long, pretty, static shots are dead space. [Max, from S2]
+- **Captions are mandatory.** [S2]
+- **Polish isn't the lever.** S1: winners and flops used identical animation. S2: cinematic restaurant videos got 200–300 views until a format switch got 1.8M. [S1, S2]
+- **People share what makes *them* look smart, funny or knowledgeable.** Ask "what does the sharer get to say about themselves?" End on one repeatable fact. [S2]
+- Sharing emotions: **awe, surprise, humor**. Sadness and anger get views but spread less. Space and science are built for awe and surprise. [S2]
+
+## 3b. Things that barely matter (don't waste effort)
 - Upload time, day of the week, posting 1 vs. 3 times a day, and breaks of 7+ days: all within about ±7% of normal. [S1]
 - Length: 35–60s did slightly worse (0.94x); make it as long as the story needs. [S1]
 - Hashtags in the title: about 5% better. Add them (10 seconds of work), but they don't drive growth. [S1]
@@ -42,16 +60,20 @@ The merged rulebook for Learn Things Fast. Every rule carries a source tag (see 
 - Long-form videos have no recurring view requirement, so they are a steadier revenue source. Consider long-form explainers later. [S1]
 
 ## Review checklist (use on every Short)
-1. Is the format clear in one second? Does it match the channel's format?
+1. Is the format clear in one second, and is it a format viewers already know? Does it match the channel's format?
 2. First frame on mute: do I know what's happening and why it's interesting?
-3. Is the payoff or the craziest moment shown in the first second?
-4. Any AI glitches, logos or factual errors?
-5. Is every second earning its place (length = story)?
-6. Hashtags in the title? (Minor.)
-7. Is this part of a 5-Short run on a working recipe, or a random one-off?
+3. Do the first 2 seconds open a curiosity gap (curiosity, disbelief or "this is about me"), and does it stay open until the payoff?
+4. Is there authority early (Einstein, NASA, an experiment, a number)?
+5. Does it follow Hook → Problem → Story → Payoff?
+6. Does every shot deliver new information (new image or text every 1–2s, no dead space)? Are captions on?
+7. Is there a one-sentence, repeatable "wow" fact that makes the sharer look smart?
+8. Any AI glitches, logos or factual errors?
+9. Hashtags in the title? (Minor.)
+10. Is this part of a 5-Short run on a working recipe, or a random one-off?
 
 ## Sources
 | Tag | Video | Creator | Notes |
 |---|---|---|---|
 | S1 | Why Your Shorts Get Stuck at 1K Views (I Tested 3,098 Shorts): https://youtu.be/mq-lTGn-ykM | Tested for Creators | `sources/01-shorts-stuck-at-1k.md` |
+| S2 | What Getting 3 Billion Views Taught Me About Human Psychology: https://youtu.be/KkK-Y7GiQ2o | Tuan Le | `sources/02-3-billion-views-psychology.md`; agency case studies, brain-science claims uncited |
 | Max | Max's own judgment from reviews | n/a | `channel.md` |

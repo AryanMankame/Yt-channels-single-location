@@ -28,3 +28,4 @@ _Not yet measured. Needs the view counts of the last 20 Shorts from YouTube Stud
   3. The NASA logo on the suit: NASA limits commercial use of its logo. Use a generic mission patch.
   4. Length (65s) is fine by S1's data if the story needs it; cut any slack.
 - **Verdict:** a good idea held back by the hook. Re-check views after 7 days.
+- **Re-check with S2 (2026-12-18):** add authority in the first 2 seconds ("Einstein said…" or "Scientists proved this in 1971"). Check for long static AI shots with no new information (needs a full watch). "Your body IS a clock" is a strong shareable fact; land it as the payoff. Example first-frame text: "Near a black hole, you'd come home younger than your kids."
