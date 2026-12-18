@@ -22,6 +22,7 @@ The merged rulebook for Learn Things Fast. Every rule carries a source tag (see 
 - **Open a curiosity gap in the first 2 seconds**, and don't close it until the payoff. Close it too early and viewers leave. [S2]
 - Hooks should trigger **curiosity, disbelief, or identity recognition** ("this is about me"). Never open on the thing itself; that reads as an ad. [S2]
 - **Authority in the first 2 seconds** is a trust shortcut. Without a face or credential, borrow the science's: "Einstein predicted…", "Scientists flew atomic clocks…", "NASA measured…". [S2]
+- **Titles and first-frame text are How/Why/What questions** with the surprise inside ("How did the gold in Indian homes come from dead stars?"). All 4 of our hits used them; statement hooks were in the flops. Necessary, not sufficient: two question-titled Shorts with AI-cinematic visuals still flopped. [Channel data, User]
 - The hook must be **explainable in one sentence**, or people won't share it. [S2]
 
 ## 3. Story, editing and sharing
