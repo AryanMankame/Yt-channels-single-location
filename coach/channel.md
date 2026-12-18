@@ -10,7 +10,32 @@
 _To fill in: the user's goals (views, subscribers, monetization, timeline)._
 
 ## User's own research
-_The user said they have done research and will share it. Add it here, or as a file in `coach/sources/`, when they do._
+### Idea list "Physics hiding in your ___" (shared 2026-12-18)
+The user's own research. Status is what the user checked on YouTube: Open = nobody has made it, Unchecked, Skip = crowded or owned by big channels.
+
+| # | Idea | Status | Max's verdict |
+|---|---|---|---|
+| 1 | You're flying through space at 370 km/s. How much younger does that make you? | Open | Strong, but **confusion risk**: "faster than what?" The 370 km/s is relative to the cosmic microwave background (the Big Bang's afterglow). Say so on screen. The effect is about 30 minutes over 80 years (v²/2c² ≈ 7.6×10⁻⁷) compared with someone at rest relative to the afterglow. |
+| 2 | Does your body slow down too, or only the clock? | Open | Already made (-wzq9unjzfE, 49 views, AI style). Remake in motion graphics. |
+| 3 | Is getting old just physics? | Open | **Accuracy risk**: "entropy causes aging" is a common oversimplification (living things are open systems). Only with a careful, honest script. |
+| 4 | Mouse heart 500 bpm vs elephant 30 | Unchecked | Good: true (Kleiber's law), visual, about bodies. |
+| 5 | Your head is older than your feet | Skip | Agree. |
+| 6 | Is astrology just an old machine learning model? | Open | **Diversion risk**: belief topic, not physics; draws a debate audience and anger in comments (S2: anger doesn't spread). Test later, not first. Needs a clear, respectful stance. |
+| 7 | A student explained the stock market 5 years before Einstein explained atoms | Unchecked | Good: true (Bachelier 1900, Einstein 1905), a disbelief hook. |
+| 8 | Trading firms pay millions to beat the speed of light | Empty, low views | Close to the Knight Capital flop territory; later. |
+| 9 | All the gold in Indian homes came from dead stars crashing | Unchecked | **Best first pick**: rides the 1.3K neutron star hit (S1 streak). Soften "all": mergers are one major source, not the only one. Verify the tonnage. |
+| 10 | Market crashes follow the same math as earthquakes | Unchecked | Plausible (power laws); verify. |
+| 11 | A particle from space added 4,096 votes in a Belgian election | Unchecked | Great disbelief hook (Schaerbeek, 2003). Say "most likely" a cosmic ray; it was never proven. |
+| 12 | Your WiFi and microwave use the same frequency | Unchecked | Good: true (2.4 GHz), everyday "you". |
+| 13 | Why spacecraft use "old" chips | Unchecked, maybe crowded | OK. |
+| 14 | Can entanglement send data instantly? | Skip | Agree. |
+| 15 | GPS only works because of Einstein | Skip | Agree. |
+| 16 | Your zodiac sign shifted because Earth wobbles | Unchecked | Belief topic, same risk as #6. |
+| 17 | Why string theory was invented | Skip for Shorts | Agree; long-form later. |
+
+User's plan: start with #1, #6, #2; when a series has 2–3 winners, combine them into a long video ("Physics is secretly running your body").
+
+Max's advice (2026-12-18): one umbrella format is fine and is not "random topics": "[a surprising fact about YOUR life] → the hidden physics behind it", with the same visual style and a series tag. Avoid diversion by running one series at a time for about 5 uploads, not rotating series every upload. Start with #9, #11, then #1 (carefully framed) and the #2 remake; hold the belief topics (#6, #16) until the core format is working.
 
 ## Shorts (as of 2026-12-18, 18 subscribers)
 Views were read from the public channel page. Watch logs are in `coach/shorts/<id>.md`.
