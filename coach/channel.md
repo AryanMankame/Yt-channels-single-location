@@ -6,6 +6,10 @@
 - **Visual style so far:** cinematic AI-generated images (astronauts, black holes, cities), burned-in white captions with a dark outline near the bottom.
 - **Coach:** Max (see `.claude/skills/max/SKILL.md`).
 
+## Audience
+- **Demographics: unknown.** They are only visible in YouTube Studio (Analytics → Audience). Ask the user for: top geographies, age and gender, and for each Short the "viewed vs. swiped away" percentage (Analytics → Content → Shorts).
+- **Until we have them:** write for a global, English-speaking audience. The Shorts are narrated in English, and topics have included the UK (a £330M bank failure) and the US. India-specific angles (chai, Indian gold, festivals) are optional local flavour, not the default. (The user asked not to restrict ideas to India, 2026-12-18.)
+
 ## Goals
 _To fill in: the user's goals (views, subscribers, monetization, timeline)._
 
@@ -132,7 +136,7 @@ One umbrella format: "a surprising fact about YOUR life → the hidden physics b
 **Title rule (the user spotted this):** all 4 hits had How/Why/What question titles, also shown on screen ("How Bitcoin Works", "What Happens When Two Neutron Stars Collide?", "Why the B-2 Bomber Has No Tail", "How does a telescope see galaxies…"). Statement titles and hooks were in the flops. So every title is a How/Why/What question, with the surprising fact inside it. Questions alone aren't enough: "How Did We Photograph a Black Hole?" (104) and "Does Your Body Slow Down…" (49) were questions too, but with AI-cinematic visuals and long static shots. Also prefer How/Why/What over yes/no questions.
 
 **Run 1: space × you**
-1. How did the gold in Indian homes come from dead stars? [#9] Rides the 1.3K neutron star hit.
+1. How did the gold in your jewellery come from dead stars? [#9] Rides the 1.3K neutron star hit. (Global version; "Indian homes" only if Studio shows a mostly Indian audience.)
 2. How much younger are you because Earth flies through space at 370 km/s? [#1] Say "relative to the Big Bang's afterglow"; about 30 min over 80 years.
 3. How did a particle from space add 4,096 votes to an election? [#11] Say "most likely" a cosmic ray.
 4. Remake of the black hole body Short with a new title: What happens to your heartbeat near a black hole? [#2] Diagrams, question in frame 1, Einstein and 1971 early. Wait 7 days on the original first (re-check about 2026-12-24); remake only if it stays well under normal. New title, new visuals and a tightened script, so it is new work, not a re-upload. Once the remake is live, consider unlisting the original so two near-identical Shorts don't compete.
@@ -158,3 +162,9 @@ One umbrella format: "a surprising fact about YOUR life → the hidden physics b
 | Why were days shorter when dinosaurs lived? | Moon × your calendar | A day was about 23.5 hours roughly 70 million years ago (a 2020 shell study). Possibly crowded. |
 | How did Aryabhata know Earth spins, 1,500 years ago? | Indian history × astronomy | Aryabhatiya, 499 CE. Might be covered by Indian channels. |
 | Why does the stock market run on GPS satellite clocks? | Space × money | Trading systems timestamp orders using GPS-synced time; verify the regulation details. Bridges to idea #8. |
+
+### Global versions of Max's bridge ideas (2026-12-18)
+- How old is the water in your coffee? (Cosmology × your morning drink; same 2014 study.)
+- Why can't you make a proper cup of tea on Mount Everest? (Same boiling-point physics.)
+- **How do New Year's fireworks and space telescopes use the same trick?** Timely: post before Dec 31.
+- Why is the North Star slowly being replaced? (Earth's wobble; global version of the Makar Sankranti idea.) Keep Sankranti as a regional variant.
