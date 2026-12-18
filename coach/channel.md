@@ -59,7 +59,7 @@ Views were read from the public channel page. Watch logs are in `coach/shorts/<i
 - Only 12 Shorts so far (S1's audit uses 20). Normal (median) ≈ **295 views**; hit threshold (3x) ≈ **890 views**.
 - **Hits:** Bitcoin in 100 Seconds (1.7K), Neutron Stars Collide (1.3K), B-2 Bomber No Tail (1.2K), Telescope sees galaxies (1K).
 - **Flops:** the two tech-failure stories (28, 48 views).
-- **First read:** topics are spread across space, tech, finance and gaming, which S1 calls the losing "random topics" pattern. The hits are all "how/why does X work" explainers about a big, awe-inducing thing; the story-of-a-disaster format flopped twice.
+- **First read:** across all 12, topics are spread across space, tech, finance and gaming, which S1 calls the losing "random topics" pattern. **Correction (2026-12-18):** the user pointed out that the *last 5* uploads already hold a theme: 4 of 5 are space/astronomy (body near a black hole, photographing a black hole, neutron stars, telescopes) plus underwater internet. The mixed topics are in the older 7. Within the themed 5, the results split by execution: the motion-graphics ones did 1.3K and 1K, while the two newest, made with AI-cinematic images, did 104 and 49 (the newest is only 1 day old). The hits are all "how/why does X work" explainers about a big, awe-inducing thing; the story-of-a-disaster format flopped twice.
 
 ### Hits vs. flops, from the watch logs (2026-12-18)
 Caveat: only 12 Shorts, of different ages (the black hole body Short is 1 day old). These are patterns to test, not proof.
