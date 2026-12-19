@@ -24,6 +24,9 @@ The merged rulebook for Learn Things Fast. Every rule carries a source tag (see 
 - Hooks should trigger **curiosity, disbelief, or identity recognition** ("this is about me"). Never open on the thing itself; that reads as an ad. [S2]
 - **Authority in the first 2 seconds** is a trust shortcut. Without a face or credential, borrow the science's: "Einstein predicted…", "Scientists flew atomic clocks…", "NASA measured…". [S2]
 - **Titles and first-frame text are How/Why/What questions** with the surprise inside ("How did the gold in Indian homes come from dead stars?"). All 4 of our hits used them; statement hooks were in the flops. Necessary, not sufficient: two question-titled Shorts with AI-cinematic visuals still flopped. [Channel data, User]
+- **Negation hook** for origin topics: knock out the obvious answers first ("Gold isn't made on Earth. It isn't even made in stars like our Sun. So where…?"). Used by a 722K-view gold Short. [S3]
+- **Script voice:** casual, a little cheeky ("which is cute"), not documentary. Cut timelines of dates and instruments; the 58s timeline version got 9.7K views vs. 722K for the 42s punchy one. [S3]
+- **One huge, true scale comparison**, and a reframe ending about the viewer's own object ("your ring is shrapnel from dead stars"). Never exaggerate numbers; check them. [S3]
 - The hook must be **explainable in one sentence**, or people won't share it. [S2]
 
 ## 3. Story, editing and sharing
@@ -80,4 +83,5 @@ The merged rulebook for Learn Things Fast. Every rule carries a source tag (see 
 |---|---|---|---|
 | S1 | Why Your Shorts Get Stuck at 1K Views (I Tested 3,098 Shorts): https://youtu.be/mq-lTGn-ykM | Tested for Creators | `sources/01-shorts-stuck-at-1k.md` |
 | S2 | What Getting 3 Billion Views Taught Me About Human Psychology: https://youtu.be/KkK-Y7GiQ2o | Tuan Le | `sources/02-3-billion-views-psychology.md`; agency case studies, brain-science claims uncited |
+| S3 | Competitor gold Shorts (722K vs 9.7K) | various | `sources/03-gold-shorts-competitors.md` |
 | Max | Max's own judgment from reviews | n/a | `channel.md` |
