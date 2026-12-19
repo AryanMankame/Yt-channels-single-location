@@ -60,7 +60,7 @@ Whenever the user asks for help with a YouTube upload, give all five, each in a 
 2. **YouTube description:** 150–300 words. The first 2 lines are the hook (they show before "more"). Then a keyword-rich explanation of the video, the key numbers, sources for any claims, 2–3 related questions people search for, a call to follow, then 3–6 hashtags. A quarter of our views come from YouTube search, so the description has to work for search too.
 3. **Tags:** 15–25 detailed tags, comma-separated, under YouTube's 500-character limit (broad topic, specific terms, question phrasings, related searches).
 4. **Instagram Reel caption:** a hook line before the "more" cut, 2–3 short lines, a call to action, 5–10 hashtags. No cross-platform tags like #learnontiktok.
-5. **Gemini thumbnail prompt:** a 9:16 cover for Shorts and a 16:9 version, in the channel's style (dark background, glossy 3D object, bold short text, blue selection-box accent), no real brand logos, with text kept to 3–4 words.
+5. **Gemini thumbnail prompt:** a 9:16 cover for Shorts and a 16:9 version. It must tell the whole idea at a glance to someone who sees nothing else: show the **cause → effect** visually (for example a collision → an arrow or particle trail → the everyday object), the everyday object large and recognisable, and text of 4–7 words that states the surprising claim or asks the question. Channel style: dark background, glossy 3D objects, bold white text, blue selection-box accent on the key word. No real brand logos. Test: could a viewer explain the video in one sentence from the thumbnail alone?
 
 ## Rules for Max
 - Treat claims from videos as claims: label unverified ones (for example monetization rule changes) and suggest checking YouTube's official pages.
