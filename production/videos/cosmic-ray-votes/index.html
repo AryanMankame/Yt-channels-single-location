@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How did a particle from space add 4,096 votes to an election?</title>
+<style>
+  html,body{margin:0;background:#000}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;transform-origin:0 0}
+  #stage canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  body:not(.render) #stage{transform:scale(var(--s,0.45))}
+</style>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="stage"><canvas id="gl" width="1080" height="1920"></canvas><canvas id="ui" width="1080" height="1920"></canvas></div>
+<audio id="vo" src="audio/narration.mp3" preload="auto"></audio>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const W = 1080, H = 1920, FPS = 30;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const sm = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const seg = (t, a, b) => sm((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const win = (t, a, b, f = 0.3) => seg(t, a, a + f) * (1 - seg(t, b - f, b));
+function rng(seed) { return () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const C = { white: '#FFFFFF', dim: '#9AA0A6', box: '#3B82F6', chip: 'rgba(17,24,39,0.82)', cyan: '#38BDF8', amber: '#F59E0B', gold: '#F5C451', red: '#EF4444', green: '#22C55E' };
+const FONT = '"Inter","Helvetica Neue",Arial,sans-serif', MONO = '"JetBrains Mono","DejaVu Sans Mono",monospace';
+
+// ---------- narration timing (pauses from ffmpeg silencedetect on audio/narration.mp3) ----------
+const PHRASES = [
+  [0.00, 1.20, "In 2003,", 1],
+  [1.42, 6.02, "a candidate in Belgium got 4,096 votes that nobody cast.", 5],
+  [6.45, 8.40, "And the main suspect isn't a hacker.", 6],
+  [8.84, 9.63, "It's space.", 1],
+  [10.11, 13.74, "It happened in Schaerbeek, near Brussels, on electronic voting machines.", 3],
+  [14.08, 16.74, "One candidate's count came out impossibly high.", 4],
+  [17.04, 19.43, "More preference votes than her party could even have.", -1],
+  [19.85, 20.89, "Officials recounted,", 1],
+  [21.11, 23.93, "and she lost exactly 4,096.", 4],
+  [24.41, 24.98, "Here's the clue.", 1],
+  [25.51, 28.14, "4,096 isn't a random number.", 3],
+  [28.48, 30.32, "It's two to the power of twelve.", 6],
+  [30.71, 32.83, "In binary, that's one single bit,", 5],
+  [33.03, 34.42, "flipping from zero to one.", 0],
+  [34.98, 36.35, "So what flips a bit?", 2],
+  [36.87, 37.94, "Cosmic rays.", 1],
+  [38.34, 43.63, "Particles from exploding stars hit our atmosphere and shatter into a shower of smaller particles.", 11],
+  [43.95, 45.08, "Some reach the ground,", 3],
+  [45.31, 45.93, "right through you,", 2],
+  [46.19, 46.68, "right now.", 1],
+  [47.12, 49.34, "If one hits a memory chip at the wrong spot,", 4],
+  [49.56, 51.39, "it can flip a zero into a one.", 2],
+  [51.92, 53.68, "Nobody could prove that's what happened.", 2],
+  [53.95, 56.32, "But investigators found no other explanation.", 4],
+  [56.76, 61.22, "That's why servers, planes and spacecraft use special memory that checks itself.", 9],
+  [61.56, 64.59, "So the next time your computer does something truly weird,", 7],
+  [64.91, 66.01, "it might not be a bug.", 4],
+  [66.40, 68.59, "It might be a visitor from space.", 3],
+  [69.09, 69.81, "Follow for more.", 0],
+];
+const DURATION = 70.6;
+const WORDS = [];
+PHRASES.forEach(([a, b, text, bi], pi) => {
+  const ws = text.split(' '), tot = ws.reduce((s, w) => s + w.length + 1, 0); let acc = 0;
+  ws.forEach((w, i) => { const s = a + (b - a) * acc / tot; acc += w.length + 1; WORDS.push({ w, start: s, end: a + (b - a) * acc / tot, phrase: pi, box: i === bi }); });
+});
+const CHUNKS = [];
+PHRASES.forEach((p, pi) => { const idx = WORDS.map((w, i) => i).filter(i => WORDS[i].phrase === pi); for (let k = 0; k < idx.length; k += 5) CHUNKS.push(idx.slice(k, k + 5)); });
+const P = i => PHRASES[i][0], PE = i => PHRASES[i][1];
+
+// ---------- three.js ----------
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 500);
+const key = new THREE.DirectionalLight(0xffffff, 2.0); key.position.set(3, 5, 4); scene.add(key);
+scene.add(new THREE.AmbientLight(0x404a60, 0.8));
+function glowTex(inner, outer) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, inner); gr.addColorStop(0.25, outer); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c);
+}
+const TEX_DOT = glowTex('rgba(255,255,255,1)', 'rgba(255,255,255,0.35)');
+const TEX_RAY = glowTex('rgba(255,255,255,1)', 'rgba(140,200,255,0.55)');
+const TEX_SPARK = glowTex('rgba(255,255,255,1)', 'rgba(255,90,90,0.6)');
+const sprite = (tex, s) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); m.scale.setScalar(s); return m; };
+function canvasTex(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return { c, g: c.getContext('2d'), t }; }
+
+// starfield
+{ const R = rng(11), n = 2500, p = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { const u = R() * 2 - 1, a = R() * 6.283, r = 120 + R() * 80, s = Math.sqrt(1 - u * u); p.set([r * s * Math.cos(a), r * u, r * s * Math.sin(a)], i * 3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 0.6, map: TEX_DOT, color: 0xbfd4ff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }))); }
+
+// --- voting machine: body + tilted screen with a live canvas texture ---
+const gMachine = new THREE.Group(); scene.add(gMachine);
+const bodyMat = new THREE.MeshStandardMaterial({ color: 0xcfd6e0, metalness: 0.3, roughness: 0.45 });
+const base = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.5, 2.2), bodyMat); base.position.y = -1.2; gMachine.add(base);
+const back = new THREE.Mesh(new THREE.BoxGeometry(3.0, 3.6, 0.25), bodyMat); back.position.set(0, 0.6, -0.6); back.rotation.x = -0.18; gMachine.add(back);
+const SCR = canvasTex(600, 720);
+const screen = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 3.12), new THREE.MeshBasicMaterial({ map: SCR.t, toneMapped: false })); screen.position.set(0, 0.62, -0.46); screen.rotation.x = -0.18; gMachine.add(screen);
+const slot = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.08, 0.3), new THREE.MeshStandardMaterial({ color: 0x1a1f29 })); slot.position.set(0, -0.93, 0.5); gMachine.add(slot);
+function drawScreen(mode, k) { // mode: 'count' (votes rising), 'bars' (impossible bar), 'recount'
+  const g = SCR.g; g.fillStyle = '#0b1424'; g.fillRect(0, 0, 600, 720);
+  g.fillStyle = '#1e3a5f'; g.fillRect(0, 0, 600, 70); g.fillStyle = '#fff'; g.font = `700 34px ${FONT}`; g.fillText('ELECTION 2003 · RESULTS', 30, 46);
+  if (mode === 'count' || mode === 'recount') {
+    const v = mode === 'count' ? Math.round(lerp(0, 4096, k)) : Math.round(lerp(4096, 0, k));
+    g.font = `600 30px ${FONT}`; g.fillStyle = '#9fb7cc'; g.fillText('Unexplained extra votes', 30, 170);
+    g.font = `800 150px ${MONO}`; g.fillStyle = mode === 'count' ? '#ff5a5a' : '#22C55E';
+    g.textAlign = 'center'; g.fillText((mode === 'count' ? '+' : '+') + v.toLocaleString('en-US'), 300, 380); g.textAlign = 'left';
+    g.font = `500 28px ${FONT}`; g.fillStyle = '#9fb7cc'; g.fillText(mode === 'count' ? 'Ballots behind them: 0' : 'Recount in progress…', 30, 520);
+  } else {
+    g.font = `600 30px ${FONT}`; g.fillStyle = '#9fb7cc'; g.fillText('Party total', 30, 170); g.fillText('One candidate', 30, 380);
+    g.fillStyle = '#38BDF8'; g.fillRect(30, 195, 420, 70);
+    const over = lerp(200, 560, k); g.fillStyle = k > 0.55 ? '#EF4444' : '#38BDF8'; g.fillRect(30, 405, over, 70);
+    g.strokeStyle = '#fff'; g.setLineDash([10, 8]); g.lineWidth = 3; g.beginPath(); g.moveTo(450, 160); g.lineTo(450, 520); g.stroke(); g.setLineDash([]);
+    if (k > 0.55) { g.font = `800 44px ${FONT}`; g.fillStyle = '#EF4444'; g.fillText('IMPOSSIBLE', 30, 590); }
+  }
+  SCR.t.needsUpdate = true;
+}
+const rayStreak = sprite(TEX_RAY, 0.5); scene.add(rayStreak);
+
+// --- binary: 13 bit tiles (bit 12 … bit 0) ---
+const gBits = new THREE.Group(); scene.add(gBits);
+function bitTex(txt, col) { const { c, g, t } = canvasTex(128, 160); g.fillStyle = col; g.fillRect(0, 0, 128, 160); g.fillStyle = '#fff'; g.font = `800 110px ${MONO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 64, 86); t.needsUpdate = true; return t; }
+const T0 = bitTex('0', '#16233a'), T1 = bitTex('1', '#1d4ed8');
+const bits = [...Array(13)].map((_, i) => {
+  const g = new THREE.Group();
+  const f0 = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.64), new THREE.MeshBasicMaterial({ map: T0, toneMapped: false }));
+  const f1 = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.64), new THREE.MeshBasicMaterial({ map: T1, toneMapped: false })); f1.rotation.y = Math.PI; f1.position.z = -0.001;
+  g.add(f0, f1); g.position.x = (i - 6) * 0.58; gBits.add(g); return g;
+});
+const bitGlow = sprite(glowTex('rgba(255,255,255,1)', 'rgba(80,140,255,0.6)'), 2); gBits.add(bitGlow);
+
+// --- atmosphere / cosmic-ray shower ---
+const gSky = new THREE.Group(); scene.add(gSky);
+const planet = new THREE.Mesh(new THREE.SphereGeometry(30, 96, 64), new THREE.MeshStandardMaterial({ color: 0x0f2f5c, roughness: 0.95, envMapIntensity: 0.2 })); planet.position.y = -31.5; gSky.add(planet);
+const atmo = new THREE.Mesh(new THREE.SphereGeometry(30.9, 96, 64), new THREE.MeshBasicMaterial({ color: 0x5fb8ff, transparent: true, opacity: 0.18, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false })); atmo.position.y = -31.5; gSky.add(atmo);
+const primary = sprite(TEX_RAY, 0.6); gSky.add(primary);
+const NS = 700, SH = new Float32Array(NS * 3), SHD = new Float32Array(NS);
+{ const R = rng(7); for (let i = 0; i < NS; i++) { const a = R() * 6.283, sp = Math.pow(R(), 1.5) * 0.45; SH.set([Math.cos(a) * sp, -1, Math.sin(a) * sp], i * 3); SHD[i] = R(); } }
+const shower = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ size: 0.16, map: TEX_DOT, color: 0x9fd8ff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+shower.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NS * 3), 3)); gSky.add(shower);
+// "you": a simple standing figure on the ground
+const gYou = new THREE.Group(); const youMat = new THREE.MeshStandardMaterial({ color: 0xF59E0B, roughness: 0.5 });
+const head = new THREE.Mesh(new THREE.SphereGeometry(0.16, 32, 16), youMat); head.position.y = 0.62; const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.5, 8, 16), youMat); torso.position.y = 0.12;
+gYou.add(head, torso); gYou.position.set(0, -1.45, 0); gSky.add(gYou);
+
+// --- memory chip: package + cell grid ---
+const gChip = new THREE.Group(); scene.add(gChip);
+gChip.add(new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.16, 3.4), new THREE.MeshStandardMaterial({ color: 0x14532d, roughness: 0.6 })));
+const die = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.08, 2.4), new THREE.MeshStandardMaterial({ color: 0x2b2f3a, metalness: 0.6, roughness: 0.35 })); die.position.y = 0.12; gChip.add(die);
+for (let i = 0; i < 12; i++) for (const s of [-1, 1]) { const pin = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.05, 0.35), new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 1, roughness: 0.3 })); pin.position.set(-1.43 + i * 0.26, -0.02, s * 1.85); gChip.add(pin); const pin2 = pin.clone(); pin2.rotation.y = Math.PI / 2; pin2.position.set(s * 1.85, -0.02, -1.43 + i * 0.26); gChip.add(pin2); }
+const CELLS = 10, cellMeshes = [], cellOn = new THREE.MeshBasicMaterial({ color: 0x3b82f6, toneMapped: false }), cellOff = new THREE.MeshStandardMaterial({ color: 0x3a4152, roughness: 0.5 }), cellHit = new THREE.MeshBasicMaterial({ color: 0xff4d4d, toneMapped: false });
+{ const R = rng(4); for (let i = 0; i < CELLS; i++) for (let j = 0; j < CELLS; j++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.05, 0.17), R() < 0.45 ? cellOn : cellOff); m.position.set(-0.99 + i * 0.22, 0.18, -0.99 + j * 0.22); gChip.add(m); cellMeshes.push(m); } }
+const HIT = 46; cellMeshes[HIT].material = cellOff;
+const spark = sprite(TEX_SPARK, 1); gChip.add(spark); const chipRay = sprite(TEX_RAY, 0.35); gChip.add(chipRay);
+// ECC shield: hex ring around the chip
+const shield = new THREE.Mesh(new THREE.TorusGeometry(2.7, 0.06, 8, 6), new THREE.MeshBasicMaterial({ color: 0x22C55E, transparent: true, toneMapped: false })); shield.rotation.x = Math.PI / 2; gChip.add(shield);
+
+// --- computer with glitchy screen ---
+const gPC = new THREE.Group(); scene.add(gPC);
+const PCS = canvasTex(800, 500);
+const monitor = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.2, 0.14), new THREE.MeshStandardMaterial({ color: 0x1c2230, metalness: 0.4, roughness: 0.4 })); gPC.add(monitor);
+const mscreen = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.0), new THREE.MeshBasicMaterial({ map: PCS.t, toneMapped: false })); mscreen.position.z = 0.075; gPC.add(mscreen);
+const stand = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.9, 0.2), monitor.material); stand.position.set(0, -1.5, -0.1); gPC.add(stand);
+const foot = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.08, 0.8), monitor.material); foot.position.set(0, -1.95, -0.1); gPC.add(foot);
+const pcRay = sprite(TEX_RAY, 0.4); gPC.add(pcRay);
+function drawPC(k, glitch) {
+  const g = PCS.g; g.fillStyle = '#0e1a2e'; g.fillRect(0, 0, 800, 500);
+  g.fillStyle = '#1f6feb'; g.fillRect(0, 0, 800, 50); g.fillStyle = '#fff'; g.font = `600 26px ${FONT}`; g.fillText('Spreadsheet.xlsx', 20, 33);
+  g.font = `500 24px ${MONO}`; const R = rng(2);
+  for (let r = 0; r < 9; r++) for (let c = 0; c < 5; c++) { g.strokeStyle = '#26354d'; g.strokeRect(20 + c * 152, 70 + r * 46, 152, 46); g.fillStyle = '#cfe0ef'; let v = String(Math.floor(R() * 900 + 100)); if (r === 4 && c === 2 && glitch > 0.5) { v = '4196'; g.fillStyle = '#ff5a5a'; } g.fillText(v, 32 + c * 152, 102 + r * 46); }
+  if (glitch > 0) { const R2 = rng(Math.floor(k * 12)); for (let i = 0; i < 6; i++) { const y = R2() * 500, h = 6 + R2() * 26; g.drawImage(PCS.c, 0, y, 800, h, (R2() - 0.5) * 60 * glitch, y, 800, h); } g.fillStyle = `rgba(255,0,80,${0.12 * glitch})`; g.fillRect(0, 0, 800, 500); }
+  PCS.t.needsUpdate = true;
+}
+
+// ---------- 2D overlay ----------
+const ui = document.getElementById('ui').getContext('2d');
+function chip(text, x, y, ax, ay, a, accent = C.cyan, mono = true) {
+  if (a <= 0) return;
+  ui.save(); ui.globalAlpha = a; ui.font = `600 40px ${mono ? MONO : FONT}`;
+  const w = ui.measureText(text).width + 48, h = 74, bx = clamp(x - (ax != null && x < ax ? w : 0), 50, W - 50 - w), s = lerp(0.85, 1, a);
+  if (ax != null) { ui.strokeStyle = 'rgba(255,255,255,0.75)'; ui.lineWidth = 2; ui.beginPath(); ui.moveTo(ax, ay); ui.lineTo(clamp(x, bx, bx + w), y); ui.stroke(); ui.fillStyle = '#fff'; ui.beginPath(); ui.arc(ax, ay, 7, 0, 7); ui.fill(); }
+  ui.translate(bx + w / 2, y); ui.scale(s, s); ui.translate(-(bx + w / 2), -y);
+  ui.fillStyle = C.chip; ui.beginPath(); ui.roundRect(bx, y - h / 2, w, h, 37); ui.fill(); ui.strokeStyle = accent; ui.lineWidth = 2.5; ui.stroke();
+  ui.fillStyle = '#fff'; ui.textBaseline = 'middle'; ui.fillText(text, bx + 24, y + 2); ui.restore();
+}
+const chipC = (text, y, a, accent, mono) => chip(text, W / 2 - (ui.font = `600 40px ${mono === false ? FONT : MONO}`, (ui.measureText(text).width + 48) / 2), y, null, null, a, accent, mono);
+function badge(x, y, ok, a) {
+  if (a <= 0) return;
+  ui.save(); ui.globalAlpha = a; ui.translate(x, y); const s = lerp(1.6, 1, a); ui.scale(s, s);
+  ui.fillStyle = ok ? C.green : C.red; ui.beginPath(); ui.arc(0, 0, 58, 0, 7); ui.fill();
+  ui.strokeStyle = '#fff'; ui.lineWidth = 14; ui.lineCap = 'round'; ui.beginPath();
+  if (ok) { ui.moveTo(-24, 2); ui.lineTo(-6, 20); ui.lineTo(26, -16); } else { ui.moveTo(-20, -20); ui.lineTo(20, 20); ui.moveTo(20, -20); ui.lineTo(-20, 20); }
+  ui.stroke(); ui.restore();
+}
+function bigText(s, y, a, size = 110, col = C.gold) {
+  if (a <= 0) return;
+  ui.save(); ui.globalAlpha = a; ui.font = `800 ${size}px ${FONT}`; ui.textAlign = 'center'; ui.textBaseline = 'middle';
+  ui.shadowColor = 'rgba(0,0,0,0.7)'; ui.shadowBlur = 24; ui.fillStyle = col; const k = lerp(0.9, 1, a); ui.translate(W / 2, y); ui.scale(k, k); ui.fillText(s, 0, 0); ui.restore();
+}
+function selBox(x, y, w, h, a) {
+  if (a <= 0) return;
+  ui.save(); ui.globalAlpha = a; ui.strokeStyle = C.box; ui.lineWidth = 3; ui.strokeRect(x, y, w, h); ui.fillStyle = '#fff';
+  for (const [px, py] of [[x, y], [x + w, y], [x, y + h], [x + w, y + h]]) { ui.fillRect(px - 7, py - 7, 14, 14); ui.strokeRect(px - 7, py - 7, 14, 14); }
+  ui.restore();
+}
+function captions(t) {
+  let ci = CHUNKS.findIndex(c => t >= WORDS[c[0]].start - 0.05 && t < WORDS[c[c.length - 1]].end + 0.35);
+  if (ci < 0) ci = CHUNKS.reduce((best, c, i) => WORDS[c[0]].start <= t ? i : best, 0);
+  const idx = CHUNKS[ci];
+  ui.save(); ui.font = `800 76px ${FONT}`; ui.textBaseline = 'middle';
+  const sp = 22, widths = idx.map(i => ui.measureText(WORDS[i].w).width), lines = [[]]; let lw = 0;
+  idx.forEach((i, k) => { if (lw + widths[k] > 920 && lines[lines.length - 1].length) { lines.push([]); lw = 0; } lines[lines.length - 1].push(k); lw += widths[k] + sp; });
+  lines.forEach((ks, li) => {
+    const total = ks.reduce((s, k) => s + widths[k], 0) + sp * (ks.length - 1); let x = W / 2 - total / 2; const y = 330 + li * 96;
+    for (const k of ks) {
+      const wd = WORDS[idx[k]], on = t >= wd.start, pop = seg(t, wd.start, wd.start + 0.12);
+      ui.save(); ui.shadowColor = 'rgba(0,0,0,0.65)'; ui.shadowBlur = 18; ui.fillStyle = on ? C.white : C.dim; ui.globalAlpha = on ? 1 : 0.8;
+      ui.translate(x + widths[k] / 2, y); const s = on ? lerp(1.12, 1, pop) : 1; ui.scale(s, s); ui.fillText(wd.w, -widths[k] / 2, 0); ui.restore();
+      if (wd.box) selBox(x - 14, y - 50, widths[k] + 28, 100, seg(t, wd.start, wd.start + 0.15));
+      x += widths[k] + sp;
+    }
+  });
+  ui.restore();
+}
+const toScreen = v => { const p = v.clone().project(camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+function cam(px, py, pz, lx = 0, ly = 0, lz = 0) { camera.position.set(px, py, pz); camera.lookAt(lx, ly, lz); camera.updateMatrixWorld(); }
+function hideAll() { [gMachine, rayStreak, gBits, gSky, gChip, gPC].forEach(o => o.visible = false); }
+
+// ---------- shots ----------
+function renderFrame(t) {
+  t = clamp(t, 0, DURATION - 1e-4); hideAll(); ui.clearRect(0, 0, W, H);
+  const ov = [];
+  if (t < P(4)) {                                        // 1. +4,096 votes nobody cast; not a hacker; it's space
+    gMachine.visible = true; drawScreen('count', seg(t, P(1) + 0.8, PE(1) - 0.4));
+    gMachine.rotation.y = lerp(-0.35, 0.2, seg(t, 0, P(4)));
+    const up = seg(t, P(3) - 0.2, P(3) + 0.6);         // "It's space": tilt up to the sky
+    cam(0, lerp(0.6, 2.5, up), lerp(12, 11, seg(t, 0, 6)), 0, lerp(1.6, 6, up), 0);
+    rayStreak.visible = t > P(3); const rk = seg(t, P(3), PE(3) + 0.3); rayStreak.position.set(lerp(2.5, 0, rk), lerp(14, 0.6, rk), lerp(-3, -0.4, rk)); rayStreak.scale.setScalar(1.4 + 0.6 * Math.sin(t * 40) ** 2);
+    ov.push(() => {
+      chipC('Belgium · 2003', 1280, win(t, 0.2, P(2)), C.cyan, false);
+      chipC('Ballots behind them: 0', 1280, win(t, P(1) + 2.6, P(2) + 0.2), C.red, false);
+      chip('Suspect: hacker?', 300, 1290, null, null, win(t, P(2) + 0.6, P(3) + 0.1), C.red, false); badge(860, 1290, false, win(t, P(2) + 1.4, P(3) + 0.1, 0.2));
+      chipC('Suspect: SPACE', 1290, seg(t, P(3) + 0.2, P(3) + 0.5), C.box, false);
+    });
+  } else if (t < P(9)) {                                 // 2. Schaerbeek, impossible count, recount −4,096
+    gMachine.visible = true;
+    if (t < P(7)) drawScreen('bars', seg(t, P(5), PE(6))); else drawScreen('recount', seg(t, P(8) + 0.3, PE(8) - 0.2));
+    gMachine.rotation.y = lerp(0.25, -0.25, seg(t, P(4), P(9)));
+    cam(lerp(1.5, -0.8, seg(t, P(4), P(9))), 0.7, lerp(11.5, 10, seg(t, P(4), P(9))), 0, 1.5, 0);
+    ov.push(() => {
+      chipC('Schaerbeek · near Brussels', 1310, win(t, P(4) + 0.2, P(5)), C.cyan, false);
+      chipC('Electronic voting machines', 1410, win(t, P(4) + 2.0, P(5)), C.cyan, false);
+      chipC('More votes than her whole list', 1310, win(t, P(6) + 0.3, P(7) + 0.3), C.red, false);
+      chipC('RECOUNT', 1310, win(t, P(7), P(8) + 0.4), C.amber, false);
+      bigText('−4,096', 1350, win(t, P(8) + 1.2, P(9) + 0.05, 0.2), 140, C.green);
+    });
+  } else if (t < P(14)) {                                // 3. the clue: 4096 = 2^12 = one bit
+    gBits.visible = true;
+    const show = seg(t, P(11) + 0.4, P(12));           // binary appears
+    bits.forEach((b, i) => { const isTop = i === 0, flip = isTop ? seg(t, P(13) + 0.1, P(13) + 0.7) : 0; b.rotation.y = Math.PI * flip; b.scale.setScalar(lerp(0.01, 1, seg(show, i / 20, i / 20 + 0.5))); });
+    bitGlow.position.set(bits[0].position.x, 0, 0.05); bitGlow.material.opacity = seg(t, P(12) + 1.0, P(12) + 1.4) * (0.6 + 0.4 * Math.sin(t * 8) ** 2);
+    gBits.rotation.x = -0.15; gBits.rotation.y = lerp(0.25, -0.1, seg(t, P(9), P(14)));
+    cam(0, 0.3, lerp(22, 19, seg(t, P(9), P(14))), 0, 0.6, 0);
+    ov.push(() => {
+      bigText('4,096', 1050, win(t, P(9) + 0.1, P(11) + 0.5), 170, C.gold);
+      bigText('= 2¹²', 1230, win(t, P(11) + 0.6, P(12) + 0.3), 130, C.white);
+      const b0 = toScreen(bits[0].getWorldPosition(V(0, 0, 0)));
+      chip('bit 12 = 4,096', 560, 1240, b0[0], b0[1] + 40, seg(t, P(12) + 1.0, P(12) + 1.4), C.box);
+      chipC('0 → 1', 1400, seg(t, P(13) + 0.4, P(13) + 0.8), C.red);
+    });
+  } else if (t < P(20)) {                                // 4. cosmic rays → atmosphere → shower → through you
+    gSky.visible = true;
+    const k = t - P(14), hitT = P(16) + 1.6, ft = t - hitT;
+    const pk = seg(t, P(15), hitT); primary.position.set(lerp(2.5, 0, pk), lerp(16, 0.3, pk), lerp(-4, 0, pk)); primary.visible = ft < 0.2 && t > P(15) - 0.2;
+    primary.scale.setScalar(1.6 + 0.6 * Math.sin(t * 50) ** 2);
+    const pos = shower.geometry.attributes.position.array, sk = clamp(ft / 2.6);
+    for (let i = 0; i < NS; i++) { const d = clamp(sk * 1.25 - SHD[i] * 0.25) * 2.4; pos[i * 3] = SH[i * 3] * d * 2.2; pos[i * 3 + 1] = 0.3 - d; pos[i * 3 + 2] = SH[i * 3 + 2] * d * 2.2; }
+    shower.geometry.attributes.position.needsUpdate = true; shower.visible = ft > 0; shower.material.opacity = 1 - seg(t, P(20) - 0.2, P(20));
+    gYou.visible = t > P(17); gYou.scale.setScalar(seg(t, P(17), P(17) + 0.4));
+    head.material.emissive = new THREE.Color(0x38bdf8); head.material.emissiveIntensity = t > P(18) ? 0.6 * (0.5 + 0.5 * Math.sin(t * 12)) : 0;
+    cam(lerp(0, 1.2, seg(k, 0, 10)), lerp(3.5, 0.4, seg(t, P(15), P(18))), lerp(11, 6.5, seg(t, P(15), P(19))), 0, lerp(2, -0.6, seg(t, P(15), P(18))), 0);
+    ov.push(() => {
+      bigText('?', 1100, win(t, P(14) + 0.3, P(15) + 0.1), 240, C.white);
+      chipC('Cosmic ray: a particle from space', 1300, win(t, P(15) + 0.1, P(16) + 0.4), C.cyan, false);
+      chipC('Hits the atmosphere', 1300, win(t, P(16) + 0.4, P(16) + 3.2), C.cyan, false);
+      chipC('Particle shower', 1300, win(t, P(16) + 3.2, P(17) + 0.3), C.cyan, false);
+      const y = toScreen(gYou.getWorldPosition(V(0, 0.4, 0)));
+      chip('You', y[0] + 200, y[1] - 60, y[0] + 20, y[1], seg(t, P(18), P(18) + 0.3), C.amber, false);
+      chipC('Right now', 1420, seg(t, P(19), P(19) + 0.2), C.amber, false);
+    });
+  } else if (t < P(22)) {                                // 5. hits a memory chip → bit flips
+    gChip.visible = true; shield.visible = false;
+    const hit = P(21) + 0.3, hk = seg(t, P(20) + 0.6, hit);
+    const cp = cellMeshes[HIT].position; chipRay.visible = t < hit; chipRay.position.set(lerp(cp.x + 2, cp.x, hk), lerp(6, cp.y, hk), lerp(cp.z - 1, cp.z, hk));
+    cellMeshes[HIT].material = t > hit ? cellHit : cellOff;
+    spark.position.set(cp.x, cp.y + 0.1, cp.z); spark.scale.setScalar(t > hit ? lerp(2.5, 0.8, seg(t, hit, hit + 0.8)) : 0.01);
+    gChip.rotation.y = lerp(0.6, 0.2, seg(t, P(20), P(22)));
+    cam(0, lerp(5, 3.6, seg(t, P(20), P(22))), lerp(6, 4.2, seg(t, P(20), P(22))), 0, 0, 0);
+    ov.push(() => {
+      chipC('Memory chip', 1360, win(t, P(20) + 0.1, P(21)), C.cyan, false);
+      const c = toScreen(cellMeshes[HIT].getWorldPosition(V(0, 0, 0)));
+      chip('0 → 1', c[0] + 220, c[1] + 220, c[0], c[1], seg(t, P(21) + 0.4, P(21) + 0.7), C.red);
+    });
+  } else if (t < P(24)) {                                // 6. no proof, no other explanation
+    gMachine.visible = true; drawScreen('recount', 1);
+    gMachine.rotation.y = lerp(-0.2, 0.2, seg(t, P(22), P(24)));
+    cam(0, 0.8, lerp(12, 11, seg(t, P(22), P(24))), 0, 1.5, 0);
+    ov.push(() => {
+      chip('Proven?', 300, 1300, null, null, seg(t, P(22) + 0.6, P(22) + 0.9), C.red, false); badge(800, 1300, false, seg(t, P(22) + 1.0, P(22) + 1.2));
+      chip('Other cause found?', 260, 1440, null, null, seg(t, P(23) + 0.8, P(23) + 1.1), C.red, false); badge(860, 1440, false, seg(t, P(23) + 1.6, P(23) + 1.8));
+    });
+  } else if (t < P(25)) {                                // 7. memory that checks itself (ECC)
+    gChip.visible = true; shield.visible = true; chipRay.visible = false; spark.scale.setScalar(0.01);
+    const fix = P(24) + 2.8; cellMeshes[HIT].material = t < fix ? cellHit : cellOff;
+    shield.scale.setScalar(lerp(0.4, 1, seg(t, P(24) + 1.6, P(24) + 2.4))); shield.material.opacity = seg(t, P(24) + 1.6, P(24) + 2.2); shield.rotation.z = t * 0.4;
+    gChip.rotation.y = 0.3 + (t - P(24)) * 0.15;
+    cam(0, 5.5, 6.5, 0, 0, 0);
+    ov.push(() => {
+      chipC('Servers · Planes · Spacecraft', 1300, win(t, P(24) + 0.2, P(25) + 0.2), C.cyan, false);
+      chipC('Error-correcting memory', 1420, seg(t, P(24) + 2.0, P(24) + 2.4), C.green, false);
+      const c = toScreen(cellMeshes[HIT].getWorldPosition(V(0, 0, 0)));
+      badge(c[0] + 120, c[1] - 120, true, win(t, P(24) + 2.8, P(25), 0.2));
+    });
+  } else {                                               // 8. your computer does something weird → visitor from space
+    gPC.visible = true;
+    const hit = P(26) + 0.2, glitch = t > hit ? (1 - seg(t, hit + 2.4, hit + 3.4)) : 0;
+    drawPC(t, glitch);
+    const rk = seg(t, P(25) + 1.8, hit); pcRay.visible = t < hit + 0.1 && t > P(25) + 1.6; pcRay.position.set(lerp(3, 0.3, rk), lerp(6, 0.1, rk), lerp(-2, 0.3, rk));
+    gPC.rotation.y = lerp(0.3, -0.15, seg(t, P(25), DURATION)); gPC.position.x = glitch > 0 ? (Math.sin(t * 90) * 0.03 * glitch) : 0;
+    cam(0, 0.2, lerp(10, 8.6, seg(t, P(25), DURATION)), 0, 0.6, 0);
+    ov.push(() => {
+      chipC('Not a bug?', 1320, win(t, P(26) + 0.2, P(27) + 0.2), C.red, false);
+      chipC('A visitor from space', 1320, seg(t, P(27) + 0.9, P(27) + 1.2), C.box, false);
+      chipC('Follow for more', 1440, seg(t, P(28), P(28) + 0.3), C.box, false);
+    });
+  }
+  renderer.render(scene, camera);
+  ov.forEach(f => f());
+  captions(t);
+  if (t > P(14) && t < P(22)) { ui.save(); ui.font = `500 30px ${FONT}`; ui.fillStyle = 'rgba(255,255,255,0.5)'; ui.textAlign = 'center'; ui.fillText('Conceptual illustration · not to scale', W / 2, 1560); ui.restore(); }
+}
+
+// ---------- control API ----------
+window.DURATION = DURATION; window.FPS = FPS;
+window.seek = t => { renderFrame(t); return true; };
+const params = new URLSearchParams(location.search);
+if (params.get('render') === '1') document.body.classList.add('render');
+else {
+  const fit = () => document.documentElement.style.setProperty('--s', Math.min(innerWidth / W, innerHeight / H));
+  fit(); addEventListener('resize', fit);
+  const vo = document.getElementById('vo');
+  document.addEventListener('click', () => vo.paused ? vo.play() : vo.pause());
+  const loop = () => { renderFrame(vo.currentTime || 0); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+}
+window.READY = true;
+renderFrame(+(params.get('t') || 0));
+</script>
+</body>
+</html>
