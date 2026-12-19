@@ -133,8 +133,11 @@ Each template takes data and cue words, picks its layout from `layout.js`, and v
 - Type scale at 1080 wide: captions 64–80, headings 72–96, labels 44–52, footnotes 32 minimum.
 
 ### 4.5 Audio
-- **TTS:** not chosen yet. A candidate that needs no new account: the Gemini key we already use offers TTS models (`gemini-3.8-flash-tts` appeared in the model list); untested. Alternatives: ElevenLabs or OpenAI TTS (new keys, and network access to their hosts).
-- **Word timestamps:** Whisper or WhisperX (local, a heavy install), or a Gemini transcription model (`gemini-3.5-transcribe` was listed; untested for word-level timing).
+- **TTS: ElevenLabs** (the channel's existing voice; keep the same voice ID and settings on every video so the channel sounds consistent).
+  - Call `POST https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps` with the key in the `xi-api-key` header. Besides the audio (base64) it returns an `alignment` with per-character start and end times; grouping characters into words gives `words.json` directly, so **no separate Whisper step is needed**.
+  - Record the voice ID, model and voice settings (stability, similarity, style, speed) in `production/voice.json` (no key in it), so every video uses identical settings.
+  - The API key is stored as a network secret on the cloud environment, never in the repository.
+- **Word timestamps:** from the ElevenLabs alignment (above). Fallback for audio from elsewhere: Whisper or WhisperX (local, a heavy install).
 - **Mix:** narration, a low music bed and sound effects on cue words (whoosh on cuts, impact on reveals, as in the hit Shorts); normalise loudness with ffmpeg `loudnorm`.
 
 ### 4.6 Rendering
@@ -160,7 +163,7 @@ A video is done only when the rendered MP4 passes QC and has been watched, not w
 | Script (from the idea plan) | ~15–30 min | ~5 min: Max drafts from the plan and playbook; the user edits |
 | Storyboard | ~30 min | ~3 min: generated as template calls |
 | Visuals | hours (custom code per scene) | ~10 min: templates + a few custom touches |
-| Narration + timing | manual | ~2 min: `tts` + `align`, cues resolve automatically |
+| Narration + timing | manual (ElevenLabs, then Whisper) | ~1 min: one ElevenLabs call returns audio and word timings; cues resolve automatically |
 | Render + mux | real-time capture, no audio | ~3–5 min, one command |
 | QC | by eye only | ~2 min: report + one watch |
 
@@ -174,7 +177,7 @@ A video is done only when the rendered MP4 passes QC and has been watched, not w
 
 ## 7. Open items
 - The other 1–2 files from the brief, and the full telescope file, were not received. Add the original files under `production/reference/` so future sessions can study them directly.
-- Choose and test a TTS voice and the alignment method.
+- Get the ElevenLabs voice ID, model and settings used on past videos; test the with-timestamps endpoint.
 - Confirm the vertical safe areas with a real screenshot of a published Short.
 
 ## Changelog
