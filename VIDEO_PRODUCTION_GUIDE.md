@@ -137,6 +137,8 @@ Each template takes data and cue words, picks its layout from `layout.js`, and v
   - Call `POST https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps` with the key in the `xi-api-key` header. Besides the audio (base64) it returns an `alignment` with per-character start and end times; grouping characters into words gives `words.json` directly, so **no separate Whisper step is needed**.
   - Record the voice ID, model and voice settings (stability, similarity, style, speed) in `production/voice.json` (no key in it), so every video uses identical settings.
   - The API key is stored as a network secret on the cloud environment, never in the repository.
+  - **Tested 2026-12-19:** with-timestamps works from the cloud session (HTTP 200; a 3.3s test line came back with clean word timings). The stored key is restricted: it can generate speech but lacks `voices_read`, so it can't list the account's voices. Get the voice ID from the ElevenLabs dashboard (Voices → the voice → copy ID), or add `voices_read` to the key.
+  - In scripts, send the header `xi-api-key: proxy-injected`; the network proxy replaces it with the real key.
 - **Word timestamps:** from the ElevenLabs alignment (above). Fallback for audio from elsewhere: Whisper or WhisperX (local, a heavy install).
 - **Mix:** narration, a low music bed and sound effects on cue words (whoosh on cuts, impact on reveals, as in the hit Shorts); normalise loudness with ffmpeg `loudnorm`.
 
