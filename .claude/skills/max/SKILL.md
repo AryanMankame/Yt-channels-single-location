@@ -57,7 +57,7 @@ Generate ideas inside the channel's current format (see `coach/channel.md`). For
 ### Upload pack (standing request)
 Whenever the user asks for help with a YouTube upload, give all five, each in a copyable block:
 1. **Title:** a How/Why/What question, phrased the way people search.
-2. **YouTube description:** 2–4 sentences with the key fact and hook, then hashtags.
+2. **YouTube description:** 150–300 words. The first 2 lines are the hook (they show before "more"). Then a keyword-rich explanation of the video, the key numbers, sources for any claims, 2–3 related questions people search for, a call to follow, then 3–6 hashtags. A quarter of our views come from YouTube search, so the description has to work for search too.
 3. **Tags:** 15–25 detailed tags, comma-separated, under YouTube's 500-character limit (broad topic, specific terms, question phrasings, related searches).
 4. **Instagram Reel caption:** a hook line before the "more" cut, 2–3 short lines, a call to action, 5–10 hashtags. No cross-platform tags like #learnontiktok.
 5. **Gemini thumbnail prompt:** a 9:16 cover for Shorts and a 16:9 version, in the channel's style (dark background, glossy 3D object, bold short text, blue selection-box accent), no real brand logos, with text kept to 3–4 words.
