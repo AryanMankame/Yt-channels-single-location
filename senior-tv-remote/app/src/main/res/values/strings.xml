@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TV Helper</string>
+    <string name="choose_source">What would you like to watch?</string>
+    <string name="tata_play">Tata Play</string>
+    <string name="others">Others</string>
+    <string name="coming_soon">Coming Soon</string>
+    <string name="connecting_tv">Connecting to TV…</string>
+    <string name="switching_tata">Switching to Tata Play…</string>
+    <string name="preparing_channels">Preparing your channels…</string>
+    <string name="retry">Try Again</string>
+    <string name="back">BACK</string>
+    <string name="home">HOME</string>
+    <string name="done">Done</string>
+    <string name="vol_up">Louder</string>
+    <string name="vol_down">Softer</string>
+    <string name="mute">Mute / Unmute</string>
+    <string name="edit">Edit</string>
+    <string name="choose_category">What kind of channel?</string>
+    <string name="channel_sent">Channel sent to Tata Play</string>
+    <string name="sending">Changing channel…</string>
+    <string name="channel_no">Channel %1$d</string>
+    <string name="manual_switch">Please press the SOURCE button on the TV remote and choose %1$s. Then tap Done.</string>
+    <string name="err_tv">Unable to connect to TV. Please try again.</string>
+    <string name="err_hdmi">The TV did not change to Tata Play. Please try again.</string>
+    <string name="err_stb">Tata Play is not responding. Please check whether it is switched on.</string>
+    <string name="err_channel">The channel could not be changed. Please try again.</string>
+    <string name="err_blaster">The channel sender is not connected. Please ask your family to check it.</string>
+    <string name="err_not_configured">Setup is not finished. Please ask your family for help.</string>
+    <string name="err_no_number">This channel is not set up yet. Please ask your family.</string>
+    <string name="err_volume">The TV did not respond. Please try again.</string>
+    <string name="empty_genre">No channels here yet.</string>
+</resources>

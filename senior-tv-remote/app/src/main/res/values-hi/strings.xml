@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">टीवी सहायक</string>
+    <string name="choose_source">आप क्या देखना चाहेंगे?</string>
+    <string name="tata_play">टाटा प्ले</string>
+    <string name="others">अन्य</string>
+    <string name="coming_soon">जल्द आ रहा है</string>
+    <string name="connecting_tv">टीवी से जुड़ रहे हैं...</string>
+    <string name="switching_tata">टाटा प्ले चालू किया जा रहा है...</string>
+    <string name="preparing_channels">चैनल तैयार किए जा रहे हैं...</string>
+    <string name="retry">दोबारा कोशिश करें</string>
+    <string name="back">वापस जाएँ</string>
+    <string name="home">होम</string>
+    <string name="done">हो गया</string>
+    <string name="vol_up">आवाज़ बढ़ाएँ</string>
+    <string name="vol_down">आवाज़ घटाएँ</string>
+    <string name="mute">म्यूट / अनम्यूट</string>
+    <string name="edit">बदलाव</string>
+    <string name="choose_category">कौन-से चैनल देखना चाहेंगे?</string>
+    <string name="channel_sent">चैनल टाटा प्ले को भेज दिया गया</string>
+    <string name="sending">चैनल बदला जा रहा है...</string>
+    <string name="channel_no">चैनल %1$d</string>
+    <string name="manual_switch">कृपया टीवी रिमोट पर SOURCE बटन दबाएँ और %1$s चुनें। फिर \"हो गया\" दबाएँ।</string>
+    <string name="err_tv">टीवी से कनेक्ट नहीं हो पा रहा है। कृपया दोबारा कोशिश करें।</string>
+    <string name="err_hdmi">टीवी टाटा प्ले पर नहीं बदला। कृपया दोबारा कोशिश करें।</string>
+    <string name="err_stb">टाटा प्ले जवाब नहीं दे रहा है। कृपया जाँचें कि वह चालू है या नहीं।</string>
+    <string name="err_channel">चैनल नहीं बदला जा सका। कृपया दोबारा कोशिश करें।</string>
+    <string name="err_blaster">चैनल भेजने वाला उपकरण जुड़ा नहीं है। कृपया परिवार से जाँच करने को कहें।</string>
+    <string name="err_not_configured">सेटअप पूरा नहीं हुआ है। कृपया परिवार से मदद लें।</string>
+    <string name="err_no_number">यह चैनल अभी सेट नहीं है। कृपया परिवार से कहें।</string>
+    <string name="err_volume">टीवी ने जवाब नहीं दिया। कृपया दोबारा कोशिश करें।</string>
+    <string name="empty_genre">यहाँ अभी कोई चैनल नहीं है।</string>
+</resources>

@@ -8,6 +8,8 @@ _Last updated: 2026-12-20_
 
 **Audience-requested idea:** "Why is Earth's core still hot?" (uranium from dead stars, radioactive decay; a commenter asked about uranium).
 
+**Side project (not the channel):** `senior-tv-remote/`, an Android app for the user's grandfather (Samsung TV + Tata Play). Builds, unit tests pass, hardware-untested. See its README and docs/.
+
 ## Who's who
 - **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
 - **Max** is the channel's manager and coach (`.claude/skills/max/SKILL.md`). The user talks to Max by name.

@@ -1,0 +1,1279 @@
+{
+ "catalogVersion": 1,
+ "note": "Names only. No channel numbers are shipped - enter them in Admin > Channels. verified=false until a number is set.",
+ "genres": [
+  {
+   "id": "news_hi",
+   "en": "National Hindi News",
+   "hi": "राष्ट्रीय हिन्दी समाचार",
+   "icon": "news",
+   "order": 0
+  },
+  {
+   "id": "news_en",
+   "en": "National English News",
+   "hi": "राष्ट्रीय अंग्रेज़ी समाचार",
+   "icon": "news",
+   "order": 1
+  },
+  {
+   "id": "news_regional",
+   "en": "Regional News",
+   "hi": "क्षेत्रीय समाचार",
+   "icon": "news",
+   "order": 2
+  },
+  {
+   "id": "sports",
+   "en": "Sports",
+   "hi": "खेल",
+   "icon": "sports",
+   "order": 3
+  },
+  {
+   "id": "ent_hi",
+   "en": "Hindi Entertainment",
+   "hi": "हिन्दी मनोरंजन",
+   "icon": "tv",
+   "order": 4
+  },
+  {
+   "id": "movies_hi",
+   "en": "Hindi Movies",
+   "hi": "हिन्दी फ़िल्में",
+   "icon": "movie",
+   "order": 5
+  },
+  {
+   "id": "ent_en",
+   "en": "English Entertainment",
+   "hi": "अंग्रेज़ी मनोरंजन",
+   "icon": "tv",
+   "order": 6
+  },
+  {
+   "id": "movies_en",
+   "en": "English Movies",
+   "hi": "अंग्रेज़ी फ़िल्में",
+   "icon": "movie",
+   "order": 7
+  },
+  {
+   "id": "public_dd",
+   "en": "Doordarshan & Public Broadcasting",
+   "hi": "दूरदर्शन और सार्वजनिक प्रसारण",
+   "icon": "public",
+   "order": 8
+  },
+  {
+   "id": "sansad",
+   "en": "Sansad TV",
+   "hi": "संसद टीवी",
+   "icon": "public",
+   "order": 9
+  },
+  {
+   "id": "music",
+   "en": "Music",
+   "hi": "संगीत",
+   "icon": "music",
+   "order": 10
+  },
+  {
+   "id": "kids",
+   "en": "Kids & Family",
+   "hi": "बच्चे और परिवार",
+   "icon": "kids",
+   "order": 11
+  },
+  {
+   "id": "knowledge",
+   "en": "Knowledge & Documentary",
+   "hi": "ज्ञान और डॉक्यूमेंट्री",
+   "icon": "knowledge",
+   "order": 12
+  },
+  {
+   "id": "devotional",
+   "en": "Devotional & Spiritual",
+   "hi": "भक्ति और आध्यात्मिक",
+   "icon": "devotional",
+   "order": 13
+  },
+  {
+   "id": "business",
+   "en": "Business & Finance",
+   "hi": "व्यापार और वित्त",
+   "icon": "business",
+   "order": 14
+  },
+  {
+   "id": "lifestyle",
+   "en": "Lifestyle & General Entertainment",
+   "hi": "जीवनशैली और सामान्य मनोरंजन",
+   "icon": "lifestyle",
+   "order": 15
+  }
+ ],
+ "channels": [
+  {
+   "id": "aaj_tak",
+   "en": "Aaj Tak",
+   "hi": "आज तक",
+   "genres": [
+    "news_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "abp_news",
+   "en": "ABP News",
+   "hi": "एबीपी न्यूज़",
+   "genres": [
+    "news_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "india_tv",
+   "en": "India TV",
+   "hi": "इंडिया टीवी",
+   "genres": [
+    "news_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "zee_news",
+   "en": "Zee News",
+   "hi": "ज़ी न्यूज़",
+   "genres": [
+    "news_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "news18_india",
+   "en": "News18 India",
+   "hi": "न्यूज़18 इंडिया",
+   "genres": [
+    "news_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "ndtv_india",
+   "en": "NDTV India",
+   "hi": "एनडीटीवी इंडिया",
+   "genres": [
+    "news_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "republic_bharat",
+   "en": "Republic Bharat",
+   "hi": "रिपब्लिक भारत",
+   "genres": [
+    "news_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "tv9_bharatvarsh",
+   "en": "TV9 Bharatvarsh",
+   "hi": "टीवी9 भारतवर्ष",
+   "genres": [
+    "news_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "dd_news",
+   "en": "DD News",
+   "hi": "डीडी न्यूज़",
+   "genres": [
+    "news_hi",
+    "news_en",
+    "public_dd"
+   ],
+   "language": "Hindi/English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "ndtv_24x7",
+   "en": "NDTV 24x7",
+   "hi": null,
+   "genres": [
+    "news_en"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "india_today",
+   "en": "India Today",
+   "hi": null,
+   "genres": [
+    "news_en"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "times_now",
+   "en": "Times Now",
+   "hi": null,
+   "genres": [
+    "news_en"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "cnn_news18",
+   "en": "CNN-News18",
+   "hi": null,
+   "genres": [
+    "news_en"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "wion",
+   "en": "WION",
+   "hi": null,
+   "genres": [
+    "news_en"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "republic_tv",
+   "en": "Republic TV",
+   "hi": null,
+   "genres": [
+    "news_en"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "abp_majha",
+   "en": "ABP Majha",
+   "hi": null,
+   "genres": [
+    "news_regional"
+   ],
+   "language": "Marathi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "abp_ananda",
+   "en": "ABP Ananda",
+   "hi": null,
+   "genres": [
+    "news_regional"
+   ],
+   "language": "Bengali",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "news18_lokmat",
+   "en": "News18 Lokmat",
+   "hi": null,
+   "genres": [
+    "news_regional"
+   ],
+   "language": "Marathi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "tv9_gujarati",
+   "en": "TV9 Gujarati",
+   "hi": null,
+   "genres": [
+    "news_regional"
+   ],
+   "language": "Gujarati",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "news18_rajasthan",
+   "en": "News18 Rajasthan",
+   "hi": null,
+   "genres": [
+    "news_regional"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "news18_mp_chhattisgarh",
+   "en": "News18 MP Chhattisgarh",
+   "hi": null,
+   "genres": [
+    "news_regional"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "news18_up_uttarakhand",
+   "en": "News18 UP Uttarakhand",
+   "hi": null,
+   "genres": [
+    "news_regional"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "zee_bihar_jharkhand",
+   "en": "Zee Bihar Jharkhand",
+   "hi": null,
+   "genres": [
+    "news_regional"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "star_sports_1_hindi",
+   "en": "Star Sports 1 Hindi",
+   "hi": "स्टार स्पोर्ट्स 1 हिन्दी",
+   "genres": [
+    "sports"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "star_sports_1",
+   "en": "Star Sports 1",
+   "hi": null,
+   "genres": [
+    "sports"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "star_sports_2",
+   "en": "Star Sports 2",
+   "hi": null,
+   "genres": [
+    "sports"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "sony_sports_ten_1",
+   "en": "Sony Sports Ten 1",
+   "hi": null,
+   "genres": [
+    "sports"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "sony_sports_ten_2",
+   "en": "Sony Sports Ten 2",
+   "hi": null,
+   "genres": [
+    "sports"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "sports18_1",
+   "en": "Sports18 1",
+   "hi": null,
+   "genres": [
+    "sports"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "dd_sports",
+   "en": "DD Sports",
+   "hi": "डीडी स्पोर्ट्स",
+   "genres": [
+    "sports",
+    "public_dd"
+   ],
+   "language": "Hindi/English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "star_plus",
+   "en": "Star Plus",
+   "hi": "स्टार प्लस",
+   "genres": [
+    "ent_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "zee_tv",
+   "en": "Zee TV",
+   "hi": "ज़ी टीवी",
+   "genres": [
+    "ent_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "sony_entertainment_television",
+   "en": "Sony Entertainment Television",
+   "hi": "सोनी",
+   "genres": [
+    "ent_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "colors",
+   "en": "Colors",
+   "hi": "कलर्स",
+   "genres": [
+    "ent_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "sony_sab",
+   "en": "Sony SAB",
+   "hi": "सोनी सब",
+   "genres": [
+    "ent_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "andtv",
+   "en": "&TV",
+   "hi": "एंड टीवी",
+   "genres": [
+    "ent_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "star_bharat",
+   "en": "Star Bharat",
+   "hi": "स्टार भारत",
+   "genres": [
+    "ent_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "dangal",
+   "en": "Dangal",
+   "hi": "दंगल",
+   "genres": [
+    "ent_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "zee_anmol",
+   "en": "Zee Anmol",
+   "hi": "ज़ी अनमोल",
+   "genres": [
+    "ent_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "sony_pal",
+   "en": "Sony PAL",
+   "hi": "सोनी पल",
+   "genres": [
+    "ent_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "star_gold",
+   "en": "Star Gold",
+   "hi": "स्टार गोल्ड",
+   "genres": [
+    "movies_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "zee_cinema",
+   "en": "Zee Cinema",
+   "hi": "ज़ी सिनेमा",
+   "genres": [
+    "movies_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "sony_max",
+   "en": "Sony MAX",
+   "hi": "सोनी मैक्स",
+   "genres": [
+    "movies_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "andpictures",
+   "en": "&pictures",
+   "hi": "एंड पिक्चर्स",
+   "genres": [
+    "movies_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "colors_cineplex",
+   "en": "Colors Cineplex",
+   "hi": "कलर्स सिनेप्लेक्स",
+   "genres": [
+    "movies_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "star_utsav_movies",
+   "en": "Star Utsav Movies",
+   "hi": null,
+   "genres": [
+    "movies_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "zee_bollywood",
+   "en": "Zee Bollywood",
+   "hi": null,
+   "genres": [
+    "movies_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "b4u_movies",
+   "en": "B4U Movies",
+   "hi": null,
+   "genres": [
+    "movies_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "sony_wah",
+   "en": "Sony Wah",
+   "hi": null,
+   "genres": [
+    "movies_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "zee_anmol_cinema",
+   "en": "Zee Anmol Cinema",
+   "hi": null,
+   "genres": [
+    "movies_hi"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "star_world",
+   "en": "Star World",
+   "hi": null,
+   "genres": [
+    "ent_en"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "zee_cafe",
+   "en": "Zee Cafe",
+   "hi": null,
+   "genres": [
+    "ent_en"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "comedy_central",
+   "en": "Comedy Central",
+   "hi": null,
+   "genres": [
+    "ent_en"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "axn",
+   "en": "AXN",
+   "hi": null,
+   "genres": [
+    "ent_en"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "star_movies",
+   "en": "Star Movies",
+   "hi": null,
+   "genres": [
+    "movies_en"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "andflix",
+   "en": "&flix",
+   "hi": null,
+   "genres": [
+    "movies_en"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "sony_pix",
+   "en": "Sony PIX",
+   "hi": null,
+   "genres": [
+    "movies_en"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "hbo",
+   "en": "HBO",
+   "hi": null,
+   "genres": [
+    "movies_en"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "movies_now",
+   "en": "Movies Now",
+   "hi": null,
+   "genres": [
+    "movies_en"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "mn",
+   "en": "MN+",
+   "hi": null,
+   "genres": [
+    "movies_en"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "romedy_now",
+   "en": "Romedy Now",
+   "hi": null,
+   "genres": [
+    "movies_en"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "zee_studio",
+   "en": "Zee Studio",
+   "hi": null,
+   "genres": [
+    "movies_en"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "dd_national",
+   "en": "DD National",
+   "hi": "डीडी नेशनल",
+   "genres": [
+    "public_dd"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "dd_india",
+   "en": "DD India",
+   "hi": "डीडी इंडिया",
+   "genres": [
+    "public_dd"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "dd_bharati",
+   "en": "DD Bharati",
+   "hi": "डीडी भारती",
+   "genres": [
+    "public_dd"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "dd_kisan",
+   "en": "DD Kisan",
+   "hi": "डीडी किसान",
+   "genres": [
+    "public_dd"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "sansad_tv",
+   "en": "Sansad TV",
+   "hi": "संसद टीवी",
+   "genres": [
+    "sansad",
+    "public_dd"
+   ],
+   "language": "Hindi/English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "9xm",
+   "en": "9XM",
+   "hi": null,
+   "genres": [
+    "music"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "mtv",
+   "en": "MTV",
+   "hi": null,
+   "genres": [
+    "music"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "mtv_beats",
+   "en": "MTV Beats",
+   "hi": null,
+   "genres": [
+    "music"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "b4u_music",
+   "en": "B4U Music",
+   "hi": null,
+   "genres": [
+    "music"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "zing",
+   "en": "Zing",
+   "hi": null,
+   "genres": [
+    "music"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "mastiii",
+   "en": "Mastiii",
+   "hi": null,
+   "genres": [
+    "music"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "sony_mix",
+   "en": "Sony Mix",
+   "hi": null,
+   "genres": [
+    "music"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "pogo",
+   "en": "Pogo",
+   "hi": null,
+   "genres": [
+    "kids"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "cartoon_network",
+   "en": "Cartoon Network",
+   "hi": null,
+   "genres": [
+    "kids"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "nick",
+   "en": "Nick",
+   "hi": null,
+   "genres": [
+    "kids"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "sonic",
+   "en": "Sonic",
+   "hi": null,
+   "genres": [
+    "kids"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "disney_channel",
+   "en": "Disney Channel",
+   "hi": null,
+   "genres": [
+    "kids"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "hungama",
+   "en": "Hungama",
+   "hi": null,
+   "genres": [
+    "kids"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "discovery_kids",
+   "en": "Discovery Kids",
+   "hi": null,
+   "genres": [
+    "kids"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "sony_yay",
+   "en": "Sony YAY!",
+   "hi": null,
+   "genres": [
+    "kids"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "discovery_channel",
+   "en": "Discovery Channel",
+   "hi": null,
+   "genres": [
+    "knowledge"
+   ],
+   "language": "Hindi/English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "national_geographic",
+   "en": "National Geographic",
+   "hi": null,
+   "genres": [
+    "knowledge"
+   ],
+   "language": "Hindi/English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "animal_planet",
+   "en": "Animal Planet",
+   "hi": null,
+   "genres": [
+    "knowledge"
+   ],
+   "language": "Hindi/English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "history_tv18",
+   "en": "History TV18",
+   "hi": null,
+   "genres": [
+    "knowledge"
+   ],
+   "language": "Hindi/English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "sony_bbc_earth",
+   "en": "Sony BBC Earth",
+   "hi": null,
+   "genres": [
+    "knowledge"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "discovery_science",
+   "en": "Discovery Science",
+   "hi": null,
+   "genres": [
+    "knowledge"
+   ],
+   "language": "Hindi/English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "nat_geo_wild",
+   "en": "Nat Geo Wild",
+   "hi": null,
+   "genres": [
+    "knowledge"
+   ],
+   "language": "Hindi/English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "aastha",
+   "en": "Aastha",
+   "hi": "आस्था",
+   "genres": [
+    "devotional"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "sanskar",
+   "en": "Sanskar",
+   "hi": "संस्कार",
+   "genres": [
+    "devotional"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "sadhna",
+   "en": "Sadhna",
+   "hi": "साधना",
+   "genres": [
+    "devotional"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "ishwar_tv",
+   "en": "Ishwar TV",
+   "hi": "ईश्वर टीवी",
+   "genres": [
+    "devotional"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "aastha_bhajan",
+   "en": "Aastha Bhajan",
+   "hi": "आस्था भजन",
+   "genres": [
+    "devotional"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "cnbc_awaaz",
+   "en": "CNBC Awaaz",
+   "hi": "सीएनबीसी आवाज़",
+   "genres": [
+    "business"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "cnbc_tv18",
+   "en": "CNBC-TV18",
+   "hi": null,
+   "genres": [
+    "business"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "et_now",
+   "en": "ET Now",
+   "hi": null,
+   "genres": [
+    "business"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "zee_business",
+   "en": "Zee Business",
+   "hi": "ज़ी बिज़नेस",
+   "genres": [
+    "business"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "ndtv_profit",
+   "en": "NDTV Profit",
+   "hi": null,
+   "genres": [
+    "business"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "tlc",
+   "en": "TLC",
+   "hi": null,
+   "genres": [
+    "lifestyle"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "travelxp_hd",
+   "en": "Travelxp HD",
+   "hi": null,
+   "genres": [
+    "lifestyle"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "fashion_tv",
+   "en": "Fashion TV",
+   "hi": null,
+   "genres": [
+    "lifestyle"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "zee_khana_khazana",
+   "en": "Zee Khana Khazana",
+   "hi": "ज़ी खाना खज़ाना",
+   "genres": [
+    "lifestyle"
+   ],
+   "language": "Hindi",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "living_foodz",
+   "en": "Living Foodz",
+   "hi": null,
+   "genres": [
+    "lifestyle"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  },
+  {
+   "id": "colors_infinity",
+   "en": "Colors Infinity",
+   "hi": null,
+   "genres": [
+    "lifestyle"
+   ],
+   "language": "English",
+   "number": null,
+   "verified": false
+  }
+ ]
+}
