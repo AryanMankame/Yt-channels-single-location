@@ -200,3 +200,10 @@ Format: "a surprising fact about YOUR life/money/tech → the hidden physics beh
 - Why can't you make a proper cup of tea on Mount Everest? (Same boiling-point physics.)
 - **How do New Year's fireworks and space telescopes use the same trick?** Timely: post before Dec 31.
 - Why is the North Star slowly being replaced? (Earth's wobble; global version of the Makar Sankranti idea.) Keep Sankranti as a regional variant.
+
+## Results log
+| Date | Short | YouTube views | Instagram views | Verdict |
+|---|---|---|---|---|
+| 2026-12-20 | How did the gold in your jewellery come from dead stars? (ZKx78kr7C_w) | 1.6K | 1,348 | **HIT** (about 5x normal). A viewer asked 2 follow-ups: uranium, heaviest atom. |
+| 2026-12-20 | Does Your Body Slow Down Near a Black Hole? (-wzq9unjzfE) | 53 | n/a | Flop. Re-check Dec 24 for the remake decision. |
+| 2026-12-20 | How Did We Photograph a Black Hole? | 105 | n/a | Flop |

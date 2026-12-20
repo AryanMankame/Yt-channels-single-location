@@ -4,6 +4,8 @@ The living summary of where Learn Things Fast stands: what's made, what's posted
 
 _Last updated: 2026-12-20_
 
+**Streak (S1):** the gold Short hit, so the next Shorts ride its angle, a series on "elements forged by dead stars": 1) Why is Earth's core still hot? (uranium) 2) What's the heaviest atom a dying star can make? (plutonium-244 on the seafloor). Still post the cosmic-ray Short (already made).
+
 **Audience-requested idea:** "Why is Earth's core still hot?" (uranium from dead stars, radioactive decay; a commenter asked about uranium).
 
 ## Who's who
@@ -38,14 +40,14 @@ Rendered MP4s (`production/videos/*/out/`) are **not** in git: re-render from so
 ## Videos
 | # | Short | Status | Files |
 |---|---|---|---|
-| 1 | How did the gold in your jewellery come from dead stars? | **Made** (69s, narrated); upload pack done; thumbnail fixed (`thumbnail_9x16.png`). **Posted** on YouTube: https://youtube.com/shorts/ZKx78kr7C_w (views not yet logged). Comment thread about uranium; the user replied. **Correction needed:** the script implies the 2017 merger's gold reached Earth; fix the description and pin the clarification comment. | `production/videos/gold-dead-stars/` |
+| 1 | How did the gold in your jewellery come from dead stars? | **Made** (69s, narrated); upload pack done; thumbnail fixed (`thumbnail_9x16.png`). **Posted** on YouTube: https://youtube.com/shorts/ZKx78kr7C_w **1.6K views on YouTube + 1,348 on Instagram by Dec 20 (about 5x normal: a HIT)**. Comment thread about uranium; the user replied. **Correction needed:** the script implies the 2017 merger's gold reached Earth; fix the description and pin the clarification comment. | `production/videos/gold-dead-stars/` |
 | 2 | How did a particle from space add 4,096 votes to an election? | **Made** (70.6s, narrated). Upload pack not yet given. Not posted. | `production/videos/cosmic-ray-votes/` |
 | 3 | Why do trading firms pay millions to beat the speed of light? | Next: script not written. | |
 
 **Posting plan (the rest):** 4) How much younger are you because Earth flies at 370 km/s? 5) How did a student explain the stock market 5 years before Einstein explained atoms? Then: the black hole remake (only if the old one stays well under 295 views; check it around Dec 24), old spacecraft chips, the stock market's GPS clocks, WiFi vs. microwave, market crashes vs. earthquakes. Full details in `coach/channel.md`.
 
 ## Key numbers (Studio, Nov 20 – Dec 17)
-6,198 views, 18 subscribers, 25% of views from search, 98.8% male, mostly aged 25–44, US 22% / India 20%. Normal ≈ 295 views per Short; hit = 3x ≈ 890+. Hits: Bitcoin 1.7K, Neutron stars 1.3K, B-2 1.2K, Telescope 1K (all motion-graphics How/Why explainers). Flops: AI-cinematic visuals and disaster stories.
+6,198 views, 18 subscribers (21 by Dec 20), 25% of views from search, 98.8% male, mostly aged 25–44, US 22% / India 20%. Normal ≈ 295 views per Short; hit = 3x ≈ 890+. Hits: Bitcoin 1.7K, Neutron stars 1.3K, B-2 1.2K, Telescope 1K (all motion-graphics How/Why explainers). Flops: AI-cinematic visuals and disaster stories.
 
 ## Open items
 - **Uplika** (posting from here): plugin installed, `api.uplika.com` allowed on the environment, but the user hasn't authorised it yet (`/mcp` → uplika → Authenticate). The plugin lives in the container and needs reinstalling in a fresh one: `claude plugin marketplace add uplika/uplika-plugin && claude plugin install uplika@uplika --scope user`.
