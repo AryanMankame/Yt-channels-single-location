@@ -1,0 +1,59 @@
+# Project status: read this first in every new session
+
+The living summary of where Learn Things Fast stands: what's made, what's posted, what's next. **Update it at the end of every session** (and whenever something is made, posted or decided), then commit and push. Details live in the files linked here.
+
+_Last updated: 2026-12-20_
+
+## Who's who
+- **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
+- **Max** is the channel's manager and coach (`.claude/skills/max/SKILL.md`). The user talks to Max by name.
+
+## Where everything is
+| What | Where |
+|---|---|
+| Rules learned (hooks, titles, topics, editing) | `coach/playbook.md` |
+| Channel profile, Studio analytics, audit, idea list, posting plan, decisions | `coach/channel.md` |
+| Notes on videos studied (S1 3,098-Shorts study, S2 psychology, S3 competitor gold Shorts) | `coach/sources/` |
+| Gemini watch logs of our own Shorts | `coach/shorts/` |
+| How we build videos (architecture, QC, path to 30 min) | `VIDEO_PRODUCTION_GUIDE.md` |
+| Reference format (speedy_devv: 3D objects, karaoke captions, blue selection box, mascot) | `production/reference/speedy_devv/STYLE_NOTES.md` |
+| Video source code (Three.js + 2D overlay, one folder per video) | `production/videos/<slug>/index.html` |
+| Renderer (frame-exact MP4) | `production/tools/render.js` |
+
+## The production workflow (how we make each Short)
+1. **Idea:** the next one from the posting plan in `coach/channel.md`.
+2. **Script:** Max writes it, following the playbook (negation or question hook, a twist within 5s, one true jaw-drop number, a "you" payoff, 40–60s, facts checked). The user pastes it into **ElevenLabs** and uploads the MP3.
+3. **Timing:** detect pauses with `ffmpeg silencedetect` (-35 dB, 0.18s). They match the script's phrases; spread words within each phrase. (The ElevenLabs key can't do speech-to-text, and the user brings the audio anyway.)
+4. **Build:** copy the latest `production/videos/<slug>/index.html` as a template; write the `PHRASES` table and the shots (cue everything to phrase starts with `P(i)`).
+5. **Check:** `node tools/render.js videos/<slug> --stills ...`, make a contact sheet, look at it, fix overlaps and empty frames.
+6. **Render:** `node tools/render.js videos/<slug> --name silent.mp4`, then mux with ffmpeg (`-c:v copy -c:a aac`). Run `freezedetect` (nothing still for more than 2s). About 6–8 minutes for 70s.
+7. **Upload pack:** title, a full description (150–300 words), tags, an Instagram caption and a Gemini thumbnail prompt (the standing rule in `CLAUDE.md`). The user makes the thumbnail in Gemini; Max can fix it locally (PIL/OpenCV).
+8. **Log** the video below and in `coach/channel.md`.
+
+Setup a new session needs: `cd production && npm install` (Three.js). Chromium, Playwright and ffmpeg are preinstalled. The ElevenLabs key is a network secret on the cloud environment. The Gemini key (`~/.config/watch/.env`) is lost on reset: ask the user again if it's needed.
+Rendered MP4s (`production/videos/*/out/`) are **not** in git: re-render from source if they're missing.
+
+## Videos
+| # | Short | Status | Files |
+|---|---|---|---|
+| 1 | How did the gold in your jewellery come from dead stars? | **Made** (69s, narrated); upload pack done; thumbnail fixed (`thumbnail_9x16.png`). **Not yet posted** (the user posts by hand; Uplika isn't signed in). | `production/videos/gold-dead-stars/` |
+| 2 | How did a particle from space add 4,096 votes to an election? | **Made** (70.6s, narrated). Upload pack not yet given. Not posted. | `production/videos/cosmic-ray-votes/` |
+| 3 | Why do trading firms pay millions to beat the speed of light? | Next: script not written. | |
+
+**Posting plan (the rest):** 4) How much younger are you because Earth flies at 370 km/s? 5) How did a student explain the stock market 5 years before Einstein explained atoms? Then: the black hole remake (only if the old one stays well under 295 views; check it around Dec 24), old spacecraft chips, the stock market's GPS clocks, WiFi vs. microwave, market crashes vs. earthquakes. Full details in `coach/channel.md`.
+
+## Key numbers (Studio, Nov 20 – Dec 17)
+6,198 views, 18 subscribers, 25% of views from search, 98.8% male, mostly aged 25–44, US 22% / India 20%. Normal ≈ 295 views per Short; hit = 3x ≈ 890+. Hits: Bitcoin 1.7K, Neutron stars 1.3K, B-2 1.2K, Telescope 1K (all motion-graphics How/Why explainers). Flops: AI-cinematic visuals and disaster stories.
+
+## Open items
+- **Uplika** (posting from here): plugin installed, `api.uplika.com` allowed on the environment, but the user hasn't authorised it yet (`/mcp` → uplika → Authenticate). The plugin lives in the container and needs reinstalling in a fresh one: `claude plugin marketplace add uplika/uplika-plugin && claude plugin install uplika@uplika --scope user`.
+- **Mascot:** our own character (not a copy of speedy_devv's), still to design.
+- **Music and sound effects:** not added to the videos yet.
+- **Shared engine:** extract common code from the video folders (see the production guide) to speed up builds.
+- **The ElevenLabs voice ID** is unknown (the user generates the audio themselves, so not urgent).
+- **Feedback loop:** after posting, get each Short's views and stay rate from Studio and log them in `coach/channel.md`.
+
+## Session log
+- 2026-12-18: installed the watch skill; created Max; learned S1 and S2; audited all 12 Shorts; the user's idea research; a posting plan; Studio analytics.
+- 2026-12-19: production guide; ElevenLabs tested; speedy_devv reference format; S3 competitor scripts; built and rendered Short #1 (gold) and Short #2 (cosmic-ray votes); upload pack rule; fixed the thumbnail.
+- 2026-12-20: created this status file so every session starts with full context.

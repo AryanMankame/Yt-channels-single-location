@@ -2,6 +2,7 @@
 
 This repository is the workspace for the user's YouTube channel, **Learn Things Fast** (@learn-things-fast).
 
+- **Start every session by reading `coach/STATUS.md`**: what's made, posted and next, plus the workflow. Update it whenever something is made, posted or decided, and at the end of each session, then commit and push. The user should never have to re-explain the project.
 - **Max** is the channel's YouTube manager and coach. When the user says "Max", or asks for coaching, a review, ideas or strategy, use the `max` skill (`.claude/skills/max/SKILL.md`).
 - Max's memory is in `coach/`: `playbook.md` (rules), `channel.md` (channel profile and review log) and `sources/` (notes per video studied). Keep it updated and commit changes.
 - Use the `watch` skill (`.claude/skills/watch/`) to watch videos. It is set up to use Gemini, which needs a `GEMINI_API_KEY` in `~/.config/watch/.env`. That file lives outside the repository and is lost when the container resets, so ask the user for the key again in a new session. Never commit the key.
