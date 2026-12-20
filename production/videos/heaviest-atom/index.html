@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What's the heaviest atom dead stars can make?</title>
+<style>
+  html,body{margin:0;background:#000}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;transform-origin:0 0}
+  #stage canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  body:not(.render) #stage{transform:scale(var(--s,0.45))}
+</style>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="stage"><canvas id="gl" width="1080" height="1920"></canvas><canvas id="ui" width="1080" height="1920"></canvas></div>
+<audio id="vo" src="audio/narration.mp3" preload="auto"></audio>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const W = 1080, H = 1920, FPS = 30;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const sm = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const seg = (t, a, b) => sm((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const win = (t, a, b, f = 0.3) => seg(t, a, a + f) * (1 - seg(t, b - f, b));
+function rng(seed) { return () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const C = { white: '#FFFFFF', dim: '#9AA0A6', box: '#3B82F6', chip: 'rgba(17,24,39,0.82)', cyan: '#38BDF8', amber: '#F59E0B', gold: '#F5C451', red: '#EF4444', green: '#22C55E', pu: '#A78BFA' };
+const FONT = '"Inter","Helvetica Neue",Arial,sans-serif', MONO = '"JetBrains Mono","DejaVu Sans Mono",monospace';
+
+// ---------- narration timing (pauses from ffmpeg silencedetect, -35 dB, 0.18 s) ----------
+const PHRASES = [
+  [0.00, 2.45, "What's the heaviest atom dead stars can make?", 2],
+  [3.00, 4.68, "Normal stars stop at iron.", 4],
+  [5.16, 7.90, "To go heavier, you need two dead stars colliding.", 8],
+  [8.41, 12.39, "In that blast, atoms swallow neutrons so fast they keep growing.", 5],
+  [12.86, 13.34, "Gold.", 0],
+  [13.68, 14.08, "Platinum.", 0],
+  [14.44, 14.99, "Uranium.", 0],
+  [15.35, 16.50, "And even heavier.", 2],
+  [16.93, 17.97, "But there's a ceiling.", 3],
+  [18.42, 22.53, "Past a certain size, an atom gets so bloated it rips itself in two.", 10],
+  [22.95, 23.63, "That's fission,", 1],
+  [23.96, 26.23, "and it limits how big cosmic atoms can get.", 2],
+  [26.76, 29.02, "So what's the heaviest one that reaches Earth?", 7],
+  [29.50, 31.43, "Plutonium-244.", 0],
+  [31.94, 32.77, "But here's the problem.", 3],
+  [33.15, 35.94, "Half of it decays every 80 million years.", 5],
+  [36.42, 41.36, "Earth's heavy atoms came from older explosions, baked into the cloud that formed our solar system.", 6],
+  [41.89, 45.25, "Any plutonium from back then vanished billions of years ago.", 4],
+  [45.74, 50.18, "Yet scientists found a few atoms of it in rock from the bottom of the Pacific Ocean.", 15],
+  [50.70, 54.20, "That rock grows just a few millimetres every million years,", 5],
+  [54.45, 56.24, "so each layer works like a calendar.", 6],
+  [56.68, 60.07, "The plutonium sat in layers from the last ten million years.", 8],
+  [60.39, 61.67, "So it must be fresh.", 4],
+  [62.15, 64.96, "A nearby cosmic explosion blasted out dust.", 6],
+  [65.32, 67.54, "Our solar system drifted through that cloud,", 6],
+  [67.74, 72.07, "and the dust fell through our atmosphere, into the ocean, and settled on the sea floor.", 14],
+  [72.51, 75.85, "The heaviest atoms nature makes are still raining down on us,", 7],
+  [76.14, 77.37, "a few atoms at a time.", 2],
+  [78.00, 78.66, "Follow for more.", 0],
+];
+const DURATION = 79.4;
+const WORDS = [];
+PHRASES.forEach(([a, b, text, bi], pi) => {
+  const ws = text.split(' '), tot = ws.reduce((s, w) => s + w.length + 1, 0); let acc = 0;
+  ws.forEach((w, i) => { const s = a + (b - a) * acc / tot; acc += w.length + 1; WORDS.push({ w, start: s, end: a + (b - a) * acc / tot, phrase: pi, box: i === bi }); });
+});
+const CHUNKS = [];
+PHRASES.forEach((p, pi) => { const idx = WORDS.map((w, i) => i).filter(i => WORDS[i].phrase === pi); for (let k = 0; k < idx.length; k += 5) CHUNKS.push(idx.slice(k, k + 5)); });
+const P = i => PHRASES[i][0], PE = i => PHRASES[i][1];
+
+// ---------- three.js ----------
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 500);
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 5, 4); scene.add(key);
+scene.add(new THREE.AmbientLight(0x404a60, 0.8));
+function glowTex(inner, outer) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, inner); gr.addColorStop(0.25, outer); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c);
+}
+const TEX_DOT = glowTex('rgba(255,255,255,1)', 'rgba(255,255,255,0.35)');
+const TEX_BLUE = glowTex('rgba(255,255,255,1)', 'rgba(120,180,255,0.45)');
+const TEX_FLASH = glowTex('rgba(255,255,255,1)', 'rgba(255,200,120,0.5)');
+const TEX_SUN = glowTex('rgba(255,250,220,1)', 'rgba(255,170,60,0.5)');
+const TEX_PU = glowTex('rgba(255,255,255,1)', 'rgba(167,139,250,0.7)');
+const sprite = (tex, s) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); m.scale.setScalar(s); return m; };
+function canvasTex(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return { c, g: c.getContext('2d'), t }; }
+const pts = (n, size, color, tex = TEX_DOT) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); return new THREE.Points(g, new THREE.PointsMaterial({ size, map: tex, color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); };
+
+// starfield (hidden underwater)
+const stars = (() => { const R = rng(11), n = 2500, p = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { const u = R() * 2 - 1, a = R() * 6.283, r = 120 + R() * 80, s = Math.sqrt(1 - u * u); p.set([r * s * Math.cos(a), r * u, r * s * Math.sin(a)], i * 3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+  const m = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.6, map: TEX_DOT, color: 0xbfd4ff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(m); return m; })();
+
+// --- element tiles (normal stars: H … Fe) ---
+const gTiles = new THREE.Group(); scene.add(gTiles);
+function tileTex(sym, z, col) { const { c, g, t } = canvasTex(200, 240); g.fillStyle = col; g.fillRect(0, 0, 200, 240); g.strokeStyle = 'rgba(255,255,255,0.6)'; g.lineWidth = 6; g.strokeRect(3, 3, 194, 234);
+  g.fillStyle = '#fff'; g.font = `600 36px ${MONO}`; g.fillText(String(z), 16, 46); g.font = `800 100px ${FONT}`; g.textAlign = 'center'; g.fillText(sym, 100, 160); t.needsUpdate = true; return t; }
+const TILE_LIST = [['H', 1], ['He', 2], ['C', 6], ['O', 8], ['Ne', 10], ['Si', 14], ['Fe', 26]];
+const tiles = TILE_LIST.map(([s, z], i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.08), new THREE.MeshBasicMaterial({ map: tileTex(s, z, i === 6 ? '#7c2d12' : '#1e3a5f'), toneMapped: false, transparent: true }));
+  m.position.set(((i % 4) - 1.5) * 1.05, i < 4 ? 0.65 : -0.65, 0); if (i >= 4) m.position.x = ((i - 4) - 1) * 1.05; gTiles.add(m); return m; });
+
+// --- two dead stars colliding (short) ---
+const gStars = new THREE.Group(); scene.add(gStars);
+const nsMat = new THREE.MeshStandardMaterial({ color: 0xdfe9ff, emissive: 0x9cc4ff, emissiveIntensity: 1.6 });
+const ns = [0, 1].map(() => { const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.SphereGeometry(0.26, 32, 24), nsMat)); g.add(sprite(TEX_BLUE, 2.2)); gStars.add(g); return g; });
+const flash = sprite(TEX_FLASH, 1); scene.add(flash);
+
+// --- nucleus that grows by swallowing neutrons ---
+const gNuc = new THREE.Group(); scene.add(gNuc);
+const protonMat = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.35, metalness: 0.1 });
+const neutronMat = new THREE.MeshStandardMaterial({ color: 0x9aa4b2, roughness: 0.35, metalness: 0.1 });
+const NB = 260, ballGeo = new THREE.SphereGeometry(0.16, 20, 14);
+const NUC = [], NUCPOS = [];
+{ const R = rng(31); // pack balls on a growing sphere (index order = order they join)
+  for (let i = 0; i < NB; i++) { const r = 0.21 * Math.cbrt(i + 1), u = R() * 2 - 1, a = R() * 6.283, s = Math.sqrt(1 - u * u);
+    NUCPOS.push(new THREE.Vector3(r * s * Math.cos(a), r * u, r * s * Math.sin(a)));
+    const m = new THREE.Mesh(ballGeo, i % 5 < 2 ? protonMat : neutronMat); gNuc.add(m); NUC.push(m); } }
+const FROM = NUCPOS.map((p, i) => { const R = rng(100 + i); const a = R() * 6.283, b = R() * 2 - 1; return new THREE.Vector3(Math.cos(a) * 5 * Math.sqrt(1 - b * b), b * 5, Math.sin(a) * 5 * Math.sqrt(1 - b * b)); });
+// how many nucleons are in the nucleus at time t (grows through phrases 3–7), each arriving over 0.5 s
+const nucCount = t => Math.floor(lerp(12, NB, seg(t, P(3), PE(7) + 0.6)));
+
+// --- Earth ---
+function earthTex() { const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'), R = rng(21);
+  g.fillStyle = '#0d2f66'; g.fillRect(0, 0, 1024, 512);
+  for (let k = 0; k < 60; k++) { const x = R() * 1024, y = 80 + R() * 352, r = 20 + R() * 70; g.fillStyle = R() < 0.7 ? '#2a6b33' : '#8a7444'; g.beginPath(); g.ellipse(x, y, r * 1.4, r, R() * 3, 0, 7); g.fill(); }
+  g.fillStyle = '#eef4ff'; g.fillRect(0, 0, 1024, 40); g.fillRect(0, 472, 1024, 40); return new THREE.CanvasTexture(c); }
+const gEarth = new THREE.Group(); scene.add(gEarth);
+const earth = new THREE.Mesh(new THREE.SphereGeometry(1.4, 64, 48), new THREE.MeshLambertMaterial({ map: earthTex() })); gEarth.add(earth);
+const atmo = sprite(glowTex('rgba(140,200,255,0.6)', 'rgba(60,140,255,0.25)'), 4.2); gEarth.add(atmo);
+
+// --- decay grid: 64 Pu atoms, half vanish every half-life ---
+const gDecay = new THREE.Group(); scene.add(gDecay);
+const puMat = new THREE.MeshStandardMaterial({ color: 0xa78bfa, emissive: 0x6d28d9, emissiveIntensity: 0.6, roughness: 0.3 });
+const DEC = [], DORDER = [];
+{ for (let i = 0; i < 64; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.17, 20, 14), puMat.clone()); m.material.transparent = true; m.position.set(((i % 8) - 3.5) * 0.48, (Math.floor(i / 8) - 3.5) * 0.48, 0); gDecay.add(m); DEC.push(m); }
+  const R = rng(8), idx = [...Array(64).keys()]; for (let i = 63; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; } DORDER.push(...idx); }
+
+// --- solar nebula disk with Pu atoms that fade ---
+const gDisk = new THREE.Group(); scene.add(gDisk);
+const ND = 2400, disk = pts(ND, 0.22, 0xffd9a0); gDisk.add(disk);
+{ const R = rng(5), p = disk.geometry.attributes.position.array; for (let i = 0; i < ND; i++) { const r = 0.6 + Math.pow(R(), 0.7) * 4.5, a = R() * 6.283; p.set([r * Math.cos(a), (R() - 0.5) * 0.18, r * Math.sin(a)], i * 3); } }
+const protoSun = sprite(TEX_SUN, 2.6); gDisk.add(protoSun);
+const puInDisk = pts(40, 0.55, 0xa78bfa, TEX_PU); gDisk.add(puInDisk);
+{ const R = rng(6), p = puInDisk.geometry.attributes.position.array; for (let i = 0; i < 40; i++) { const r = 1 + R() * 3.5, a = R() * 6.283; p.set([r * Math.cos(a), 0.05, r * Math.sin(a)], i * 3); } }
+
+// --- ocean floor + layered rock core ---
+const gSea = new THREE.Group(); scene.add(gSea);
+const seabed = new THREE.Mesh(new THREE.PlaneGeometry(40, 40, 60, 60), new THREE.MeshStandardMaterial({ color: 0x1b2a3a, roughness: 1 }));
+{ const p = seabed.geometry.attributes.position, R = rng(12); for (let i = 0; i < p.count; i++) p.setZ(i, (R() - 0.5) * 0.25); seabed.geometry.computeVertexNormals(); }
+seabed.rotation.x = -Math.PI / 2; seabed.position.y = -2; gSea.add(seabed);
+const LAY = canvasTex(256, 1024);
+{ const g = LAY.g; const cols = ['#3b2f2a', '#4a3a30', '#2f2622', '#54443a', '#3e322b']; for (let i = 0; i < 20; i++) { g.fillStyle = cols[i % 5]; g.fillRect(0, i * 51.2, 256, 51.2); g.fillStyle = 'rgba(255,255,255,0.06)'; g.fillRect(0, i * 51.2, 256, 3); } LAY.t.needsUpdate = true; }
+const core = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 4.2, 48), new THREE.MeshStandardMaterial({ map: LAY.t, roughness: 0.9 })); core.position.set(0, 0.1, 0); gSea.add(core);
+const coreAtoms = pts(14, 0.35, 0xc4b5fd, TEX_PU); gSea.add(coreAtoms);
+{ const R = rng(14), p = coreAtoms.geometry.attributes.position.array; for (let i = 0; i < 14; i++) { const a = -0.9 + R() * 1.8; p.set([Math.sin(a) * 0.93, 1.25 + R() * 0.9, Math.cos(a) * 0.93], i * 3); } }
+const marine = pts(600, 0.08, 0x9fd8ff); gSea.add(marine);
+{ const R = rng(15), p = marine.geometry.attributes.position.array; for (let i = 0; i < 600; i++) p.set([(R() - 0.5) * 14, -2 + R() * 10, (R() - 0.5) * 10 - 2], i * 3); }
+
+// --- dust cloud + solar system drifting through it; dust falling to Earth ---
+const gDust = new THREE.Group(); scene.add(gDust);
+const NDU = 2000, dust = pts(NDU, 0.14, 0xd8b4fe); gDust.add(dust);
+const DU = new Float32Array(NDU * 3); { const R = rng(41); for (let i = 0; i < NDU; i++) { const u = R() * 2 - 1, a = R() * 6.283, s = Math.sqrt(1 - u * u), r = Math.pow(R(), 0.6) * 6; DU.set([r * s * Math.cos(a), r * u * 0.6, r * s * Math.sin(a)], i * 3); } }
+const blast = sprite(TEX_FLASH, 1); gDust.add(blast);
+const sun = sprite(TEX_SUN, 2.4); gDust.add(sun);
+const miniEarth = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), new THREE.MeshLambertMaterial({ map: earth.material.map })); gDust.add(miniEarth);
+const orbit = new THREE.Mesh(new THREE.RingGeometry(1.19, 1.21, 128), new THREE.MeshBasicMaterial({ color: 0x5fb8ff, transparent: true, opacity: 0.4, side: THREE.DoubleSide })); orbit.rotation.x = -Math.PI / 2; gDust.add(orbit);
+const rain = pts(160, 0.2, 0xc4b5fd, TEX_PU); gEarth.add(rain);
+const RAIN = new Float32Array(160 * 3), RAINP = new Float32Array(160); { const R = rng(43); for (let i = 0; i < 160; i++) { const a = R() * 6.283, b = R() * 2 - 1; RAIN.set([Math.cos(a) * Math.sqrt(1 - b * b), b, Math.sin(a) * Math.sqrt(1 - b * b)], i * 3); RAINP[i] = R(); } }
+
+// ---------- 2D overlay ----------
+const ui = document.getElementById('ui').getContext('2d');
+function chip(text, x, y, ax, ay, a, accent = C.cyan, mono = true) {
+  if (a <= 0) return;
+  ui.save(); ui.globalAlpha = a; ui.font = `600 40px ${mono ? MONO : FONT}`;
+  const w = ui.measureText(text).width + 48, h = 74, bx = clamp(x - (ax != null && x < ax ? w : 0), 50, W - 50 - w), s = lerp(0.85, 1, a);
+  if (ax != null) { ui.strokeStyle = 'rgba(255,255,255,0.75)'; ui.lineWidth = 2; ui.beginPath(); ui.moveTo(ax, ay); ui.lineTo(clamp(x, bx, bx + w), y); ui.stroke(); ui.fillStyle = '#fff'; ui.beginPath(); ui.arc(ax, ay, 7, 0, 7); ui.fill(); }
+  ui.translate(bx + w / 2, y); ui.scale(s, s); ui.translate(-(bx + w / 2), -y);
+  ui.fillStyle = C.chip; ui.beginPath(); ui.roundRect(bx, y - h / 2, w, h, 37); ui.fill(); ui.strokeStyle = accent; ui.lineWidth = 2.5; ui.stroke();
+  ui.fillStyle = '#fff'; ui.textBaseline = 'middle'; ui.fillText(text, bx + 24, y + 2); ui.restore();
+}
+const chipC = (text, y, a, accent, mono = false) => { ui.font = `600 40px ${mono ? MONO : FONT}`; chip(text, W / 2 - (ui.measureText(text).width + 48) / 2, y, null, null, a, accent, mono); };
+function badge(x, y, ok, a) {
+  if (a <= 0) return;
+  ui.save(); ui.globalAlpha = a; ui.translate(x, y); const s = lerp(1.6, 1, a); ui.scale(s, s);
+  ui.fillStyle = ok ? C.green : C.red; ui.beginPath(); ui.arc(0, 0, 58, 0, 7); ui.fill();
+  ui.strokeStyle = '#fff'; ui.lineWidth = 14; ui.lineCap = 'round'; ui.beginPath();
+  if (ok) { ui.moveTo(-24, 2); ui.lineTo(-6, 20); ui.lineTo(26, -16); } else { ui.moveTo(-20, -20); ui.lineTo(20, 20); ui.moveTo(20, -20); ui.lineTo(-20, 20); }
+  ui.stroke(); ui.restore();
+}
+function bigText(s, y, a, size = 110, col = C.gold) {
+  if (a <= 0) return;
+  ui.save(); ui.globalAlpha = a; ui.font = `800 ${size}px ${FONT}`; ui.textAlign = 'center'; ui.textBaseline = 'middle';
+  ui.shadowColor = 'rgba(0,0,0,0.7)'; ui.shadowBlur = 24; ui.fillStyle = col; const k = lerp(0.9, 1, a); ui.translate(W / 2, y); ui.scale(k, k); ui.fillText(s, 0, 0); ui.restore();
+}
+function elementCard(sym, z, name, y, a, col) { // a big periodic-table style card
+  if (a <= 0) return;
+  ui.save(); ui.globalAlpha = a; const w = 300, h = 340, x = W / 2 - w / 2, s = lerp(0.8, 1, a); ui.translate(W / 2, y); ui.scale(s, s); ui.translate(-W / 2, -y);
+  ui.fillStyle = 'rgba(17,24,39,0.9)'; ui.beginPath(); ui.roundRect(x, y - h / 2, w, h, 24); ui.fill(); ui.strokeStyle = col; ui.lineWidth = 5; ui.stroke();
+  ui.fillStyle = '#fff'; ui.font = `600 40px ${MONO}`; ui.fillText(String(z), x + 24, y - h / 2 + 52);
+  ui.font = `800 140px ${FONT}`; ui.textAlign = 'center'; ui.fillStyle = col; ui.fillText(sym, W / 2, y + 30);
+  ui.font = `600 36px ${FONT}`; ui.fillStyle = '#fff'; ui.fillText(name, W / 2, y + h / 2 - 34); ui.restore();
+}
+function selBox(x, y, w, h, a) {
+  if (a <= 0) return;
+  ui.save(); ui.globalAlpha = a; ui.strokeStyle = C.box; ui.lineWidth = 3; ui.strokeRect(x, y, w, h); ui.fillStyle = '#fff';
+  for (const [px, py] of [[x, y], [x + w, y], [x, y + h], [x + w, y + h]]) { ui.fillRect(px - 7, py - 7, 14, 14); ui.strokeRect(px - 7, py - 7, 14, 14); }
+  ui.restore();
+}
+function captions(t) {
+  let ci = CHUNKS.findIndex(c => t >= WORDS[c[0]].start - 0.05 && t < WORDS[c[c.length - 1]].end + 0.35);
+  if (ci < 0) ci = CHUNKS.reduce((best, c, i) => WORDS[c[0]].start <= t ? i : best, 0);
+  const idx = CHUNKS[ci];
+  ui.save(); ui.font = `800 76px ${FONT}`; ui.textBaseline = 'middle';
+  const sp = 22, widths = idx.map(i => ui.measureText(WORDS[i].w).width), lines = [[]]; let lw = 0;
+  idx.forEach((i, k) => { if (lw + widths[k] > 920 && lines[lines.length - 1].length) { lines.push([]); lw = 0; } lines[lines.length - 1].push(k); lw += widths[k] + sp; });
+  lines.forEach((ks, li) => {
+    const total = ks.reduce((s, k) => s + widths[k], 0) + sp * (ks.length - 1); let x = W / 2 - total / 2; const y = 330 + li * 96;
+    for (const k of ks) {
+      const wd = WORDS[idx[k]], on = t >= wd.start, pop = seg(t, wd.start, wd.start + 0.12);
+      ui.save(); ui.shadowColor = 'rgba(0,0,0,0.65)'; ui.shadowBlur = 18; ui.fillStyle = on ? C.white : C.dim; ui.globalAlpha = on ? 1 : 0.8;
+      ui.translate(x + widths[k] / 2, y); const s = on ? lerp(1.12, 1, pop) : 1; ui.scale(s, s); ui.fillText(wd.w, -widths[k] / 2, 0); ui.restore();
+      if (wd.box) selBox(x - 14, y - 50, widths[k] + 28, 100, seg(t, wd.start, wd.start + 0.15));
+      x += widths[k] + sp;
+    }
+  });
+  ui.restore();
+}
+const toScreen = v => { const p = v.clone().project(camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+function cam(px, py, pz, lx = 0, ly = 0, lz = 0) { camera.position.set(px, py, pz); camera.lookAt(lx, ly, lz); camera.updateMatrixWorld(); }
+function hideAll() { [gTiles, gStars, flash, gNuc, gEarth, gDecay, gDisk, gSea, gDust].forEach(o => o.visible = false); stars.visible = true; scene.background = null; }
+
+function layoutNucleus(t, split) { // split: 0..1, nucleus elongates and tears into two halves
+  const n = nucCount(t), wob = split > 0 ? 0 : 0;
+  for (let i = 0; i < NB; i++) {
+    const m = NUC[i]; const arrive = seg(t, P(3) + (i / NB) * (PE(7) + 0.6 - P(3)) - 0.5, P(3) + (i / NB) * (PE(7) + 0.6 - P(3)));
+    m.visible = i < n + 6;
+    const p = NUCPOS[i].clone();
+    if (split > 0) { const side = p.x >= 0 ? 1 : -1; p.x *= 1 + split * 0.6; p.x += side * split * 1.7; p.y *= 1 - split * 0.15; }
+    m.position.copy(i < 12 ? p : FROM[i].clone().lerp(p, arrive));
+  }
+}
+
+// ---------- shots ----------
+function renderFrame(t) {
+  t = clamp(t, 0, DURATION - 1e-4); hideAll(); ui.clearRect(0, 0, W, H);
+  const ov = [];
+  if (t < P(1)) {                                                   // 1. hook: the question over a glowing nucleus
+    gNuc.visible = true; layoutNucleus(P(3) + 1.5, 0); gNuc.rotation.set(0.3, t * 0.6, 0);
+    cam(0, 0, lerp(9, 7.5, seg(t, 0, 2.5)), 0, 0.3, 0);
+    ov.push(() => bigText('?', 1480, seg(t, 0.8, 1.2), 200, C.white));
+  } else if (t < P(2) + 1.6) {                                       // 2. normal stars: H … Fe, stop at iron
+    gTiles.visible = true; const k = t - P(1);
+    tiles.forEach((m, i) => { const on = seg(k, 0.15 * i, 0.15 * i + 0.3); m.scale.setScalar(lerp(0.3, 1, on)); m.material.opacity = on; });
+    gTiles.rotation.y = lerp(0.25, -0.1, seg(k, 0, 3)); cam(0, 0, lerp(14, 13, seg(k, 0, 3)), 0, 0.5, 0);
+    const fe = tiles[6];
+    ov.push(() => { const p = toScreen(fe.getWorldPosition(V(0, 0, 0))); badge(p[0] + 70, p[1] - 70, false, seg(t, P(1) + 1.3, P(1) + 1.6));
+      chipC('Normal stars: fusion stops at iron', 1310, seg(t, P(1) + 0.4, P(1) + 0.8), C.amber); });
+  } else if (t < P(3)) {                                            // 3. two dead stars collide
+    gStars.visible = true; const k = t - (P(2) + 1.6), dur = PE(2) - (P(2) + 1.6), p = clamp(k / dur);
+    const r = 2 * Math.pow(1 - p, 0.5), a = 14 * (1 - Math.pow(1 - p, 0.6));
+    ns.forEach((s, i) => { s.position.set(r * Math.cos(a + i * Math.PI), 0, r * Math.sin(a + i * Math.PI)); s.visible = p < 0.98; });
+    flash.visible = p > 0.9; flash.scale.setScalar(lerp(1, 14, seg(t, PE(2) - 0.2, P(3)))); flash.material.opacity = 1;
+    cam(0, 2.8, 7.5, 0, 0, 0);
+    ov.push(() => chipC('2 dead stars colliding', 1310, seg(k, 0.2, 0.5), C.cyan));
+  } else if (t < P(8)) {                                            // 4. nucleus grows: Au, Pt, U, heavier
+    gNuc.visible = true; layoutNucleus(t, 0); gNuc.rotation.set(0.3, t * 0.5, 0);
+    const n = nucCount(t), sc = 0.21 * Math.cbrt(n);
+    flash.visible = t < P(3) + 0.8; flash.scale.setScalar(14 * (1 - seg(t, P(3), P(3) + 0.8))); flash.material.opacity = 1 - seg(t, P(3), P(3) + 0.8);
+    cam(0, 0, lerp(7.5, 12, seg(t, P(3), P(8))), 0, -0.6, 0);
+    ov.push(() => {
+      chipC('neutron + atom → bigger atom', 1310, win(t, P(3) + 0.8, P(4)), C.cyan, true);
+      elementCard('Au', 79, 'Gold', 1450, win(t, P(4), P(5), 0.15), C.gold);
+      elementCard('Pt', 78, 'Platinum', 1450, win(t, P(5), P(6), 0.15), '#E5E7EB');
+      elementCard('U', 92, 'Uranium', 1450, win(t, P(6), P(7), 0.15), C.green);
+      elementCard('92+', '', 'Even heavier', 1450, win(t, P(7), P(8) + 0.1, 0.15), C.red);
+      chip(`${n} protons + neutrons`, 560, 1250, null, null, seg(t, P(3) + 0.4, P(3) + 0.8) * (1 - seg(t, P(4) - 0.1, P(4))), C.cyan);
+    });
+  } else if (t < P(12)) {                                           // 5. the ceiling: bloated nucleus wobbles and splits (fission)
+    gNuc.visible = true;
+    const split = seg(t, PE(9) - 1.0, PE(9) + 0.2), wob = seg(t, P(9), PE(9) - 1.0) * (1 - split);
+    layoutNucleus(PE(7) + 1, split);
+    gNuc.scale.set(1 + 0.12 * wob * Math.sin(t * 18), 1 - 0.1 * wob * Math.sin(t * 18), 1);
+    gNuc.rotation.set(0.3, 0.5 * P(9) + (t - P(9)) * 0.2, 0);
+    flash.visible = split > 0.3 && split < 1 || (t > PE(9) && t < PE(9) + 0.8); flash.position.set(0, 0, 0); flash.scale.setScalar(6 * (1 - seg(t, PE(9), PE(9) + 0.8))); flash.material.opacity = 0.9;
+    cam(0, 0, 13, 0, 0.3, 0);
+    ov.push(() => {
+      chipC('THE CEILING', 1360, win(t, P(8), P(9) + 0.2), C.red);
+      chipC('Too big → unstable', 1360, win(t, P(9) + 0.3, P(10)), C.amber);
+      chipC('FISSION', 1360, win(t, P(10), P(11) + 0.2), C.red);
+      chipC('Limit ≈ 260–280 protons + neutrons', 1360, seg(t, P(11), P(11) + 0.3), C.amber);
+    });
+  } else if (t < P(15)) {                                           // 6. heaviest that reaches Earth? → Pu-244
+    gEarth.visible = true; earth.rotation.y = t * 0.3; rain.visible = false;
+    cam(0, 0.2, lerp(12, 11, seg(t, P(12), P(15))), 0, -0.9, 0);
+    ov.push(() => {
+      bigText('?', 1050, win(t, P(12) + 1.4, P(13) + 0.1), 200, C.white);
+      elementCard('Pu', 94, 'Plutonium-244', 1080, seg(t, P(13), P(13) + 0.3), C.pu);
+      chipC('Heaviest found arriving at Earth', 1400, seg(t, P(13) + 0.6, P(13) + 1.0), C.pu);
+    });
+  } else if (t < P(16)) {                                           // 7. half-life: half vanish every 80 million years
+    gDecay.visible = true; const steps = Math.floor(clamp((t - (P(15) + 0.4)) / 0.75, 0, 6));
+    DORDER.forEach((id, k) => { const alive = k < 64 / Math.pow(2, steps); const m = DEC[id]; m.material.opacity = alive ? 1 : Math.max(0, 1 - (t - (P(15) + 0.4 + steps * 0.75)) * 4) * 0; m.visible = alive; });
+    gDecay.rotation.set(-0.2, lerp(0.3, -0.2, seg(t, P(14), P(16))), 0); cam(0, 0, 13, 0, 0.6, 0);
+    ov.push(() => {
+      chipC('But here’s the problem', 1300, win(t, P(14), P(15)), C.red);
+      chipC('Half-life: 80 million years', 1300, seg(t, P(15) + 0.2, P(15) + 0.5), C.pu);
+      const left = 64 / Math.pow(2, steps); bigText(`${(left / 64 * 100).toFixed(left < 8 ? 1 : 0)}% left`, 1440, seg(t, P(15) + 0.4, P(15) + 0.7), 80, C.white);
+    });
+  } else if (t < P(18)) {                                           // 8. old explosions → solar nebula; old Pu vanished
+    gDisk.visible = true; gDisk.rotation.y = t * 0.15;
+    puInDisk.material.opacity = 1 - seg(t, P(17) + 0.8, P(17) + 2.4);
+    cam(0, lerp(4, 6.5, seg(t, P(16), P(18))), lerp(10, 8.5, seg(t, P(16), P(18))), 0, 0, 0);
+    ov.push(() => {
+      chipC('Older explosions → the cloud that made us', 1360, win(t, P(16) + 0.6, P(17)), C.amber);
+      chipC('Pu-244 from then: gone', 1360, seg(t, P(17) + 0.6, P(17) + 0.9), C.pu); badge(W / 2 + 330, 1240, false, seg(t, P(17) + 2.0, P(17) + 2.3));
+      chip('4.6 billion yrs ago', 560, 1480, null, null, win(t, P(16) + 2.4, P(17) + 0.3), C.cyan);
+    });
+  } else if (t < P(23)) {                                           // 9. Pacific sea floor rock core = calendar
+    gSea.visible = true; stars.visible = false; scene.background = new THREE.Color(0x041526);
+    const k = t - P(18); core.rotation.y = k * 0.15;
+    coreAtoms.material.opacity = seg(t, P(21) + 0.6, P(21) + 1.2) * (0.7 + 0.3 * Math.sin(t * 6));
+    const mp = marine.geometry.attributes.position.array; for (let i = 0; i < 600; i++) { mp[i * 3 + 1] = -2 + ((i * 0.37 + 10 - k * 0.15) % 10 + 10) % 10; } marine.geometry.attributes.position.needsUpdate = true;
+    const close = seg(t, P(19), P(20));
+    cam(lerp(0, 1.5, close), lerp(3, 1.2, close), lerp(12, 6.5, close), 0, lerp(-0.5, 0.7, close), 0);
+    ov.push(() => {
+      chipC('Pacific Ocean floor', 1360, win(t, P(18) + 0.3, P(19)), C.cyan);
+      chipC('A few mm per million years', 1440, win(t, P(19) + 0.6, P(21)), C.amber);
+      if (t > P(20) && t < P(22) + 0.4) { const a = seg(t, P(20), P(20) + 0.4); ['0 Myr', '2', '4', '6', '8', '10 Myr'].forEach((s, i) => { const y = toScreen(V(0.95, 2.1 - i * 0.18, 0.4))[1]; chip(s, 760, y, null, null, a * 0.95, C.cyan, true); }); }
+      chipC('So it must be fresh ✓', 1520, seg(t, P(22), P(22) + 0.3), C.green);
+      const ca = toScreen(V(0.8, 1.7, 0.5)); chip('Pu-244 here', 120, ca[1] + 260, ca[0], ca[1], seg(t, P(21) + 0.8, P(21) + 1.2), C.pu, false);
+    });
+  } else if (t < P(25) + 0.1) {                                     // 10.
+    // 10. so it's fresh: a nearby explosion blasts dust; we drift through
+    gDust.visible = true; const k = t - P(22);
+    blast.position.set(-1.0, 1.6, -3); blast.scale.setScalar(t < P(23) ? 0.01 : 2 + 10 * seg(t, P(23), P(23) + 0.6) * (1 - seg(t, P(23) + 0.6, P(23) + 2.4)));
+    const spread = seg(t, P(23) + 0.2, P(24) + 1.5), dp = dust.geometry.attributes.position.array;
+    for (let i = 0; i < NDU; i++) { dp[i * 3] = lerp(-1.0, DU[i * 3], spread); dp[i * 3 + 1] = lerp(1.6, DU[i * 3 + 1], spread); dp[i * 3 + 2] = lerp(-3, DU[i * 3 + 2], spread); }
+    dust.geometry.attributes.position.needsUpdate = true; dust.material.opacity = seg(t, P(23), P(23) + 0.5);
+    const sx = lerp(5, -0.5, seg(t, P(24) - 0.6, P(25) + 0.1)); sun.position.set(sx, 0, 0); orbit.position.set(sx, 0, 0);
+    const ea = t * 1.2; miniEarth.position.set(sx + 1.2 * Math.cos(ea), 0, 1.2 * Math.sin(ea));
+    cam(0, 3.5, 9, 0, 0, 0);
+    ov.push(() => {
+            chipC('Nearby explosion → dust', 1360, win(t, P(23) + 0.3, P(24)), C.amber);
+      const s = toScreen(sun.position); chip('Our solar system', s[0] + 200, s[1] + 220, s[0], s[1], seg(t, P(24) + 0.2, P(24) + 0.5), C.cyan, false);
+    });
+  } else {                                                          // 11. dust falls through the atmosphere, into the ocean; still raining down
+    gEarth.visible = true; rain.visible = true; earth.rotation.y = t * 0.12;
+    const rp = rain.geometry.attributes.position.array;
+    for (let i = 0; i < 160; i++) { const ph = ((t * 0.35 + RAINP[i]) % 1), r = lerp(3.6, 1.42, ph); rp[i * 3] = RAIN[i * 3] * r; rp[i * 3 + 1] = RAIN[i * 3 + 1] * r; rp[i * 3 + 2] = RAIN[i * 3 + 2] * r; }
+    rain.geometry.attributes.position.needsUpdate = true;
+    rain.material.opacity = t < P(26) ? 1 : lerp(1, 0.45, seg(t, P(26), P(26) + 1));
+    const zoom = seg(t, P(25), PE(25));
+    cam(0, lerp(0.3, 0.6, zoom), lerp(10, 7.2, zoom), 0, lerp(-0.3, 0.4, zoom), 0);
+    ov.push(() => {
+      chipC('→ atmosphere → ocean → sea floor', 1380, win(t, P(25) + 0.4, P(26) + 0.2), C.cyan, true);
+      chipC('Still arriving, a few atoms at a time', 1380, seg(t, P(26) + 0.4, P(26) + 0.8), C.pu);
+      chipC('Follow for more', 1500, seg(t, P(28), P(28) + 0.3), C.box);
+    });
+  }
+  renderer.render(scene, camera);
+  ov.forEach(f => f());
+  captions(t);
+  if (t > P(2) && t < P(26)) { ui.save(); ui.font = `500 30px ${FONT}`; ui.fillStyle = 'rgba(255,255,255,0.5)'; ui.textAlign = 'center'; ui.fillText('Conceptual illustration · not to scale', W / 2, 1600); ui.restore(); }
+}
+
+// ---------- control API ----------
+window.DURATION = DURATION; window.FPS = FPS;
+window.seek = t => { renderFrame(t); return true; };
+const params = new URLSearchParams(location.search);
+if (params.get('render') === '1') document.body.classList.add('render');
+else {
+  const fit = () => document.documentElement.style.setProperty('--s', Math.min(innerWidth / W, innerHeight / H));
+  fit(); addEventListener('resize', fit);
+  const vo = document.getElementById('vo');
+  document.addEventListener('click', () => vo.paused ? vo.play() : vo.pause());
+  const loop = () => { renderFrame(vo.currentTime || 0); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+}
+window.READY = true;
+renderFrame(+(params.get('t') || 0));
+</script>
+</body>
+</html>
