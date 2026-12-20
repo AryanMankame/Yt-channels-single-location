@@ -68,6 +68,9 @@ The merged rulebook for Learn Things Fast. Every rule carries a source tag (see 
 - **Unverified:** S1 claims the thresholds double on Feb 1, 2027, and that monetized channels will need 10M Shorts views every 90 days for Shorts ad revenue. Check YouTube's official Partner Program page. [S1]
 - Long-form videos have no recurring view requirement, so they are a steadier revenue source. Consider long-form explainers later. [S1]
 
+## Comment replies (the user's voice)
+- Personal and humble, like a creator talking to one person, not a brand. Example the user wrote: "As promised, the Short is out! Please check it out. If you think my efforts deserve a subscribe, please do." Few or no emojis, no hype words, no marketing lines. [User]
+
 ## Review checklist (use on every Short)
 1. Is the format clear in one second, and is it a format viewers already know? Does it match the channel's format?
 2. First frame on mute: do I know what's happening and why it's interesting?
