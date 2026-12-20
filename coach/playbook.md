@@ -26,6 +26,7 @@ The merged rulebook for Learn Things Fast. Every rule carries a source tag (see 
 - **Titles and first-frame text are How/Why/What questions** with the surprise inside ("How did the gold in Indian homes come from dead stars?"). All 4 of our hits used them; statement hooks were in the flops. Necessary, not sufficient: two question-titled Shorts with AI-cinematic visuals still flopped. [Channel data, User]
 - **Negation hook** for origin topics: knock out the obvious answers first ("Gold isn't made on Earth. It isn't even made in stars like our Sun. So where…?"). Used by a 722K-view gold Short. [S3]
 - **Script voice:** casual, a little cheeky ("which is cute"), not documentary. Cut timelines of dates and instruments; the 58s timeline version got 9.7K views vs. 722K for the 42s punchy one. [S3]
+- **Proof vs. source:** when a real event proves a process (for example the 2017 kilonova), say it's *an example* of the process, not where our thing came from. The gold script implied the 2017 debris reached Earth, which is wrong (it's 130 million light-years away); Earth's gold came from older collisions in the Milky Way. [Max, from viewer questions]
 - **One huge, true scale comparison**, and a reframe ending about the viewer's own object ("your ring is shrapnel from dead stars"). Never exaggerate numbers; check them. [S3]
 - The hook must be **explainable in one sentence**, or people won't share it. [S2]
 

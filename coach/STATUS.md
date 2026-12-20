@@ -4,6 +4,8 @@ The living summary of where Learn Things Fast stands: what's made, what's posted
 
 _Last updated: 2026-12-20_
 
+**Audience-requested idea:** "Why is Earth's core still hot?" (uranium from dead stars, radioactive decay; a commenter asked about uranium).
+
 ## Who's who
 - **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
 - **Max** is the channel's manager and coach (`.claude/skills/max/SKILL.md`). The user talks to Max by name.
@@ -36,7 +38,7 @@ Rendered MP4s (`production/videos/*/out/`) are **not** in git: re-render from so
 ## Videos
 | # | Short | Status | Files |
 |---|---|---|---|
-| 1 | How did the gold in your jewellery come from dead stars? | **Made** (69s, narrated); upload pack done; thumbnail fixed (`thumbnail_9x16.png`). **Not yet posted** (the user posts by hand; Uplika isn't signed in). | `production/videos/gold-dead-stars/` |
+| 1 | How did the gold in your jewellery come from dead stars? | **Made** (69s, narrated); upload pack done; thumbnail fixed (`thumbnail_9x16.png`). **Posted** on YouTube: https://youtube.com/shorts/ZKx78kr7C_w (views not yet logged). Comment thread about uranium; the user replied. **Correction needed:** the script implies the 2017 merger's gold reached Earth; fix the description and pin the clarification comment. | `production/videos/gold-dead-stars/` |
 | 2 | How did a particle from space add 4,096 votes to an election? | **Made** (70.6s, narrated). Upload pack not yet given. Not posted. | `production/videos/cosmic-ray-votes/` |
 | 3 | Why do trading firms pay millions to beat the speed of light? | Next: script not written. | |
 
