@@ -53,6 +53,15 @@ Random long-form videos won't work, so: post Shorts first, then make long-form o
 - **Already posted / already rendered without a tag** (gold, heaviest atom, cosmic-ray): don't re-render or re-upload. Use the playlist, the description line and the pinned comment.
 - The upload pack (CLAUDE.md) now includes the series line, the pinned-comment text and the playlist name.
 
+## Upload automation plan (2026-12-21; the user works from a phone and wants one-message uploads)
+- **Goal:** the user says "upload <video>" and pastes the Gemini thumbnail; Max removes the Gemini logo, then uploads to YouTube (title, description, tags, not made for kids, thumbnail, playlist if the tool supports it) and to Instagram (Reel, caption, cover), after one confirmation of the exact text.
+- **Tool:** Uplika (third party; unverified company, check pricing and permissions). The plugin is installed in the cloud container but a plugin MCP server can't be signed in from a cloud session. **Route:** the user adds it as a claude.ai connector at https://claude.ai/customize/connectors (custom connector URL `https://api.uplika.com/mcp`), signs in, connects YouTube and Instagram inside Uplika, then starts a NEW session (connectors load at session start). If Uplika offers an API token, an alternative is `.mcp.json` plus a network secret.
+- **Instagram requirement:** a Professional (Creator or Business) account, usually linked to a Facebook Page, for publishing through the API.
+- **Stays manual (no API for it, as far as known):** pinned comment, "Related video" link on Shorts. Max gives the pinned-comment text each time. Playlist adding: check when connected.
+- **Convention:** save each video's upload pack in `production/videos/<slug>/upload.md` (title, description with series line, tags, Instagram caption, pinned comment text, playlist name) so an upload needs only one sentence.
+- **Files:** rendered MP4s aren't in git. A new session starts without them, so Max re-renders (about 7 minutes) or uploads right after rendering. The cosmic-ray MP4 was sent to the user in chat on 2026-12-21: post it by hand.
+- Possible extra host: the connector's media upload may need a storage host added to the environment's allowed hosts (Max asks when needed).
+
 ## Who's who
 - **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
 - **Max** is the channel's manager and coach (`.claude/skills/max/SKILL.md`). The user talks to Max by name.
