@@ -1,0 +1,7 @@
+{
+  "name": "max",
+  "version": "0.1.0",
+  "description": "Max, the YouTube manager and coach for the Learn Things Fast channel, available from any folder.",
+  "author": { "name": "Learn Things Fast" },
+  "skills": "./skills/"
+}

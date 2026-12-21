@@ -1,0 +1,13 @@
+{
+  "name": "learn-things-fast",
+  "owner": { "name": "Learn Things Fast" },
+  "metadata": { "description": "Max, the YouTube manager and coach for the Learn Things Fast channel." },
+  "plugins": [
+    {
+      "name": "max",
+      "description": "Max: the Learn Things Fast YouTube manager. Works from any folder: pulls his memory from the channel repo, then coaches, plans, writes scripts and uploads.",
+      "source": "./plugins/max",
+      "category": "productivity"
+    }
+  ]
+}
