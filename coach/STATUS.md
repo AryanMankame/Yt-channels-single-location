@@ -70,6 +70,11 @@ Random long-form videos won't work, so: post Shorts first, then make long-form o
 - **Standing upload mode (the user's choice, 2026-12-21):** Max fills in everything and leaves YouTube as a PRIVATE upload and Instagram as an Uplika DRAFT; the user adds the thumbnail/cover and publishes. (YouTube description without a playlist link; the user adds it in Studio.)
 - Each video's pack is in `production/videos/<slug>/upload.md`. The cosmic-ray pack and its staged media (`med_079989ed5860a6d6`, expires 2026-12-23) are ready; nothing is published yet.
 
+## Max everywhere (2026-12-21)
+- Max is also a plugin (`plugins/max`, marketplace `learn-things-fast` in `.claude-plugin/marketplace.json`). **Install once on any computer with Claude Code:** `claude plugin marketplace add aryanmankame/yt-channels-single-location` then `claude plugin install max@learn-things-fast --scope user`. Then in any folder say "Max, ...": the plugin's skill clones/pulls this repo into `~/max-workspace`, reads CLAUDE.md + STATUS.md + the project SKILL.md, and commits/pushes changes back. Memory stays in this repo only.
+- Cloud sessions on other repos need the repo attached (add_repo) and the plugin installed in that environment (setup script, untested). Regular claude.ai chats: use a Project with the repo notes (read-only).
+- A separate puzzle channel idea (from another local session) is waiting for its plan to be pasted; launch after the Dec 26 review as a 10-Short experiment.
+
 ## Who's who
 - **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
 - **Max** is the channel's manager and coach (`.claude/skills/max/SKILL.md`). The user talks to Max by name.
