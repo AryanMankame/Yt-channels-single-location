@@ -73,7 +73,7 @@ Random long-form videos won't work, so: post Shorts first, then make long-form o
 ## Max everywhere (2026-12-21)
 - Max is also a plugin (`plugins/max`, marketplace `learn-things-fast` in `.claude-plugin/marketplace.json`). **Install once on any computer with Claude Code:** `claude plugin marketplace add aryanmankame/yt-channels-single-location` then `claude plugin install max@learn-things-fast --scope user`. Then in any folder say "Max, ...": the plugin's skill clones/pulls this repo into `~/max-workspace`, reads CLAUDE.md + STATUS.md + the project SKILL.md, and commits/pushes changes back. Memory stays in this repo only.
 - Cloud sessions on other repos need the repo attached (add_repo) and the plugin installed in that environment (setup script, untested). Regular claude.ai chats: use a Project with the repo notes (read-only).
-- A separate puzzle channel idea (from another local session) is waiting for its plan to be pasted; launch after the Dec 26 review as a 10-Short experiment.
+- **Puzzle channel (second channel, Max manages it too):** idea list and proposed pilot in `coach/puzzle-channel.md`; pilot awaits the user's OK; launch after the Dec 26 review as a 10-Short experiment.
 
 ## Who's who
 - **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
