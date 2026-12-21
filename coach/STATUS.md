@@ -19,6 +19,8 @@ Random long-form videos won't work, so: post Shorts first, then make long-form o
 **Max's proposed tweaks (waiting for the user's OK):** (1) start with 1 long-form in week 2, not 2, until the long-form template exists; (2) keep ~5 Shorts every week (Shorts feed is 74% of views); long-form weeks = 1 long + 4 Shorts; (3) one long-form can combine a theme's winners (e.g. gold + heaviest atom + uranium) rather than 1:1 with a single Short; if nothing crosses 1K, no long-form that week; (4) link each long-form from related Shorts and pin a comment.
 **Week 1 = Dec 19–25:** gold (posted), heaviest atom (posted Dec 20), cosmic-ray votes (made, to post), uranium/Earth's core (script next), + one more. Review on Dec 26.
 
+**Cadence and series (Max's proposal 2026-12-21, waiting for the user's OK):** 1 Short per day (7/week) is fine: the 3,098-Shorts study found posting 3/day performed the same per Short as 1/day (no penalty, no boost), so more Shorts = more chances. Batch-produce 5–7 at a time (the user can make about 10 in 2 hours), but post one a day and keep 2 open slots for follow-ups to winners and viewer questions. Series are the containers for topics: A "Where your elements come from" (gold, heaviest atom, uranium...), B "Physics hiding in your ___" (cosmic-ray votes, 370 km/s, ...), C "How X works" (search lane, 1–2 tests). Each week is mostly one series; its winners become the long-form.
+
 ## Who's who
 - **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
 - **Max** is the channel's manager and coach (`.claude/skills/max/SKILL.md`). The user talks to Max by name.
