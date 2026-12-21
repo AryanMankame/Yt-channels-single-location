@@ -45,6 +45,14 @@ Random long-form videos won't work, so: post Shorts first, then make long-form o
 **Long-form:** withdrawn as a fixed plan (the elements and B-2 picks were unjustified). On Dec 26 choose ONE topic by: views, stay rate, search/comment demand. Candidates with data: Bitcoin (1,492 views, 88% stay, about 830 search views), gold/elements (1,498, 72.6%, viewer follow-ups), neutron stars (1,319, 62%), B-2 (1,201, 57% stay, existing 5-scene prototype). Caveat: long-form got only 119 views in 28 days; Shorts are 98% of views, so don't let long-form slow the Shorts. Long-form must be a standalone video that goes deeper, not a recap of Shorts.
 **Pending:** the user checks crowding of the Week 1 titles with Gemini (prompt given).
 
+## Series naming: how it works (decided 2026-12-21)
+- **Yes, we number them.** Three series, three names, three playlists: "Where your elements come from" (tag ELEMENTS), "Physics hiding in your tech" (TECH), "Physics hiding in your body" (BODY). Numbers follow posting order: Elements 1 gold, 2 heaviest atom, 3 uranium. Tech 1 cosmic-ray votes, 2 spacecraft chips. Body 1 370 km/s, 2 heartbeat near a black hole.
+- **Where the label goes:** (1) a small on-screen tag at the top of the video, "ELEMENTS · PART 3", from the uranium video on; (2) one line in the description right after the first two hook lines: "Part 3 of 'Where your elements come from' · Playlist: <link>"; (3) the playlist; (4) a pinned comment teasing the next part; (5) one line in the Instagram caption. Titles stay clean How/Why/What questions with NO part number (search titles are what work).
+- **Each Short must work on its own.** The tag is a label, never a dependency: no "as we saw last time".
+- **The tease is silent and on screen only:** in the last 2 seconds a small "NEXT · <topic>" under the tag, no voiceover, so the voiceover still ends on the payoff.
+- **Already posted / already rendered without a tag** (gold, heaviest atom, cosmic-ray): don't re-render or re-upload. Use the playlist, the description line and the pinned comment.
+- The upload pack (CLAUDE.md) now includes the series line, the pinned-comment text and the playlist name.
+
 ## Who's who
 - **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
 - **Max** is the channel's manager and coach (`.claude/skills/max/SKILL.md`). The user talks to Max by name.
