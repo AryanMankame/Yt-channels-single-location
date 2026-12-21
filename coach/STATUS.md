@@ -21,6 +21,12 @@ Random long-form videos won't work, so: post Shorts first, then make long-form o
 
 **Cadence and series (Max's proposal 2026-12-21, waiting for the user's OK):** 1 Short per day (7/week) is fine: the 3,098-Shorts study found posting 3/day performed the same per Short as 1/day (no penalty, no boost), so more Shorts = more chances. Batch-produce 5–7 at a time (the user can make about 10 in 2 hours), but post one a day and keep 2 open slots for follow-ups to winners and viewer questions. Series are the containers for topics: A "Where your elements come from" (gold, heaviest atom, uranium...), B "Physics hiding in your ___" (cosmic-ray votes, 370 km/s, ...), C "How X works" (search lane, 1–2 tests). Each week is mostly one series; its winners become the long-form.
 
+## Roadmap (Max, 2026-12-21; the user is new to series, keep it simple)
+**3 rules:** (1) never hold a finished Short just to keep series order; (2) from now on every new Short carries a small on-screen series tag ("ELEMENTS · PART 3") and a line in the description; (3) at most 2 series at a time.
+**Series (each is a field combination):** A "Where your elements come from" (chemistry × astrophysics): Part 1 gold (posted), Part 2 heaviest atom (posted), Part 3 uranium/Earth's core, Part 4+ later. B "Physics hiding in your tech" (computer science × physics): Part 1 cosmic-ray votes (made), then 370 km/s / spacecraft chips etc. Later: C biology × physics (mouse heart, body and relativity). Astrology × machine learning: one test later, once the core is working (audience is 99% male, tech-minded, so a weak fit).
+**Already posted without part numbers:** don't re-upload or rename. Fix with playlists ("Where your elements come from": gold, heaviest atom) and a pinned comment teasing the next part.
+**Dates:** Dec 22 post cosmic-ray (B1). Dec 22–23 write and build uranium (A3). Dec 24 check black hole Short; post uranium when ready. Dec 25 one more B (or an open slot). Dec 26 review Week 1: pick the winning series and the top Shorts over 1K, decide the first long-form. Candidates already over 1K: Bitcoin, gold, neutron stars, B-2, telescope. B-2 has an existing 16:9 prototype (5 scenes), which would cut production time; elements has the stronger data (72% stay, viewer questions).
+
 ## Who's who
 - **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
 - **Max** is the channel's manager and coach (`.claude/skills/max/SKILL.md`). The user talks to Max by name.
