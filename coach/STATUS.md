@@ -67,6 +67,7 @@ Random long-form videos won't work, so: post Shorts first, then make long-form o
 - **Upload flow (tested):** `media_presign` (size, 1080x1920, duration) → curl PUT to the returned URL (the environment now allows `s3.us-west-004.backblazeb2.com`) → `media_complete` → show the user everything → `publish` with `wait: true`. Read `.claude/plugins/.../skills/yt-upload/SKILL.md` rules: title ≤100 chars, tags ≤500 chars, `madeForKids` false (the user asked for "not for kids"), `defaultLanguage` en-US, privacy default private.
 - **Limits found:** YouTube does NOT take a custom thumbnail for Shorts through the API, so the user sets the Short's thumbnail by hand in Studio. The Instagram reel cover CAN be set (`options.instagram.coverMediaId`). No pinned comment, no playlist, no "Related video" through Uplika: manual.
 - **Safe first-run pattern:** YouTube as `private` (user checks it in Studio, then I switch it to public with `update_post`); Instagram as `draft: true` (nothing sent) until the user approves.
+- **Standing upload mode (the user's choice, 2026-12-21):** Max fills in everything and leaves YouTube as a PRIVATE upload and Instagram as an Uplika DRAFT; the user adds the thumbnail/cover and publishes. (YouTube description without a playlist link; the user adds it in Studio.)
 - Each video's pack is in `production/videos/<slug>/upload.md`. The cosmic-ray pack and its staged media (`med_079989ed5860a6d6`, expires 2026-12-23) are ready; nothing is published yet.
 
 ## Who's who
@@ -103,6 +104,7 @@ Rendered MP4s (`production/videos/*/out/`) are **not** in git: re-render from so
 |---|---|---|---|
 | 1 | How did the gold in your jewellery come from dead stars? | **Made** (69s, narrated); upload pack done; thumbnail fixed (`thumbnail_9x16.png`). **Posted** on YouTube: https://youtube.com/shorts/ZKx78kr7C_w **1.6K views on YouTube + 1,348 on Instagram by Dec 20 (about 5x normal: a HIT)**. Comment thread about uranium; the user replied. **Correction needed:** the script implies the 2017 merger's gold reached Earth; fix the description and pin the clarification comment. | `production/videos/gold-dead-stars/` |
 | 2 | How did a particle from space add 4,096 votes to an election? | **Made** (70.6s, narrated). Upload pack not yet given. Not posted. | `production/videos/cosmic-ray-votes/` |
+| 2b | How did a particle from space add 4,096 votes to an election? (TECH 1) | **YouTube: uploaded PRIVATE** https://www.youtube.com/watch?v=r70lB6BOxbY (id `post_436ac82fc3f49296`, 2026-12-21): the user adds the thumbnail in Studio, sets the playlist and flips it to Public. **Instagram: DRAFT in Uplika** (`post_a1a74835bdc30e52`): the user adds the cover and publishes. Pinned comment manual. | `production/videos/cosmic-ray-votes/` |
 | 3 | What's the heaviest atom dead stars can make? (Pu-244 on the sea floor; streak follow-up to gold) | **Posted** Dec 20: https://youtube.com/shorts/Bwpbz3WRzpQ. Check stay rate and retention in 1–2 days (it's 79s, longer than the 60s guideline). | `production/videos/heaviest-atom/` |
 | 4 | Why is Earth's core still hot? (uranium; viewer-requested) | Next: script not written. | |
 
