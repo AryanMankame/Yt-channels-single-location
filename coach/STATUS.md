@@ -27,6 +27,17 @@ Random long-form videos won't work, so: post Shorts first, then make long-form o
 **Already posted without part numbers:** don't re-upload or rename. Fix with playlists ("Where your elements come from": gold, heaviest atom) and a pinned comment teasing the next part.
 **Dates:** Dec 22 post cosmic-ray (B1). Dec 22–23 write and build uranium (A3). Dec 24 check black hole Short; post uranium when ready. Dec 25 one more B (or an open slot). Dec 26 review Week 1: pick the winning series and the top Shorts over 1K, decide the first long-form. Candidates already over 1K: Bitcoin, gold, neutron stars, B-2, telescope. B-2 has an existing 16:9 prototype (5 scenes), which would cut production time; elements has the stronger data (72% stay, viewer questions).
 
+## Roadmap v2 (Max as manager, 2026-12-21; the user agreed to follow Max's decisions)
+**Weekday correction:** Dec 21 2026 is a Monday (earlier notes had it a day off). Week 1 = Sat Dec 19 – Fri Dec 25. Review Sat Dec 26. Week 2 = Sun Dec 27 – Sat Jan 2.
+**Shorts (1 per day):** Mon Dec 21 cosmic-ray (B1, post today) · Tue Dec 22 uranium (A3) · Wed Dec 23 a B Short (370 km/s) · Thu Dec 24 black hole views check + next A Short · Fri Dec 25 follow-up to the best / viewer question · Sat Dec 26 review. Then 5–7 Shorts every week, each tagged with its series part.
+**Long-form track (1 per week from Week 2; the user may do 2 once the template exists):**
+- **Long #1, Week 2 (publish about Dec 30–Jan 1): "Where does every element come from?"** (gold + heaviest atom + uranium + more; 6–8 min; searchable title). Script by Dec 28, audio, build 16:9 version, thumbnail 16:9.
+- **Long #2, Week 3 (about Jan 6–8): the B-2** (reuse the existing 16:9 prototype, 5 scenes), with 3–4 Shorts around it.
+- **After that:** 1 long per week chosen from the Shorts that crossed 1K (+ viewer questions). Track watch time, retention and subscribers per view for long-form (Bitcoin long got 1 sub from 6 views, a hint to test).
+- **Engine work needed:** a 16:9 layout (captions at the bottom, title card, chapters) in the video engine; update `VIDEO_PRODUCTION_GUIDE.md`.
+- **Linking:** each Short links to its long video (Related video in Studio) plus a pinned comment; the long video's end screen points to the Shorts playlist.
+**Fact correction (uranium):** radioactive heat (uranium, thorium, potassium) is mostly in the mantle and crust, roughly half of Earth's internal heat. It does not mainly heat the core, whose heat is mostly leftover from formation and the inner core slowly freezing. Say "Earth is still hot inside", not "uranium heats the core".
+
 ## Who's who
 - **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
 - **Max** is the channel's manager and coach (`.claude/skills/max/SKILL.md`). The user talks to Max by name.

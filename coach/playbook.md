@@ -109,3 +109,7 @@ The merged rulebook for Learn Things Fast. Every rule carries a source tag (see 
 | S3 | Competitor gold Shorts (722K vs 9.7K) | various | `sources/03-gold-shorts-competitors.md` |
 | S4 | Shorts view jail: Hals and vidIQ (creator advice) | various | `sources/04-view-jail.md` |
 | Max | Max's own judgment from reviews | n/a | `channel.md` |
+
+## Fact cautions [Max]
+- Radioactive decay heats mostly the mantle and crust (roughly half of Earth's internal heat); the core is mainly leftover formation heat plus inner-core crystallisation. Never say uranium heats the core.
+- The 2017 kilonova (130 million light-years away) proves the process; it is not the source of Earth's gold.
