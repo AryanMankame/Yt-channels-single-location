@@ -207,3 +207,15 @@ Format: "a surprising fact about YOUR life/money/tech → the hidden physics beh
 | 2026-12-20 | How did the gold in your jewellery come from dead stars? (ZKx78kr7C_w) | 1.6K | 1,348 | **HIT** (about 5x normal). A viewer asked 2 follow-ups: uranium, heaviest atom. |
 | 2026-12-20 | Does Your Body Slow Down Near a Black Hole? (-wzq9unjzfE) | 53 | n/a | Flop. Re-check Dec 24 for the remake decision. |
 | 2026-12-20 | How Did We Photograph a Black Hole? | 105 | n/a | Flop |
+
+## Growth plan: getting unstuck (2026-12-21)
+**Diagnosis:** the channel isn't dead. 5 Shorts hit 1.0–1.7K (the 1K wall) within 3 weeks, and the gold Short got 1.6K on YouTube and 1,348 on Instagram. The gaps: (1) breakouts stall at 1.7K, (2) almost nobody subscribes or returns (11 subscribers from 6,198 views = 0.18%; 21 returning of 2,893 viewers), (3) only 3 Shorts so far are on the winning recipe (S1: give a concept 10–20 uploads).
+**Moves, in priority order:**
+1. **Series, not one-offs.** "Where your elements come from" (gold → heaviest atom → uranium/Earth's core → …), numbered Part 1, 2, 3 on screen and in the title, with a spoken tease of the next part. Gives returning viewers a reason to subscribe.
+2. **Fix the stay rate.** Get stay rate and retention graph per Short from Studio; hook first, then mid-video leaks. Test one Short with no "Follow for more" ending.
+3. **Reply to every comment within a day, in the user's voice,** and turn real questions into Shorts (uranium and heaviest atom came from one viewer).
+4. **Subscribe prompt that earns it:** one honest line near the end of a payoff Short ("Part 3 tomorrow"), not a generic CTA.
+5. **First long-form:** combine the 3 element Shorts into a 6–8 minute "Where every element comes from" video (search traffic, monetization route, tests whether viewers want depth). Long-form got only 119 views so far, so treat it as an experiment.
+6. **Instagram is working** (1,348 views on the gold Reel). Post every Short there too.
+7. **Stop:** AI-cinematic visuals, disaster stories, random topics.
+**Review point:** after the next 5 on-recipe Shorts (target: 2+ above 1.7K, subscribers per Short above 1%).

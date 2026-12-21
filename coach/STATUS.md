@@ -51,6 +51,7 @@ Rendered MP4s (`production/videos/*/out/`) are **not** in git: re-render from so
 6,198 views, 18 subscribers (21 by Dec 20), 25% of views from search, 98.8% male, mostly aged 25–44, US 22% / India 20%. Normal ≈ 295 views per Short; hit = 3x ≈ 890+. Hits: Bitcoin 1.7K, Neutron stars 1.3K, B-2 1.2K, Telescope 1K (all motion-graphics How/Why explainers). Flops: AI-cinematic visuals and disaster stories.
 
 ## Open items
+- **Growth plan** (series, stay rate, comments, long-form): see "Growth plan" at the end of `coach/channel.md`.
 - **Stay rate and retention graph:** ask the user for the stay rate (and the audience-retention graph) of the gold Short and of each new Short (Studio → Analytics → Engagement). All 5 hits sit at 1.0K–1.7K (the 1K wall; see `coach/sources/04-view-jail.md`); stay rate decides how to break out. Still missing for the flops.
 - **Ending test:** make one upcoming Short end on the payoff with no "Follow for more", and compare its stay rate.
 - **Uplika** (posting from here): plugin installed, `api.uplika.com` allowed on the environment, but the user hasn't authorised it yet (`/mcp` → uplika → Authenticate). The plugin lives in the container and needs reinstalling in a fresh one: `claude plugin marketplace add uplika/uplika-plugin && claude plugin install uplika@uplika --scope user`.
