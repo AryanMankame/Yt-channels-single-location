@@ -45,7 +45,7 @@ Rendered MP4s (`production/videos/*/out/`) are **not** in git: re-render from so
 |---|---|---|---|
 | 1 | How did the gold in your jewellery come from dead stars? | **Made** (69s, narrated); upload pack done; thumbnail fixed (`thumbnail_9x16.png`). **Posted** on YouTube: https://youtube.com/shorts/ZKx78kr7C_w **1.6K views on YouTube + 1,348 on Instagram by Dec 20 (about 5x normal: a HIT)**. Comment thread about uranium; the user replied. **Correction needed:** the script implies the 2017 merger's gold reached Earth; fix the description and pin the clarification comment. | `production/videos/gold-dead-stars/` |
 | 2 | How did a particle from space add 4,096 votes to an election? | **Made** (70.6s, narrated). Upload pack not yet given. Not posted. | `production/videos/cosmic-ray-votes/` |
-| 3 | What's the heaviest atom dead stars can make? (Pu-244 on the sea floor; streak follow-up to gold) | **Made** (79.4s, narrated) 2026-12-20. Upload pack not yet given. Not posted. | `production/videos/heaviest-atom/` |
+| 3 | What's the heaviest atom dead stars can make? (Pu-244 on the sea floor; streak follow-up to gold) | **Posted** Dec 20: https://youtube.com/shorts/Bwpbz3WRzpQ. Check stay rate and retention in 1–2 days (it's 79s, longer than the 60s guideline). | `production/videos/heaviest-atom/` |
 | 4 | Why is Earth's core still hot? (uranium; viewer-requested) | Next: script not written. | |
 
 **Posting plan (the rest):** 4) How much younger are you because Earth flies at 370 km/s? 5) How did a student explain the stock market 5 years before Einstein explained atoms? Then: the black hole remake (only if the old one stays well under 295 views; check it around Dec 24), old spacecraft chips, the stock market's GPS clocks, WiFi vs. microwave, market crashes vs. earthquakes. Full details in `coach/channel.md`.
@@ -54,6 +54,7 @@ Rendered MP4s (`production/videos/*/out/`) are **not** in git: re-render from so
 6,198 views, 18 subscribers (21 by Dec 20), 25% of views from search, 98.8% male, mostly aged 25–44, US 22% / India 20%. Normal ≈ 295 views per Short; hit = 3x ≈ 890+. Hits: Bitcoin 1.7K, Neutron stars 1.3K, B-2 1.2K, Telescope 1K (all motion-graphics How/Why explainers). Flops: AI-cinematic visuals and disaster stories.
 
 ## Open items
+- **Latest data:** Studio analytics through Dec 19 are in `coach/channel.md` ("Studio data"). Key changes: hook is the flop cause, cut slow beats before the main event, end on the payoff, keep ≤60s, test a search lane ("How X works").
 - **Growth plan** (series, stay rate, comments, long-form): see "Growth plan" at the end of `coach/channel.md`.
 - **Stay rate and retention graph:** ask the user for the stay rate (and the audience-retention graph) of the gold Short and of each new Short (Studio → Analytics → Engagement). All 5 hits sit at 1.0K–1.7K (the 1K wall; see `coach/sources/04-view-jail.md`); stay rate decides how to break out. Still missing for the flops.
 - **Ending test:** make one upcoming Short end on the payoff with no "Follow for more", and compare its stay rate.

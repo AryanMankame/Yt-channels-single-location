@@ -219,3 +219,30 @@ Format: "a surprising fact about YOUR life/money/tech → the hidden physics beh
 6. **Instagram is working** (1,348 views on the gold Reel). Post every Short there too.
 7. **Stop:** AI-cinematic visuals, disaster stories, random topics.
 **Review point:** after the next 5 on-recipe Shorts (target: 2+ above 1.7K, subscribers per Short above 1%).
+
+## Studio data, 28 days to Dec 19 (pasted by the user 2026-12-21)
+| Short | Views | Stayed | Avg view | % viewed | Subs |
+|---|---|---|---|---|---|
+| Gold (ZKx78kr7C_w) | 1,498 | 72.6% | 0:49 | 71% | 2 |
+| Bitcoin 100s | 1,492 | 88.1% | 1:07 | 66% | 3 |
+| Neutron stars | 1,319 | 62.5% | 0:36 | 67% | 2 |
+| B-2 | 1,201 | 56.7% | 0:34 | 67% | 0 |
+| Telescope | 1,048 | 61.6% | 0:44 | 78% | 1 |
+| Underwater internet | 300 | 62.8% | 0:44 | 82% | 0 |
+| GTA 6 | 201 | 78.7% | 0:56 | 50% | 0 |
+| Photograph a black hole | 106 | **41.1%** | 1:00 | 114% | 0 |
+| Body near a black hole | 53 | **51.0%** | 0:33 | 52% | 0 |
+| Quantum computing | 51 | 62.5% | 0:41 | 41% | 0 |
+| Bank failure | 50 | **45.8%** | 0:38 | 39% | 0 |
+| Deployment bug | 28 | **31.3%** | 0:28 | 34% | 0 |
+| AI "think" | 5 | 100% | 0:54 | 52% | 0 |
+Heaviest-atom Short (Bwpbz3WRzpQ) was posted Dec 20: no data yet. Retention (% still watching): gold 95.6% at 0:10, 80% at 0:20, 70.5% at 0:30, 63.5% at 0:45, 54.5% at 1:00. Black hole body: 72% at 0:10, 48% at 0:30, 24% at 1:00 (biggest drop 0:04–0:05, -12%). Bitcoin: 90.8% at 0:10, 78% at 0:30, 61% at 1:00.
+**Findings:**
+1. **Flops are hook failures:** stay rate 31–51% on the flops vs. 57–88% on the hits. Black hole body loses 12 points at 0:04–0:05.
+2. **Gold's leaks:** -6% at 0:04–0:06, about 15 points between 0:10 and 0:20 (the "Sun fuses hydrogen" beat), -6% at 1:04 and -10% in the final second.
+3. **Bitcoin lost 15.6% in the last 2 seconds** (the "like and subscribe" outro): evidence for ending on the payoff.
+4. **Traffic:** Shorts feed 74%, search 20%. About 830 of the 1,490 search views came from "how bitcoin works" phrasings; every other Short got almost none (telescopes 10, quantum 9). Evergreen "how X works" tech topics earn search views.
+5. **Impressions and CTR are not meaningful for Shorts** (feed views don't count as impressions). Ignore them.
+6. **Subscribers:** 0.10–0.20% of views per Short. The Bitcoin long-form video got 1 subscriber from 6 views (tiny sample; may hint that long-form viewers subscribe more).
+7. **Audience:** 99.1% new, 0.9% returning (24 people). US 22%, India 21%, Philippines 4%. Ages 25–34 (36%), 35–44 (26%), 18–24 (13%).
+8. **Comments:** only 10 across the channel and one real question (uranium). Viewers praise clarity and visuals ("the green coin visual made it stick").

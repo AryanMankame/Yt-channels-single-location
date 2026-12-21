@@ -76,6 +76,16 @@ The merged rulebook for Learn Things Fast. Every rule carries a source tag (see 
 - **Ending test:** "Follow for more" vs. no call to action. Conflicting evidence (Bitcoin hit ended with a CTA; the 722K gold competitor had none). Test one Short without it and compare stay rate.
 - Don't use the "private it and wait" tricks unless a channel truly gets 0 views (not our situation).
 
+## Retention and conversion rules from our own data [Data, 2026-12-21]
+- **Stay-rate benchmark:** hits 57–88%; flops 31–51%. Aim for 70%+ and about 90% still watching at 0:10.
+- **Cut the slow beat between the hook and the main event.** Gold lost about 15 points between 0:10 and 0:20 during the "Sun fuses hydrogen" explanation. Reach the main event (the collision, the surprise) within 8 seconds.
+- **End on the payoff.** Bitcoin lost 15.6% in its last 2 seconds (the "like and subscribe" outro); gold lost 6% at 1:04 and 10% in its last second. No outro line; put any subscribe prompt before the final payoff or in the pinned comment.
+- **Keep Shorts at or under 60 seconds** unless retention at 0:45 stays above 65%. Our 69–79s videos pay for every extra second.
+- **Ignore impressions and CTR for Shorts.** Feed views don't count as impressions.
+- **Search is a second lane:** Bitcoin alone brought about 830 search views ("how bitcoin works", "bitcoin explained"). Test evergreen "How X works" tech Shorts whose title is the exact phrase people type.
+- **Subscribers:** Shorts convert 0.10–0.20%. Use a series, pinned comments and a mid-video tease to improve it; test whether long-form converts better.
+- **Comments:** invite them. Pin a comment with a question for the viewer; replies and likes help distribution.
+
 ## Comment replies (the user's voice)
 - Personal and humble, like a creator talking to one person, not a brand. Example the user wrote: "As promised, the Short is out! Please check it out. If you think my efforts deserve a subscribe, please do." Few or no emojis, no hype words, no marketing lines. [User]
 
