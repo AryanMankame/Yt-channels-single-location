@@ -62,6 +62,13 @@ Random long-form videos won't work, so: post Shorts first, then make long-form o
 - **Files:** rendered MP4s aren't in git. A new session starts without them, so Max re-renders (about 7 minutes) or uploads right after rendering. The cosmic-ray MP4 was sent to the user in chat on 2026-12-21: post it by hand.
 - Possible extra host: the connector's media upload may need a storage host added to the environment's allowed hosts (Max asks when needed).
 
+## Uplika is connected (2026-12-21)
+- Connected as a claude.ai connector; tools are `mcp__Uplika_MCP__*` (load with ToolSearch). Accounts: YouTube `conn_e8e3cc810228262e` (learn-things-fast), Instagram `conn_29cbb7eb7ecb4b7f` (**@learn_things_fast**). Both healthy; Instagram token expires about 2027-02-19 (reconnect then).
+- **Upload flow (tested):** `media_presign` (size, 1080x1920, duration) → curl PUT to the returned URL (the environment now allows `s3.us-west-004.backblazeb2.com`) → `media_complete` → show the user everything → `publish` with `wait: true`. Read `.claude/plugins/.../skills/yt-upload/SKILL.md` rules: title ≤100 chars, tags ≤500 chars, `madeForKids` false (the user asked for "not for kids"), `defaultLanguage` en-US, privacy default private.
+- **Limits found:** YouTube does NOT take a custom thumbnail for Shorts through the API, so the user sets the Short's thumbnail by hand in Studio. The Instagram reel cover CAN be set (`options.instagram.coverMediaId`). No pinned comment, no playlist, no "Related video" through Uplika: manual.
+- **Safe first-run pattern:** YouTube as `private` (user checks it in Studio, then I switch it to public with `update_post`); Instagram as `draft: true` (nothing sent) until the user approves.
+- Each video's pack is in `production/videos/<slug>/upload.md`. The cosmic-ray pack and its staged media (`med_079989ed5860a6d6`, expires 2026-12-23) are ready; nothing is published yet.
+
 ## Who's who
 - **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
 - **Max** is the channel's manager and coach (`.claude/skills/max/SKILL.md`). The user talks to Max by name.
