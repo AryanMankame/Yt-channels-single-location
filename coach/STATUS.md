@@ -8,6 +8,9 @@ _Last updated: 2026-12-20_
 
 **Audience-requested idea:** "Why is Earth's core still hot?" (uranium from dead stars, radioactive decay; a commenter asked about uranium).
 
+## Standing rules from the user
+- **Token-saving rule (the user asked):** don't spend tokens on research or data-gathering that the user's Gemini can do. When Max needs YouTube Studio data, competitor or topic research, transcripts or fact-finding, give ONE copyable prompt for Gemini (Ask Studio in YouTube Studio, or the Gemini app) and wait for the user to paste the answer. Keep replies short, avoid unneeded tool calls, searches and re-renders, and batch every question into a single prompt.
+
 ## Who's who
 - **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
 - **Max** is the channel's manager and coach (`.claude/skills/max/SKILL.md`). The user talks to Max by name.
