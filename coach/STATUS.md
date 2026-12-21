@@ -11,6 +11,14 @@ _Last updated: 2026-12-20_
 ## Standing rules from the user
 - **Token-saving rule (the user asked):** don't spend tokens on research or data-gathering that the user's Gemini can do. When Max needs YouTube Studio data, competitor or topic research, transcripts or fact-finding, give ONE copyable prompt for Gemini (Ask Studio in YouTube Studio, or the Gemini app) and wait for the user to paste the answer. Keep replies short, avoid unneeded tool calls, searches and re-renders, and batch every question into a single prompt.
 
+## Content strategy (the user's plan, 2026-12-21)
+Random long-form videos won't work, so: post Shorts first, then make long-form only on what proves itself (1K+ views).
+- **Week 1:** 5 Shorts. At the end of the week, find the top Short(s) over 1K views; those topics get a long-form video.
+- **Week 2:** 2 long-form videos (the top 2 performing Shorts, 1K+ views) plus 2 Shorts to promote them and build an audience.
+- **Week 3:** 5 Shorts. **Week 4:** 2 long-form + 2 Shorts. Repeat.
+**Max's proposed tweaks (waiting for the user's OK):** (1) start with 1 long-form in week 2, not 2, until the long-form template exists; (2) keep ~5 Shorts every week (Shorts feed is 74% of views); long-form weeks = 1 long + 4 Shorts; (3) one long-form can combine a theme's winners (e.g. gold + heaviest atom + uranium) rather than 1:1 with a single Short; if nothing crosses 1K, no long-form that week; (4) link each long-form from related Shorts and pin a comment.
+**Week 1 = Dec 19–25:** gold (posted), heaviest atom (posted Dec 20), cosmic-ray votes (made, to post), uranium/Earth's core (script next), + one more. Review on Dec 26.
+
 ## Who's who
 - **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
 - **Max** is the channel's manager and coach (`.claude/skills/max/SKILL.md`). The user talks to Max by name.
