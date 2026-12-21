@@ -68,6 +68,14 @@ The merged rulebook for Learn Things Fast. Every rule carries a source tag (see 
 - **Unverified:** S1 claims the thresholds double on Feb 1, 2027, and that monetized channels will need 10M Shorts views every 90 days for Shorts ad revenue. Check YouTube's official Partner Program page. [S1]
 - Long-form videos have no recurring view requirement, so they are a steadier revenue source. Consider long-form explainers later. [S1]
 
+## View jail (plateaus) [S4]
+- Rough walls: ~1K, ~10K, ~30K. S1 data: 9.3% of Shorts stall at 1,000–1,778 and 19.7% at 20K–50K. Not an official state; use it as a diagnostic.
+- **Diagnose from Studio, not from views:** stay rate (viewed vs. swiped away) low → fix the hook; average view duration or likes/comments low → fix the middle and payoff; both fine but stuck → fix the exact retention-graph leaks.
+- **Stuck at ~1K–10K:** change the format or the topic framing (more relatable, real stakes), not just more of the same.
+- **Stuck at ~30K:** push stay rate and duration toward 80%+; cut dead seconds in the middle; end the instant the payoff lands.
+- **Ending test:** "Follow for more" vs. no call to action. Conflicting evidence (Bitcoin hit ended with a CTA; the 722K gold competitor had none). Test one Short without it and compare stay rate.
+- Don't use the "private it and wait" tricks unless a channel truly gets 0 views (not our situation).
+
 ## Comment replies (the user's voice)
 - Personal and humble, like a creator talking to one person, not a brand. Example the user wrote: "As promised, the Short is out! Please check it out. If you think my efforts deserve a subscribe, please do." Few or no emojis, no hype words, no marketing lines. [User]
 
@@ -89,4 +97,5 @@ The merged rulebook for Learn Things Fast. Every rule carries a source tag (see 
 | S1 | Why Your Shorts Get Stuck at 1K Views (I Tested 3,098 Shorts): https://youtu.be/mq-lTGn-ykM | Tested for Creators | `sources/01-shorts-stuck-at-1k.md` |
 | S2 | What Getting 3 Billion Views Taught Me About Human Psychology: https://youtu.be/KkK-Y7GiQ2o | Tuan Le | `sources/02-3-billion-views-psychology.md`; agency case studies, brain-science claims uncited |
 | S3 | Competitor gold Shorts (722K vs 9.7K) | various | `sources/03-gold-shorts-competitors.md` |
+| S4 | Shorts view jail: Hals and vidIQ (creator advice) | various | `sources/04-view-jail.md` |
 | Max | Max's own judgment from reviews | n/a | `channel.md` |

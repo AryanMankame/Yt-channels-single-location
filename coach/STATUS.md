@@ -51,6 +51,8 @@ Rendered MP4s (`production/videos/*/out/`) are **not** in git: re-render from so
 6,198 views, 18 subscribers (21 by Dec 20), 25% of views from search, 98.8% male, mostly aged 25–44, US 22% / India 20%. Normal ≈ 295 views per Short; hit = 3x ≈ 890+. Hits: Bitcoin 1.7K, Neutron stars 1.3K, B-2 1.2K, Telescope 1K (all motion-graphics How/Why explainers). Flops: AI-cinematic visuals and disaster stories.
 
 ## Open items
+- **Stay rate and retention graph:** ask the user for the stay rate (and the audience-retention graph) of the gold Short and of each new Short (Studio → Analytics → Engagement). All 5 hits sit at 1.0K–1.7K (the 1K wall; see `coach/sources/04-view-jail.md`); stay rate decides how to break out. Still missing for the flops.
+- **Ending test:** make one upcoming Short end on the payoff with no "Follow for more", and compare its stay rate.
 - **Uplika** (posting from here): plugin installed, `api.uplika.com` allowed on the environment, but the user hasn't authorised it yet (`/mcp` → uplika → Authenticate). The plugin lives in the container and needs reinstalling in a fresh one: `claude plugin marketplace add uplika/uplika-plugin && claude plugin install uplika@uplika --scope user`.
 - **Mascot:** our own character (not a copy of speedy_devv's), still to design.
 - **Music and sound effects:** not added to the videos yet.
@@ -62,4 +64,5 @@ Rendered MP4s (`production/videos/*/out/`) are **not** in git: re-render from so
 - 2026-12-18: installed the watch skill; created Max; learned S1 and S2; audited all 12 Shorts; the user's idea research; a posting plan; Studio analytics.
 - 2026-12-19: production guide; ElevenLabs tested; speedy_devv reference format; S3 competitor scripts; built and rendered Short #1 (gold) and Short #2 (cosmic-ray votes); upload pack rule; fixed the thumbnail.
 - 2026-12-20: gold Short posted and hit (1.6K YT, 1.3K IG); proof-vs-source and no-open-loops rules; built Short #3 (heaviest atom).
+- 2026-12-21: learned S4 (view jail); noticed that all 5 hits stall at 1.0–1.7K.
 - 2026-12-20: created this status file so every session starts with full context.
