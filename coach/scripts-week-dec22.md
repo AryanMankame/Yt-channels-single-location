@@ -42,7 +42,7 @@ Scientists have turned lead into gold. For real. So why isn't everyone rich?
 
 For centuries, alchemists tried it with fire and chemicals. They never had a chance. Chemistry only touches the outside of an atom. What makes lead lead is in the centre. Eighty-two protons. Gold has seventy-nine. So you just have to remove three.
 
-Sounds easy. It took the biggest machine on Earth.
+Sounds easy. But one place it happens is the biggest machine on Earth.
 
 At the Large Hadron Collider, lead atoms fly at almost the speed of light. You'd think they need to smash together. They don't. They just miss. And as they pass, their electric fields are so strong, they can knock three protons loose. Lead becomes gold.
 
@@ -50,11 +50,11 @@ In four years, it made about eighty-six billion gold atoms. So where's the treas
 
 All of it together weighed twenty-nine trillionths of a gram. And each atom lasted a tiny fraction of a second, before it hit the machine and broke apart.
 
-So the alchemists were right. You can turn lead into gold. You just need a machine worth billions, to make a speck you'll never see.
+So the alchemists were right. You can turn lead into gold. This time it took a machine worth billions, to make a speck you'll never see.
 
 Like this if you'd still try it. Share it with someone who always has a get-rich-quick plan, and follow for more.
 
-Facts: CERN ALICE, May 2025: 86 billion gold nuclei in LHC Run 2 (2015-2018), 29 picograms, from near-miss lead-lead collisions (electromagnetic dissociation). Written from memory: confirm against the CERN press release before building.
+Facts: CERN ALICE, May 2025: 86 billion gold nuclei in LHC Run 2 (2015-2018), 29 picograms, from near-miss lead-lead collisions (electromagnetic dissociation). Checked 2026-12-22 against coverage of the CERN/ALICE release (home.cern/alice-detects-conversion-lead-gold-lhc). Atoms lasted about a microsecond. Not the first lead-to-gold ever (older accelerators did it), so never say "first".
 
 ---
 # Story-loop scores (Max's judgement; each part 0-2: stakes, question, head fake, re-hooks, no skip risks)
