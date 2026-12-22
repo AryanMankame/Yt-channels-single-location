@@ -118,7 +118,7 @@ Cosmic-ray votes flopped (user's report; numbers pending), joining every other c
 - **2026-12-22:** clean thumbnails done for Earth and iron (`thumbnail_9x16.png` in each folder; tool: `production/tools/clean_thumb.py`). The user is scheduling iron for Wed Dec 23 (suggested 7:30 PM IST, not confirmed). Next: audio for quantum and night sky.
 
 ## Quantum Short (TECH 2), 2026-12-22
-- `production/videos/quantum-lock/`: 59.5s, 8 directed scenes; `build_all.sh` finishes everything. The user's audio lacks the spoken CTA ("So like this, share it, encrypted of course, and follow for more."), so it's on screen from 55.1s; if they record it, place it at 55.2s. Planned for Thu Dec 24. Upload text in `upload.md`.
+- **DELIVERED 2026-12-22, waiting for review.** `production/videos/quantum-lock/`: 59.5s, 8 directed scenes; `build_all.sh` finishes everything. The user's audio lacks the spoken CTA ("So like this, share it, encrypted of course, and follow for more."), so it's on screen from 55.1s; if they record it, place it at 55.2s. Planned for Thu Dec 24. Upload text in `upload.md`.
 
 ## Who's who
 - **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
