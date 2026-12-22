@@ -185,3 +185,8 @@ A video is done only when the rendered MP4 passes QC and has been watched, not w
 ## Changelog
 - 2026-12-19: first version, from the B-2 prototype and part of the telescope file.
 - 2026-12-22: five puzzle Shorts built in one session with `production/videos/puzzle-kit/` (shared people, countdown, cards, closing words, voice mix). Read its README before the next puzzle Short.
+
+## Sound mix for directed Shorts (2026-12-22)
+- Never use the director skill's per-scene `film.wav` under narration. It normalises each scene to full loudness, so in quiet scenes the music bed is lifted over the voice (the background was up to 5 dB louder than the voice).
+- Use `bash production/tools/remix.sh <absolute video folder> <name>.mp4 <seconds> "s1:0 s2:6.4 ..."` after `assemble.sh`: all effects on one timeline, no music, ducked under the voice. `SFX=-8` (dB) sets the effects level. It takes seconds, with no re-render.
+- Target: the voice at least 15 dB above the effects in 95% of the spoken moments.
