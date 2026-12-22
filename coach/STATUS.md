@@ -99,6 +99,8 @@ Cosmic-ray votes flopped (user's report; numbers pending), joining every other c
 ## story-loop skill (installed 2026-12-22)
 - `.claude/skills/story-loop/`: checks a script for stakes, big question, head fake and re-hooks, flags skip risks and rewrites it. From the user's zip (pozy.ai), text only. Its guide advertises Pozy for posting; we use Uplika, so Pozy is not connected.
 
+- **Record the v2 scripts** at the top of `coach/scripts-week-dec22.md` (story-loop scores there too). Run story-loop on every new script before recording; never give the answer away in the first 10 seconds.
+
 ## Who's who
 - **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
 - **Max** is the channel's manager and coach (`.claude/skills/max/SKILL.md`). The user talks to Max by name.
