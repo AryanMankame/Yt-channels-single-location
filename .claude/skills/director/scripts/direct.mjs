@@ -104,6 +104,7 @@ async function render() {
 if (cmd === 'pack') pack();
 else if (cmd === 'check') { pack(); sheetChecks(); await pictureChecks(); report(); if (bad.length) process.exitCode = 1; }
 else if (cmd === 'stills') { pack(); const c = await chrome(1) || die('Chrome not found'); const ts = String(rest[0] || '0').split(',').map(Number), out = path.join(dir, 'check'); fs.mkdirSync(out, { recursive: true }); for (const t of ts) { const r = await c.ev(`DIRECTOR.jpeg(${t},8)`), f = path.join(out, `still-${f2(t)}.jpg`); fs.writeFileSync(f, Buffer.from(r.j, 'base64')); console.log(f); } await c.close(); }
+else if (cmd === 'sound') { pack(); const m = SOUND.mix(F.cues, { dur: F.dur, bed: F.bed, hush: F.hush }); fs.writeFileSync(base + '.wav', SOUND.wav(m)); console.log(`sound   ${base}.wav  (${m.rows.length} sounds)`); } // only the sound track, no picture
 else if (cmd === 'render') { pack(); await render(); }
 else if (cmd === 'all') { pack(); sheetChecks(); await pictureChecks(); report(); if (bad.length && !opt('force')) { console.log('Not rendering until these are fixed.'); process.exitCode = 1; } else await render(); }
 else die('unknown command ' + cmd);

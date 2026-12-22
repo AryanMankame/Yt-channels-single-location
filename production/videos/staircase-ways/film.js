@@ -28,7 +28,7 @@ film({
     { t: 27, look: [-.13, 1.22, 0], from: [-.04, .15, 1], wide: 3.12 },
     { t: 30.1, look: [-.15, 1.15, 0], from: [-.08, .16, 1], wide: 3.1 },
   ],
-  sound: { bed: { s: 'bright', db: -8 }, hush: [[26.6, 27.2]], cues: [
+  sound: { bed: null, hush: [[26.6, 27.2]], cues: [
     ...[0,1,2,3,4,5,6,7].map(i => ({ t: 3.2 + i * .24, s: 'tick', pitch: .9 + i * .06, for: 'step number lights' })),
     ...HOPS.map(h => ({ t: h[1], s: 'tap', for: 'landing' })),
     { t: 9.0, s: 'chime', db: -6, for: 'flag glows' },

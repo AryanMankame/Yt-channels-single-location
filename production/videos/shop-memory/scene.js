@@ -13,7 +13,7 @@ film({
     { t: 0, look: [0, 1.38, 0], from: [0, .14, 1], wide: 3.0 }, { t: T.four, look: [0, 1.38, 0], from: [0, .14, 1], wide: 2.95 },
     { t: T.c[0] + .3, look: [-.06, 1.38, 0], from: [-.08, .14, 1], wide: 2.9 }, { t: T.c[3] + .3, look: [.06, 1.38, 0], from: [.08, .14, 1], wide: 2.9 },
     { t: T.now + .5, look: [0, 1.38, 0], from: [0, .14, 1], wide: 2.95 }, { t: T.what + 1, look: [.04, 1.38, 0], from: [.04, .14, 1], wide: 2.8 }, { t: T.end, look: [0, 1.38, 0], from: [0, .15, 1], wide: 2.95 }],
-  sound: { bed: { s: 'bright', db: -8 }, hush: [[T.now - .2, T.empty + .5]], cues: [...KIT.cues(T),
+  sound: { bed: null, hush: [[T.now - .2, T.empty + .5]], cues: [...KIT.cues(T),
     ...T.a.map((t, i) => ({ t: t + .1, s: 'pop', pitch: 1, for: 'first item ' + (i + 1) })), ...T.b.map((t, i) => ({ t: t + .1, s: 'pop', pitch: 1.2, for: 'second item ' + (i + 1) })), { t: T.empty + .3, s: 'whoosh-big', db: -4, for: 'shelves empty' }, { t: T.what + .5, s: 'chime', db: -4, for: 'question slot' }, ...[0, 1, 2, 3].map(i => ({ t: T.four + .35 + i * .22, s: 'tap', pitch: .9 + i * .08, for: 'customer hops' }))] },
   words: [
     { t: -.6, out: T.pause - .1, text: 'YOUR MEMORY\nGETS *1 CHANCE*', y: .085, size: 92 },

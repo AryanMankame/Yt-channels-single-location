@@ -15,7 +15,7 @@ film({
     { t: 0, look: [0, 0.75, .4], from: [0, .3, 1], wide: 2.35 }, { t: 1.9, look: [0, 0.88, .2], from: [0, .28, 1], wide: 2.75 },
     { t: T.ava, look: [-0.11, 1.08, .1], from: [-.1, .24, 1], wide: 2.85 }, { t: T.ben, look: [0, 1.08, .1], from: [0, .24, 1], wide: 2.85 }, { t: T.cleo + .3, look: [0.1, 1.08, .1], from: [.1, .24, 1], wide: 2.85 },
     { t: T.truth, look: [0, 1.03, .1], from: [0, .26, 1], wide: 3.0 }, { t: T.count, look: [0, 0.98, .1], from: [0, .26, 1], wide: 2.85 }, { t: T.end, look: [0, 0.93, .1], from: [0, .27, 1], wide: 2.8 }],
-  sound: { bed: { s: 'tense', db: -7 }, hush: [[T.who - .3, T.who]], cues: [...KIT.cues(T),
+  sound: { bed: null, hush: [[T.who - .3, T.who]], cues: [...KIT.cues(T),
     ...[T.ava2, T.ben2, T.cleo2].map((t, i) => ({ t: t + .1, s: 'pop', pitch: 1 + i * .12, for: 'speech bubble' })), { t: T.truth + .4, s: 'chime', db: -5, for: 'one truth' }, { t: T.lies + .2, s: 'thud', for: 'two lies' }, { t: T.who + .2, s: 'hit', db: -6, for: 'question mark' }, { t: T.loud + .3, s: 'tap', for: 'loud bubble' }] },
   words: [
     { t: -.6, out: 2.4, text: 'WHO STOLE\n*THE GOLD?*', y: .09, size: 104 },

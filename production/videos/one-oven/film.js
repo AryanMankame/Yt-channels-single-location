@@ -65,7 +65,7 @@ film({
     { t: 0, look: [0, 1.14, -.2], from: [0, .22, 1], wide: 2.9 }, { t: T.three, look: [0, 1.14, 0], from: [.05, .24, 1], wide: 2.75 },
     { t: T.pie + .3, look: [-.03, 1.1, .1], from: [-.06, .26, 1], wide: 2.8 }, { t: T.cake + .6, look: [.03, 1.1, .1], from: [.06, .26, 1], wide: 2.8 },
     { t: T.prep, look: [0, 1.17, 0], from: [0, .24, 1], wide: 2.8 }, { t: T.count, look: [0, 1.15, 0], from: [0, .25, 1], wide: 2.75 }, { t: T.end, look: [0, 1.14, 0], from: [0, .24, 1], wide: 2.85 }],
-  sound: { bed: { s: 'warm', db: -7 }, hush: [[T.fast - .3, T.fast]], cues: [...KIT.cues(T),
+  sound: { bed: null, hush: [[T.fast - .3, T.fast]], cues: [...KIT.cues(T),
     ...[T.pie, T.bread, T.cake].map((t, i) => ({ t: t + .3, s: 'tap', pitch: 1 + i * .1, for: 'dish hops' })), ...[T.pieP, T.breadP, T.cakeP].map(t => ({ t: t + .1, s: 'click', for: 'prep time' })), ...[T.pieB, T.breadB, T.cakeB].map(t => ({ t: t + .1, s: 'click', pitch: 1.25, for: 'bake time' })), { t: T.fast + .1, s: 'chime', db: -4, for: 'question' }] },
   words: [
     { t: -.6, out: T.three - .1, text: '1 baker.\n*1 oven.*', y: .09, size: 104 },

@@ -30,7 +30,7 @@ film({
     { t: T.count, look: [0, .72, -.4], from: [0, .58, 1], wide: 3.15 },
     { t: T.end, look: [0, .72, -.2], from: [0, .55, 1], wide: 3.0 },
   ],
-  sound: { bed: { s: 'night', db: -6 }, hush: [[T.seven - .35, T.seven]], cues: [
+  sound: { bed: null, hush: [[T.seven - .35, T.seven]], cues: [
     ...['cat', 'fish', 'parrot', 'melon'].map((k, i) => ({ t: T[k] + .3, s: 'tap', pitch: .9 + i * .1, for: k + ' hops' })),
     { t: T.eats + .5, s: 'thud', for: 'fish is lost' }, { t: T.orp + .55, s: 'thud', for: 'parrot is lost' },
     { t: T.seven + .25, s: 'hit', db: -4, for: 'seven struck out' },

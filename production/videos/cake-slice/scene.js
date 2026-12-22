@@ -15,7 +15,7 @@ film({
     { t: 0, look: [0, 1.15, 0], from: [0, .3, 1], wide: 2.3 }, { t: T.edges, look: [0, 1.3, 0], from: [0, .5, 1], wide: 2.5 }, { t: T.mid + .6, look: [0, 1.4, 0], from: [0, .62, 1], wide: 2.3 },
     { t: T.now, look: [0, 1.3, 0], from: [0, .6, 1], wide: 2.5 }, { t: T.diag + .8, look: [0, 1.2, 0], from: [.22, .5, 1], wide: 2.7 }, { t: T.slice + 1, look: [0, 1.35, 0], from: [0, .42, 1], wide: 2.8 },
     { t: T.count, look: [0, 1.35, 0], from: [0, .4, 1], wide: 2.75 }, { t: T.end, look: [0, 1.3, 0], from: [0, .38, 1], wide: 2.9 }],
-  sound: { bed: { s: 'wonder', db: -7 }, hush: [[T.strike - .35, T.strike]], cues: [...KIT.cues(T), { t: T.edges + .7, s: 'shimmer', db: -4, for: 'edges light' }, { t: T.mid + .35, s: 'click', for: 'mark one' }, { t: T.mid + .75, s: 'click', pitch: 1.15, for: 'mark two' }, { t: T.diag + .5, s: 'click', pitch: .85, for: 'mark three' }, { t: T.many + .2, s: 'chime', db: -5, for: 'question' }, { t: T.strike + .1, s: 'hit', db: -5, for: 'three struck out' }] },
+  sound: { bed: null, hush: [[T.strike - .35, T.strike]], cues: [...KIT.cues(T), { t: T.edges + .7, s: 'shimmer', db: -4, for: 'edges light' }, { t: T.mid + .35, s: 'click', for: 'mark one' }, { t: T.mid + .75, s: 'click', pitch: 1.15, for: 'mark two' }, { t: T.diag + .5, s: 'click', pitch: .85, for: 'mark three' }, { t: T.many + .2, s: 'chime', db: -5, for: 'question' }, { t: T.strike + .1, s: 'hit', db: -5, for: 'three struck out' }] },
   words: [
     { t: -.6, out: T.edges - .15, text: 'CAN YOU\n*PICTURE THIS?*', y: .09, size: 100 },
     { t: T.edges, out: T.mid - .1, text: '*2 top edges*\nmeet at the front', y: .09, size: 84 },
