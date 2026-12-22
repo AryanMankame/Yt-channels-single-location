@@ -107,6 +107,8 @@ Cosmic-ray votes flopped (user's report; numbers pending), joining every other c
 ## Iron Short (ELEMENTS 4), 2026-12-22
 - `production/videos/iron-blood/`: 62s, 9 directed scenes, user's Mike Mills narration, spoken CTA, NEXT = quantum ("why your bank is still safe"). Upload text in `upload.md`. Status: DELIVERED 2026-12-22, waiting for the user's review and thumbnail (the MP4 is not in git; rebuild with render.sh, overlay.js, assemble.sh). Still waiting for audio: Earth CTA line, quantum v2, 370 km/s v2.
 
+- **370 km/s is DROPPED (the user: "seems stupid", 2026-12-22).** Fri Dec 25 is now "How did scientists turn lead into gold?" (ELEMENTS 5); script in `coach/scripts-week-dec22.md`. This overrides every older mention. Lesson: a tiny, unfelt effect is a weak payoff.
+
 ## Who's who
 - **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
 - **Max** is the channel's manager and coach (`.claude/skills/max/SKILL.md`). The user talks to Max by name.

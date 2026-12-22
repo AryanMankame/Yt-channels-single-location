@@ -35,22 +35,26 @@ So the internet is already changing its locks, before the key exists.
 
 So like this, share it, encrypted of course, and follow for more.
 
-## 370 km/s v2
-Right now, something is making you age slower. It's not your diet. It's not your genes. It's your speed.
+## Lead into gold (ELEMENTS 5), replaces 370 km/s
+Title: How did scientists turn lead into gold?
 
-You're moving at three hundred and seventy kilometres every second. So how much younger does that make you?
+Scientists have turned lead into gold. For real. So why isn't everyone rich?
 
-You'd think you'd feel it. You don't, because everything around you is moving too. So how do we even know? The Big Bang left a faint glow across the whole sky. And it's slightly warmer in one direction. That's the way we're heading.
+For centuries, alchemists tried it with fire and chemicals. They never had a chance. Chemistry only touches the outside of an atom. What makes lead lead is in the centre. Eighty-two protons. Gold has seventy-nine. So you just have to remove three.
 
-But what does speed have to do with age? Einstein showed that moving clocks tick slower. And your body is a clock.
+Sounds easy. It took the biggest machine on Earth.
 
-At our speed, the effect is less than one part in a million. Sounds like nothing. But it never stops.
+At the Large Hadron Collider, lead atoms fly at almost the speed of light. You'd think they need to smash together. They don't. They just miss. And as they pass, their electric fields are so strong, they can knock three protons loose. Lead becomes gold.
 
-Over eighty years, compared with someone sitting perfectly still against that glow, you end up about half an hour younger.
+In four years, it made about eighty-six billion gold atoms. So where's the treasure?
 
-You've been time travelling your whole life. Just very, very slowly.
+All of it together weighed twenty-nine trillionths of a gram. And each atom lasted a tiny fraction of a second, before it hit the machine and broke apart.
 
-Since this video started, you've moved about twenty thousand kilometres. So like it, share it with someone who says they never go anywhere, and follow for more.
+So the alchemists were right. You can turn lead into gold. You just need a machine worth billions, to make a speck you'll never see.
+
+Like this if you'd still try it. Share it with someone who always has a get-rich-quick plan, and follow for more.
+
+Facts: CERN ALICE, May 2025: 86 billion gold nuclei in LHC Run 2 (2015-2018), 29 picograms, from near-miss lead-lead collisions (electromagnetic dissociation). Written from memory: confirm against the CERN press release before building.
 
 ---
 # Story-loop scores (Max's judgement; each part 0-2: stakes, question, head fake, re-hooks, no skip risks)
