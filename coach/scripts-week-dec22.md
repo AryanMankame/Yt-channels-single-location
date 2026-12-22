@@ -1,5 +1,8 @@
 # FINAL versions after story-loop (2026-12-22): RECORD THESE, not the drafts below
 
+## Earth hot inside: extra CTA line to record (added after the finished video)
+Like this if your feet feel warmer. Share it with someone who's always cold. And follow for more.
+
 ## Iron v2
 There's enough iron in your body to make a nail. And none of it was made on Earth. So where did it come from?
 
@@ -15,6 +18,8 @@ Now it's in your red blood cells, carrying oxygen with every breath you take.
 
 The metal that kills stars is keeping you alive.
 
+Like this if you've got star metal in you. Spoiler: you do. Share it with someone who needs more iron, and follow for more.
+
 ## Quantum v2
 The maths protecting your bank and your messages has a weakness. A big enough quantum computer could break it. So why is your money still safe?
 
@@ -27,6 +32,8 @@ So what's stopping it? Today's quantum computers are far too small, and they mak
 But that may not protect what you send today. Attackers can save encrypted data now, and unlock it years later.
 
 So the internet is already changing its locks, before the key exists.
+
+So like this, share it, encrypted of course, and follow for more.
 
 ## 370 km/s v2
 Right now, something is making you age slower. It's not your diet. It's not your genes. It's your speed.
@@ -42,6 +49,8 @@ At our speed, the effect is less than one part in a million. Sounds like nothing
 Over eighty years, compared with someone sitting perfectly still against that glow, you end up about half an hour younger.
 
 You've been time travelling your whole life. Just very, very slowly.
+
+Since this video started, you've moved about twenty thousand kilometres. So like it, share it with someone who says they never go anywhere, and follow for more.
 
 ---
 # Story-loop scores (Max's judgement; each part 0-2: stakes, question, head fake, re-hooks, no skip risks)
