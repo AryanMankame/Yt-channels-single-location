@@ -1,6 +1,6 @@
-// phrase times in seconds (ESTIMATED until the voice is in; retime here only)
-const T = { easy: 0, isnt: 1.5, courier: 2.8, cat: 4.9, fish: 5.5, parrot: 6.1, melon: 6.9, boat: 8.0, one: 9.2, alone: 10.7, eats: 11.6, orp: 12.9,
-  trip: 14.3, back: 15.4, few: 17.0, no: 19.9, seven: 20.7, count: 21.8, comment: 26.0, like: 27.6, end: 29.8 };
+// phrase times in seconds, measured from the voiceover (4 s countdown inserted at 21.5)
+const T = { easy: 0, isnt: 1.44, courier: 2.46, cat: 4.0, fish: 4.86, parrot: 5.62, melon: 6.39, boat: 7.5, one: 8.89, alone: 10.18, eats: 11.2, orp: 12.73,
+  trip: 13.9, back: 15.36, few: 16.79, no: 19.7, seven: 20.39, count: 21.45, comment: 25.79, like: 26.87, cta: 28.75, drive: 30.7, end: 32.5 };
 const HOME = { fish: [-1.02, 1.6], cat: [-.36, 1.68], parrot: [.34, 1.6], melon: [.98, 1.66] }, BANK = .14;
 film({
   title: 'Night Ferry', seconds: T.end, stage: '3d', size: [1080, 1920],
@@ -12,7 +12,8 @@ film({
     'melon.in': [{ t: 0, v: 0 }, { t: T.boat + .35, v: 0 }, { t: T.boat + 1.05, v: 1, sound: 'knock' }, { t: T.few, v: 1 }, { t: T.few + .7, v: 0, sound: 'thud', db: -5 }],
     'cat.lunge': [{ t: 0, v: 0 }, { t: T.eats - .1, v: 0 }, { t: T.eats + .55, v: -1, ease: 'io', pull: .15, sound: 'whoosh' }, { t: T.orp - .1, v: -1 },
       { t: T.orp + .6, v: 1, ease: 'io', pull: .1, sound: 'whoosh' }, { t: T.trip, v: 1 }, { t: T.trip + .6, v: 0, quiet: 'walks home under the boat' }],
-    'heart.pop': [{ t: 0, v: 0 }, { t: T.like - .1, v: 0 }, { t: T.like + .5, v: 1, pull: .12, sound: 'pop' }],
+    'cat.drive': [{ t: 0, v: 0 }, { t: T.drive - .1, v: 0 }, { t: T.drive + .7, v: 1, pull: .1, ease: 'io', sound: 'knock' }],
+    'heart.pop': [{ t: 0, v: 0 }, { t: T.like - .1, v: 0 }, { t: T.like + .5, v: 1, pull: .12, sound: 'pop' }, { t: T.cta + 1.2, v: 1 }, { t: T.cta + 1.7, v: 0, quiet: 'heart leaves' }],
   },
   follows: { sway: { of: 'boat.z', swing: .9, damp: .15, gain: .35 }, tail: { of: 'cat.lunge', swing: 1.8, damp: .2, gain: .5 } },
   light: { window: [{ t: 0, v: .8 }, { t: T.few, v: .8 }, { t: T.few + .8, v: 2.4, ease: 'soft', sound: 'chime', db: -6 }, { t: T.no, v: 2.4 }, { t: T.no + .8, v: 1, ease: 'soft' }],
@@ -47,7 +48,8 @@ film({
     { t: T.no, out: T.count - .1, text: "AND NO,\n*IT'S NOT 7*", y: .1, size: 96 },
     { t: T.count, out: T.comment - .1, text: 'WORK IT OUT', y: .125, size: 92 },
     { t: T.comment, out: T.like - .1, text: 'COMMENT\n*YOUR NUMBER*', y: .1, size: 100 },
-    { t: T.like, text: 'COMMENT *YOUR NUMBER*\nI\'ll like every correct one', y: .105, size: 76 },
+    { t: T.like, out: T.cta - .1, text: 'COMMENT *YOUR NUMBER*\nI\'ll like every correct one', y: .105, size: 76 },
+    { t: T.cta, text: 'LIKE + FOLLOW + *SHARE*\nNext: *who stole the gold?*', y: .105, size: 72 },
   ],
   setup(D) {
     const H = D.THREE, S = (r, m, p, par, sc) => { const o = D.add(new H.SphereGeometry(r, 28, 20), m, p, par); if (sc) o.scale.set(...sc); return o; };
@@ -145,7 +147,7 @@ film({
     D.glints.forEach((g, i) => { const x = (D.rnd(i + 5) * 5 + .16 * t * (1 + D.rnd(i) * .6)) % 5 - 2.5; g.position.set(x, .008, -1.15 + D.rnd(i + 60) * 2.1); g.material.opacity = (.2 + .35 * (.5 + .5 * Math.sin(t * 1.7 + i * 2.1))) * Math.min(1, (2.5 - Math.abs(x)) * 2); });
     // items
     const mi = m['melon.in'], u = Math.max(0, Math.min(1, mi)); D.melon.position.set(HOME.melon[0] * (1 - u), BANK + (.17 - BANK) * u + Math.sin(Math.PI * u) * .5 + hop('melon'), HOME.melon[1] * (1 - u) + (bz + .19) * u); D.melon.rotation.z = Math.sin(Math.PI * u) * .5; D.melon.scale.setScalar(1 - .12 * u);
-    const L = m['cat.lunge'], a = Math.abs(L); D.cat.position.set(HOME.cat[0] + L * .33, BANK + hop('cat') + .16 * Math.sin(Math.PI * Math.min(1, a)), HOME.cat[1] + .03 * a); D.cat.rotation.z = -L * .22; D.cat.rotation.y = L * .75; D.catHead.rotation.y = .16 * Math.sin(t * .8) * (1 - a); D.tailG.rotation.z = .12 * Math.sin(t * 2.1) + m.tail * .5;
+    const L = m['cat.lunge'], a = Math.abs(L); D.cat.position.set(HOME.cat[0] + L * .33, BANK + hop('cat') + .16 * Math.sin(Math.PI * Math.min(1, a)), HOME.cat[1] + .03 * a); const dv = Math.max(0, m['cat.drive']); if (dv > 0) { D.cat.position.x += (-HOME.cat[0]) * dv; D.cat.position.y += .04 * dv + .42 * Math.sin(Math.PI * Math.min(1, dv)); D.cat.position.z += (bz + .2 - HOME.cat[1]) * dv; } D.cat.scale.setScalar(1 - .12 * dv); D.cat.rotation.z = -L * .22; D.cat.rotation.y = L * .75; D.catHead.rotation.y = .16 * Math.sin(t * .8) * (1 - a); D.tailG.rotation.z = .12 * Math.sin(t * 2.1) + m.tail * .5;
     const sh = (e) => t > e + .3 && t < T.trip + .3 ? Math.sin(t * 34) * .016 * (1 - D.part(t, e + .5, e + 1.2)) : 0;
     D.fish.position.set(HOME.fish[0] + sh(T.eats), BANK + hop('fish'), HOME.fish[1]); D.swim.position.set(.05 * Math.sin(t * 1.3), .2 + .012 * Math.sin(t * 2.2), .02); D.swim.rotation.y = .5 * Math.sin(t * 1.3 + 1.2); D.fin.rotation.y = .5 * Math.sin(t * 8);
     const fl = D.part(t, T.orp, T.orp + .2) - D.part(t, T.trip, T.trip + .4) + Math.sin(Math.PI * D.part(t, T.parrot, T.parrot + .5)); D.parrot.position.set(HOME.parrot[0] + sh(T.orp), BANK + hop('parrot'), HOME.parrot[1]); D.pbody.rotation.y = .2 * Math.sin(t * 1.1); D.wings.forEach((w, i) => w.rotation.z = (i ? 1 : -1) * fl * (.9 + .5 * Math.sin(t * 24)));

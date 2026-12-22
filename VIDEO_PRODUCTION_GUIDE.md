@@ -184,3 +184,4 @@ A video is done only when the rendered MP4 passes QC and has been watched, not w
 
 ## Changelog
 - 2026-12-19: first version, from the B-2 prototype and part of the telescope file.
+- 2026-12-22: five puzzle Shorts built in one session with `production/videos/puzzle-kit/` (shared people, countdown, cards, closing words, voice mix). Read its README before the next puzzle Short.
