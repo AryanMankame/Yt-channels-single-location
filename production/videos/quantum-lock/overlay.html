@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style></head><body><canvas id="ui" width="1080" height="1920"></canvas><script>
+const W=1080,H=1920,FPS=30,DURATION=59.5;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),sm=x=>{x=clamp(x);return x*x*(3-2*x)},seg=(t,a,b)=>sm((t-a)/(b-a)),lerp=(a,b,k)=>a+(b-a)*k,win=(t,a,b,f=.3)=>seg(t,a,a+f)*(1-seg(t,b-f,b));
+const C={white:'#FFFFFF',dim:'#9AA0A6',box:'#3B82F6',chip:'rgba(17,24,39,0.82)',cyan:'#38BDF8',amber:'#F59E0B',gold:'#F5C451',red:'#EF4444',green:'#22C55E'};
+const FONT='"Inter","Helvetica Neue",Arial,sans-serif',MONO='"JetBrains Mono","DejaVu Sans Mono",monospace';
+const PHRASES=[
+[0,2.61,"The maths protecting your bank and your messages",4],[2.77,3.58,"has a weakness.",2],[4.09,5.59,"A big enough quantum computer",3],[5.75,6.41,"could break it.",1],[6.96,8.82,"So why is your money still safe?",6],
+[9.47,10.85,"Here's one of the main locks.",5],[11.32,12.98,"Multiply two prime numbers.",2],[13.32,13.57,"Easy.",-1],[14.13,15.02,"Now take the answer,",-1],[15.28,16.57,"and find the two primes.",1],
+[17.25,19.15,"When the number is six hundred digits long,",5],[19.48,22.63,"a normal computer would need longer than the age of the universe.",11],
+[23.34,26.21,"You'd think a quantum computer just tries every key at once.",7],[26.65,27.17,"It doesn't.",1],[27.59,28.65,"It uses waves.",2],[29.17,30.46,"Wrong answers cancel out,",2],[30.75,31.92,"right answers add up,",2],[32.25,33.83,"until a hidden pattern appears.",3],[34.30,35.09,"And that pattern",-1],[35.33,36.77,"gives away the two primes.",4],
+[37.34,38.43,"So what's stopping it?",2],[39.08,41.46,"Today's quantum computers are far too small,",6],[41.72,43.22,"and they make too many mistakes.",5],[43.72,45.77,"But that may not protect what you send today.",8],[46.37,48.50,"Attackers can save encrypted data now,",2],[48.78,50.26,"and unlock it years later.",1],
+[50.80,53.08,"So the internet is already changing its locks,",7],[53.40,54.83,"before the key exists.",2]];
+const WORDS=[];PHRASES.forEach(([a,b,text,bi],pi)=>{const ws=text.split(' '),tot=ws.reduce((s,w)=>s+w.length+1,0);let acc=0;ws.forEach((w,i)=>{const s=a+(b-a)*acc/tot;acc+=w.length+1;WORDS.push({w,start:s,end:a+(b-a)*acc/tot,phrase:pi,box:i===bi})})});
+const CHUNKS=[];PHRASES.forEach((p,pi)=>{const idx=WORDS.map((w,i)=>i).filter(i=>WORDS[i].phrase===pi),n=Math.ceil(idx.length/5),z=Math.ceil(idx.length/n);for(let k=0;k<idx.length;k+=z)CHUNKS.push(idx.slice(k,k+z))});
+const ui=document.getElementById('ui').getContext('2d');
+function chip(text, x, y, ax, ay, a, accent = C.cyan, mono = true) {
+  if (a <= 0) return;
+  ui.save(); ui.globalAlpha = a; ui.font = `600 40px ${mono ? MONO : FONT}`;
+  const w = ui.measureText(text).width + 48, h = 74, bx = clamp(x - (x < ax ? w : 0), 50, W - 50 - w), s = lerp(0.85, 1, a);
+  if (ax != null) { ui.strokeStyle = 'rgba(255,255,255,0.75)'; ui.lineWidth = 2; ui.beginPath(); ui.moveTo(ax, ay); ui.lineTo(clamp(x, bx, bx + w), y); ui.stroke(); ui.fillStyle = '#fff'; ui.beginPath(); ui.arc(ax, ay, 7, 0, 7); ui.fill(); }
+  ui.translate(bx + w / 2, y); ui.scale(s, s); ui.translate(-(bx + w / 2), -y);
+  ui.fillStyle = C.chip; ui.beginPath(); ui.roundRect(bx, y - h / 2, w, h, 37); ui.fill();
+  ui.strokeStyle = accent; ui.lineWidth = 2.5; ui.stroke();
+  ui.fillStyle = '#fff'; ui.textBaseline = 'middle'; ui.fillText(text, bx + 24, y + 2); ui.restore();
+}
+function selBox(x, y, w, h, a) {
+  if (a <= 0) return;
+  ui.save(); ui.globalAlpha = a; ui.strokeStyle = C.box; ui.lineWidth = 3; ui.strokeRect(x, y, w, h); ui.fillStyle = '#fff';
+  for (const [px, py] of [[x, y], [x + w, y], [x, y + h], [x + w, y + h]]) { ui.fillRect(px - 7, py - 7, 14, 14); ui.strokeRect(px - 7, py - 7, 14, 14); }
+  ui.restore();
+}
+function captions(t) {
+  let ci = CHUNKS.findIndex(c => t >= WORDS[c[0]].start - 0.05 && t < WORDS[c[c.length - 1]].end + 0.35);
+  if (ci < 0) { // between phrases: keep the last chunk up
+    ci = CHUNKS.reduce((best, c, i) => WORDS[c[0]].start <= t ? i : best, 0);
+  }
+  const idx = CHUNKS[ci];
+  ui.save(); ui.font = `800 76px ${FONT}`; ui.textBaseline = 'middle';
+  const sp = 22, widths = idx.map(i => ui.measureText(WORDS[i].w).width), lines = [[]]; let lw = 0;
+  idx.forEach((i, k) => { if (lw + widths[k] > 920 && lines[lines.length - 1].length) { lines.push([]); lw = 0; } lines[lines.length - 1].push(k); lw += widths[k] + sp; });
+  lines.forEach((ks, li) => {
+    const total = ks.reduce((s, k) => s + widths[k], 0) + sp * (ks.length - 1); let x = W / 2 - total / 2; const y = 330 + li * 96;
+    for (const k of ks) {
+      const wd = WORDS[idx[k]], on = t >= wd.start, pop = seg(t, wd.start, wd.start + 0.12);
+      ui.save(); ui.shadowColor = 'rgba(0,0,0,0.65)'; ui.shadowBlur = 18; ui.fillStyle = on ? C.white : C.dim; ui.globalAlpha = on ? 1 : 0.8;
+      ui.translate(x + widths[k] / 2, y); const s = on ? lerp(1.12, 1, pop) : 1; ui.scale(s, s); ui.fillText(wd.w, -widths[k] / 2, 0); ui.restore();
+      if (wd.box) selBox(x - 14, y - 50, widths[k] + 28, 100, seg(t, wd.start, wd.start + 0.15));
+      x += widths[k] + sp;
+    }
+  });
+  ui.restore();
+}
+
+const cc=(s,y,a,col,mono=false)=>{ui.font=`600 40px ${mono?MONO:FONT}`;chip(s,W/2-(ui.measureText(s).width+48)/2,y,null,null,a,col,mono)};
+function big(s,y,a,size,col){if(a<=0)return;ui.save();ui.globalAlpha=a;ui.font=`800 ${size}px ${FONT}`;ui.textAlign='center';ui.textBaseline='middle';ui.shadowColor='rgba(0,0,0,.8)';ui.shadowBlur=26;ui.fillStyle=col;ui.fillText(s,W/2,y);ui.restore()}
+function renderFrame(t){ui.clearRect(0,0,W,H);
+ let g=ui.createLinearGradient(0,150,0,560);g.addColorStop(0,'rgba(0,0,10,0)');g.addColorStop(.4,'rgba(0,0,10,.38)');g.addColorStop(1,'rgba(0,0,10,0)');ui.fillStyle=g;ui.fillRect(0,150,W,410);
+ ui.save();ui.font=`700 30px ${FONT}`;ui.letterSpacing='3px';const s='TECH · PART 2',w=ui.measureText(s).width+44;ui.globalAlpha=.9;ui.fillStyle=C.chip;ui.beginPath();ui.roundRect(W/2-w/2,176,w,56,28);ui.fill();ui.strokeStyle='rgba(169,210,255,.55)';ui.lineWidth=2;ui.stroke();ui.fillStyle='#cfe4ff';ui.textAlign='center';ui.textBaseline='middle';ui.fillText(s,W/2+1,205);ui.restore();
+ cc('Quantum computer',1400,win(t,4.6,6.9),C.cyan);
+ cc('61 and 53 are prime',1330,win(t,10.6,12.9),C.gold);cc('? × ? = 3233',1400,win(t,15.4,17.0),C.cyan);
+ cc('617 digits · the size RSA-2048 uses',1450,win(t,17.6,20.2),C.cyan);cc('Longer than 13.8 billion years',1450,win(t,20.4,23.05),C.amber);
+ cc('Common myth',1450,win(t,23.8,26.6),C.red);cc('Wrong answers cancel out',1450,win(t,29.2,30.7),C.dim);cc('Right answers add up',1450,win(t,30.8,32.3),C.gold);cc('Shor’s algorithm',1450,win(t,33.0,36.9),C.cyan);
+ cc('Real lock vs. today’s machines',1450,win(t,39.4,41.6),C.gold);cc('Errors',1450,win(t,41.8,43.6),C.red);
+ cc('Saved now',1450,win(t,46.4,48.6),C.cyan);cc('Opened years later',1450,win(t,48.9,50.8),C.amber);cc('Post-quantum encryption',1450,win(t,52.0,55.0),C.cyan);
+ {const a=seg(t,55.1,55.5);big('Like it. Share it.',365,a,76,'#fff');big('(encrypted, of course)',450,a,48,C.cyan)}
+ if(t<55){ui.save();ui.font=`500 28px ${FONT}`;ui.fillStyle='rgba(255,255,255,.45)';ui.textAlign='center';ui.fillText('Conceptual illustration · not to scale',W/2,1560);ui.restore()}
+ cc('Follow for more',1370,seg(t,55.7,56.1),C.cyan);cc('NEXT · why the night sky is black',1480,seg(t,56.5,56.9),C.box);
+ if(t<55.05)captions(t)}
+window.DURATION=DURATION;window.FPS=FPS;window.seek=t=>{renderFrame(t);return true};window.READY=true;renderFrame(0);
+</script></body></html>
