@@ -113,3 +113,9 @@ The merged rulebook for Learn Things Fast. Every rule carries a source tag (see 
 ## Fact cautions [Max]
 - Radioactive decay heats mostly the mantle and crust (roughly half of Earth's internal heat); the core is mainly leftover formation heat plus inner-core crystallisation. Never say uranium heats the core.
 - The 2017 kilonova (130 million light-years away) proves the process; it is not the source of Earth's gold.
+
+## Lessons from the tech flops [Data, 2026-12-22]
+- Computing/tech Shorts flopped 6 of 6 (all but Bitcoin, which has search demand): tech needs either search demand ("how X works" people type) or an awe-scale visual, otherwise skip it.
+- **Hook gate before building:** (1) a question, negation or surprise in the first 3 seconds, (2) the question on screen in frame 1, (3) no dates or "In 20xx" openers, (4) something big and moving on screen in the first 3 seconds. Max gives 3 hook options per script; the user picks.
+- A story opener about a past event (cosmic-ray votes, Knight Capital, the bank failure) underperforms a direct question about something awe-inspiring.
+
