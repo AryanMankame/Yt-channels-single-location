@@ -88,6 +88,10 @@ Cosmic-ray votes flopped (user's report; numbers pending), joining every other c
 ## Director skill test: uranium hook (2026-12-22)
 - `production/videos/uranium-hook/` (DIRECTION.md, film.js): 6.5s, hook C ("Earth should be cold. It isn't. Thank dead stars."). A frosted Earth opens like a fruit, molten inside, star-blue uranium seeds in the mantle. Made with the `director` skill. In cloud sessions run it with `CHROME=/opt/pw-browsers/chromium`. Waiting for the user's verdict; if liked, it opens the uranium Short and becomes the visual standard for hooks.
 
+## Uranium Short (ELEMENTS 3): full director-style build (2026-12-22)
+- `production/videos/earth-hot-inside/`: 55s, 8 directed scenes (`src/`), narration by "Mike Mills" voice (user's file), captions/labels layer (`overlay.html`), `render.sh`, `assemble.sh`, `upload.md`. **This is the new visual standard.** Steps: `bash render.sh "s1:3 s2:2 ..."` (at most 2 at once: more crashes the graphics), `node overlay.js`, `bash assemble.sh`.
+- Idea from a viewer comment on cosmic-ray votes: "Could a glitch prove we live in a simulation?" (2012 proposal to look for a grid in cosmic rays). Candidate for next week, not decided.
+
 ## Who's who
 - **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
 - **Max** is the channel's manager and coach (`.claude/skills/max/SKILL.md`). The user talks to Max by name.
