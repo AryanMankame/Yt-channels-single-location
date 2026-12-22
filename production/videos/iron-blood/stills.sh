@@ -1,0 +1,3 @@
+# usage: stills.sh s4 0.5,2,3.5   -> build/check_s4.jpg (contact strip)
+export CHROME=/opt/pw-browsers/chromium; D=/home/user/Yt-channels-single-location/.claude/skills/director/scripts/direct.mjs
+mkdir -p build/$1 && cat src/common.js src/$1.js > build/$1/film.js && cd build/$1 && rm -rf check && node $D stills film.js $2 2>&1 | grep -vE "^/|^film" ; L=$(ls check/still-*.jpg | sort -t- -k2 -g); a=""; f=""; i=0; for x in $L; do a="$a -i $x"; f="$f[$i]scale=300:-1[v$i];"; g="$g[v$i]"; i=$((i+1)); done; ffmpeg -loglevel error -y $a -filter_complex "$f${g}hstack=$i" ../check_$1.jpg && echo "$1 ok"

@@ -104,6 +104,9 @@ Cosmic-ray votes flopped (user's report; numbers pending), joining every other c
 
 - **Record the v2 scripts** at the top of `coach/scripts-week-dec22.md` (story-loop scores there too). Run story-loop on every new script before recording; never give the answer away in the first 10 seconds.
 
+## Iron Short (ELEMENTS 4), 2026-12-22
+- `production/videos/iron-blood/`: 62s, 9 directed scenes, user's Mike Mills narration, spoken CTA, NEXT = quantum ("why your bank is still safe"). Upload text in `upload.md`. Status: rendering; then the user reviews it. Still waiting for audio: Earth CTA line, quantum v2, 370 km/s v2.
+
 ## Who's who
 - **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
 - **Max** is the channel's manager and coach (`.claude/skills/max/SKILL.md`). The user talks to Max by name.

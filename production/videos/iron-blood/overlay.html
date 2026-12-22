@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style></head><body><canvas id="ui" width="1080" height="1920"></canvas><script>
+const W=1080,H=1920,FPS=30,DURATION=62.4;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),sm=x=>{x=clamp(x);return x*x*(3-2*x)},seg=(t,a,b)=>sm((t-a)/(b-a)),lerp=(a,b,k)=>a+(b-a)*k,win=(t,a,b,f=.3)=>seg(t,a,a+f)*(1-seg(t,b-f,b));
+const C={white:'#FFFFFF',dim:'#9AA0A6',box:'#3B82F6',chip:'rgba(17,24,39,0.82)',cyan:'#38BDF8',amber:'#F59E0B',gold:'#F5C451',red:'#EF4444',green:'#22C55E'};
+const FONT='"Inter","Helvetica Neue",Arial,sans-serif',MONO='"JetBrains Mono","DejaVu Sans Mono",monospace';
+const PHRASES=[
+[0,2.557,"There's enough iron in your body to make a nail.",9],[2.95,4.495,"And none of it was made on Earth.",1],[4.85,6.165,"So where did it come from?",1],
+[6.68,8.30,"Start with a giant star.",4],[8.63,11.28,"It fuses atoms, and that energy holds it up.",5],[11.66,12.38,"Everything's fine,",-1],[12.72,14.09,"until it makes iron.",3],
+[14.56,16.36,"Iron gives no energy back.",2],[16.60,17.99,"So in less than a second,",-1],[18.15,19.41,"the core collapses.",2],[19.71,21.36,"And the star explodes.",3],
+[21.79,23.11,"But that's only part of your iron.",3],[23.55,25.95,"The rest came from stars that were already dead.",8],[26.33,27.22,"White dwarfs.",1],[27.61,28.87,"When one of those explodes,",-1],[29.03,30.18,"it makes even more.",3],
+[30.59,31.70,"And here's the strange part.",3],[32.03,33.74,"Most of it didn't come out as iron.",3],[34.14,36.08,"It came out as radioactive nickel,",5],[36.28,39.32,"glowing for months as it slowly turned into iron.",8],
+[39.77,41.28,"So how did it get inside you?",6],[41.70,43.95,"It drifted into the cloud that formed Earth.",4],[44.28,46.23,"Then into the soil, the plants,",-1],[46.39,46.98,"and your food.",2],
+[47.38,49.10,"Now it's in your red blood cells,",6],[49.26,51.60,"carrying oxygen with every breath you take.",1],[51.95,54.98,"The metal that kills stars is keeping you alive.",8],
+[55.36,57.11,"Like this if you've got star metal in you.",0],[57.49,57.92,"Spoiler:",-1],[58.21,58.54,"you do.",1],[58.94,60.60,"Share it with someone who needs more iron,",0],[60.97,61.85,"and follow for more.",1]];
+const WORDS=[];PHRASES.forEach(([a,b,text,bi],pi)=>{const ws=text.split(' '),tot=ws.reduce((s,w)=>s+w.length+1,0);let acc=0;ws.forEach((w,i)=>{const s=a+(b-a)*acc/tot;acc+=w.length+1;WORDS.push({w,start:s,end:a+(b-a)*acc/tot,phrase:pi,box:i===bi})})});
+const CHUNKS=[];PHRASES.forEach((p,pi)=>{const idx=WORDS.map((w,i)=>i).filter(i=>WORDS[i].phrase===pi),n=Math.ceil(idx.length/5),z=Math.ceil(idx.length/n);for(let k=0;k<idx.length;k+=z)CHUNKS.push(idx.slice(k,k+z))});
+const ui=document.getElementById('ui').getContext('2d');
+function chip(text, x, y, ax, ay, a, accent = C.cyan, mono = true) {
+  if (a <= 0) return;
+  ui.save(); ui.globalAlpha = a; ui.font = `600 40px ${mono ? MONO : FONT}`;
+  const w = ui.measureText(text).width + 48, h = 74, bx = clamp(x - (x < ax ? w : 0), 50, W - 50 - w), s = lerp(0.85, 1, a);
+  if (ax != null) { ui.strokeStyle = 'rgba(255,255,255,0.75)'; ui.lineWidth = 2; ui.beginPath(); ui.moveTo(ax, ay); ui.lineTo(clamp(x, bx, bx + w), y); ui.stroke(); ui.fillStyle = '#fff'; ui.beginPath(); ui.arc(ax, ay, 7, 0, 7); ui.fill(); }
+  ui.translate(bx + w / 2, y); ui.scale(s, s); ui.translate(-(bx + w / 2), -y);
+  ui.fillStyle = C.chip; ui.beginPath(); ui.roundRect(bx, y - h / 2, w, h, 37); ui.fill();
+  ui.strokeStyle = accent; ui.lineWidth = 2.5; ui.stroke();
+  ui.fillStyle = '#fff'; ui.textBaseline = 'middle'; ui.fillText(text, bx + 24, y + 2); ui.restore();
+}
+function selBox(x, y, w, h, a) {
+  if (a <= 0) return;
+  ui.save(); ui.globalAlpha = a; ui.strokeStyle = C.box; ui.lineWidth = 3; ui.strokeRect(x, y, w, h); ui.fillStyle = '#fff';
+  for (const [px, py] of [[x, y], [x + w, y], [x, y + h], [x + w, y + h]]) { ui.fillRect(px - 7, py - 7, 14, 14); ui.strokeRect(px - 7, py - 7, 14, 14); }
+  ui.restore();
+}
+function captions(t) {
+  let ci = CHUNKS.findIndex(c => t >= WORDS[c[0]].start - 0.05 && t < WORDS[c[c.length - 1]].end + 0.35);
+  if (ci < 0) { // between phrases: keep the last chunk up
+    ci = CHUNKS.reduce((best, c, i) => WORDS[c[0]].start <= t ? i : best, 0);
+  }
+  const idx = CHUNKS[ci];
+  ui.save(); ui.font = `800 76px ${FONT}`; ui.textBaseline = 'middle';
+  const sp = 22, widths = idx.map(i => ui.measureText(WORDS[i].w).width), lines = [[]]; let lw = 0;
+  idx.forEach((i, k) => { if (lw + widths[k] > 920 && lines[lines.length - 1].length) { lines.push([]); lw = 0; } lines[lines.length - 1].push(k); lw += widths[k] + sp; });
+  lines.forEach((ks, li) => {
+    const total = ks.reduce((s, k) => s + widths[k], 0) + sp * (ks.length - 1); let x = W / 2 - total / 2; const y = 330 + li * 96;
+    for (const k of ks) {
+      const wd = WORDS[idx[k]], on = t >= wd.start, pop = seg(t, wd.start, wd.start + 0.12);
+      ui.save(); ui.shadowColor = 'rgba(0,0,0,0.65)'; ui.shadowBlur = 18; ui.fillStyle = on ? C.white : C.dim; ui.globalAlpha = on ? 1 : 0.8;
+      ui.translate(x + widths[k] / 2, y); const s = on ? lerp(1.12, 1, pop) : 1; ui.scale(s, s); ui.fillText(wd.w, -widths[k] / 2, 0); ui.restore();
+      if (wd.box) selBox(x - 14, y - 50, widths[k] + 28, 100, seg(t, wd.start, wd.start + 0.15));
+      x += widths[k] + sp;
+    }
+  });
+  ui.restore();
+}
+
+const cc=(s,y,a,col,mono=false)=>{ui.font=`600 40px ${mono?MONO:FONT}`;chip(s,W/2-(ui.measureText(s).width+48)/2,y,null,null,a,col,mono)};
+function big(s,y,a,size,col){if(a<=0)return;ui.save();ui.globalAlpha=a;ui.font=`800 ${size}px ${FONT}`;ui.textAlign='center';ui.textBaseline='middle';ui.shadowColor='rgba(0,0,0,.8)';ui.shadowBlur=26;ui.fillStyle=col;ui.fillText(s,W/2,y);ui.restore()}
+function renderFrame(t){ui.clearRect(0,0,W,H);
+ let g=ui.createLinearGradient(0,150,0,560);g.addColorStop(0,'rgba(0,0,10,0)');g.addColorStop(.4,'rgba(0,0,10,.38)');g.addColorStop(1,'rgba(0,0,10,0)');ui.fillStyle=g;ui.fillRect(0,150,W,410);
+ ui.save();ui.font=`700 30px ${FONT}`;ui.letterSpacing='3px';const s='ELEMENTS · PART 4',w=ui.measureText(s).width+44;ui.globalAlpha=.9;ui.fillStyle=C.chip;ui.beginPath();ui.roundRect(W/2-w/2,176,w,56,28);ui.fill();ui.strokeStyle='rgba(169,210,255,.55)';ui.lineWidth=2;ui.stroke();ui.fillStyle='#cfe4ff';ui.textAlign='center';ui.textBaseline='middle';ui.fillText(s,W/2+1,205);ui.restore();
+ cc('≈ 4 g of iron in an adult',1450,win(t,.9,3.0),C.red);
+ cc('Fusion energy pushes outward',1400,win(t,9.4,11.6),C.gold);cc('Iron core',1450,win(t,12.9,14.9),C.dim);cc('No energy left to hold it up',1450,win(t,15.0,17.9),C.red);cc('Supernova',1400,win(t,20.0,21.6),C.amber);
+ cc('White dwarf · a dead star’s core',1330,win(t,24.6,27.5),C.cyan);cc('Type Ia supernova',1450,win(t,28.4,30.4),C.amber);
+ {const a=win(t,34.4,39.55),n=t<36.75?['Nickel-56','28 protons',C.amber]:t<38.35?['Cobalt-56','27 protons',C.gold]:['Iron-56','26 protons',C.cyan];big(n[0],1340,a,84,'#fff');big(n[1],1440,a,54,n[2])}
+ cc('Our solar system forming',1330,win(t,41.9,44.1),C.amber);cc('Soil → plants → food',1500,win(t,44.4,47.1),C.green);
+ cc('Iron',1470,win(t,47.9,49.2),C.amber);cc('Oxygen grips the iron',1470,win(t,49.5,51.9),C.cyan);
+ if(t<55){ui.save();ui.font=`500 28px ${FONT}`;ui.fillStyle='rgba(255,255,255,.45)';ui.textAlign='center';ui.fillText('Conceptual illustration · not to scale',W/2,1560);ui.restore()}
+ cc('NEXT · why your bank is still safe',1480,seg(t,58.9,59.3),C.box);
+ captions(t)}
+window.DURATION=DURATION;window.FPS=FPS;window.seek=t=>{renderFrame(t);return true};window.READY=true;renderFrame(0);
+</script></body></html>
