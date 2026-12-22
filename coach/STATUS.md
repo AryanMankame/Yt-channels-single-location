@@ -111,6 +111,8 @@ Cosmic-ray votes flopped (user's report; numbers pending), joining every other c
 
 - **2026-12-22:** the user disliked the background music under the voice. Iron and Earth Shorts were remixed (effects only) and re-sent; waiting for approval.
 
+- **2026-12-22, topic mix (the user: "it's too much to just keep posting about metals everyday"):** lead-into-gold is PARKED. Fri Dec 25 = "Why is the night sky black if space is full of stars?" (new series **SPACE**, Part 1, playlist "Simple questions about space"). **Rule: at most 2 ELEMENTS Shorts a week, and no metals until after New Year** (uranium and iron are already made). The quantum Short's NEXT line = "why the night sky is black".
+
 ## Who's who
 - **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
 - **Max** is the channel's manager and coach (`.claude/skills/max/SKILL.md`). The user talks to Max by name.

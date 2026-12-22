@@ -35,7 +35,30 @@ So the internet is already changing its locks, before the key exists.
 
 So like this, share it, encrypted of course, and follow for more.
 
-## Lead into gold (ELEMENTS 5), replaces 370 km/s
+## Why is the night sky black? (SPACE 1), Fri Dec 25
+Title: Why is the night sky black if space is full of stars?
+
+Space has more stars than you could ever count. So why is the night sky black?
+
+You'd think it's because they're too far away. It isn't.
+
+Imagine standing in an endless forest. Whichever way you look, you see a tree. If space went on forever, and had always been here, the sky would work the same way. Every direction would end at a star. And midnight would be as bright as the surface of the Sun.
+
+So maybe dust is blocking the light? No. Given enough time, the dust would heat up and glow too.
+
+So what's missing? Time.
+
+The universe is about 13.8 billion years old. Light from the most distant stars hasn't had time to reach us. That darkness is a clue that the universe hasn't been here forever.
+
+But here's the strange part. The sky isn't really black. Every direction is glowing with light from the early universe. Space has stretched that light so much, your eyes can't see it.
+
+So when you stare into the dark, you're looking towards the beginning of everything.
+
+Like this if you're going to look up tonight. Share it with someone who's still scared of the dark, and follow for more.
+
+Facts: Olbers' paradox; age 13.8 billion years; cosmic microwave background, released about 380,000 years after the Big Bang. "More stars than you could count" is safe; don't say the universe is infinite.
+
+## PARKED: Lead into gold (ELEMENTS 5), not this week (too many metals)
 Title: How did scientists turn lead into gold?
 
 Scientists have turned lead into gold. For real. So why isn't everyone rich?
