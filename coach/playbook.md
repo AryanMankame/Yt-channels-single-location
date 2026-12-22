@@ -115,7 +115,7 @@ The merged rulebook for Learn Things Fast. Every rule carries a source tag (see 
 - The 2017 kilonova (130 million light-years away) proves the process; it is not the source of Earth's gold.
 
 ## Lessons from the tech flops [Data, 2026-12-22]
-- Computing/tech Shorts flopped 6 of 6 (all but Bitcoin, which has search demand): tech needs either search demand ("how X works" people type) or an awe-scale visual, otherwise skip it.
+- CORRECTED: tech "How X works" explainers do fine (Bitcoin 1.8K, quantum 626, underwater 303, AI 292; normal about 303). The flops are stories about past events. Judge Shorts by lifetime public views, not Studio's 28-day window.
 - **Hook gate before building:** (1) a question, negation or surprise in the first 3 seconds, (2) the question on screen in frame 1, (3) no dates or "In 20xx" openers, (4) something big and moving on screen in the first 3 seconds. Max gives 3 hook options per script; the user picks.
 - A story opener about a past event (cosmic-ray votes, Knight Capital, the bank failure) underperforms a direct question about something awe-inspiring.
 
