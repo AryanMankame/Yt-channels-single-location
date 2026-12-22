@@ -93,6 +93,9 @@ Cosmic-ray votes flopped (user's report; numbers pending), joining every other c
 - `production/videos/earth-hot-inside/`: 55s, 8 directed scenes (`src/`), narration by "Mike Mills" voice (user's file), captions/labels layer (`overlay.html`), `render.sh`, `assemble.sh`, `upload.md`. **This is the new visual standard.** Steps: `bash render.sh "s1:3 s2:2 ..."` (at most 2 at once: more crashes the graphics), `node overlay.js`, `bash assemble.sh`.
 - Idea from a viewer comment on cosmic-ray votes: "Could a glitch prove we live in a simulation?" (2012 proposal to look for a grid in cosmic rays). Candidate for next week, not decided.
 
+## Batch week (2026-12-22)
+- Scripts for Wed (iron), Thu (quantum encryption, retitled for accuracy), Fri (370 km/s) are in `coach/scripts-week-dec22.md`; the user records all audio at once and will SCHEDULE uploads. Sat and Sun stay open until the uranium Short's 48-hour stay rate is in. Uranium Short: video delivered, waiting for "upload it" and the thumbnail.
+
 ## Who's who
 - **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
 - **Max** is the channel's manager and coach (`.claude/skills/max/SKILL.md`). The user talks to Max by name.
