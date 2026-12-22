@@ -60,9 +60,9 @@ function renderFrame(t){ui.clearRect(0,0,W,H);
  cc('61 and 53 are prime',1330,win(t,10.6,12.9),C.gold);cc('? × ? = 3233',1400,win(t,15.4,17.0),C.cyan);
  cc('617 digits · the size RSA-2048 uses',1450,win(t,17.6,20.2),C.cyan);cc('Longer than 13.8 billion years',1450,win(t,20.4,23.05),C.amber);
  cc('Common myth',1450,win(t,23.8,26.6),C.red);cc('Wrong answers cancel out',1450,win(t,29.2,30.7),C.dim);cc('Right answers add up',1450,win(t,30.8,32.3),C.gold);cc('Shor’s algorithm',1450,win(t,33.0,36.9),C.cyan);
- cc('Real lock vs. today’s machines',1450,win(t,39.4,41.6),C.gold);cc('Errors',1450,win(t,41.8,43.6),C.red);
+ cc('Real lock vs. today’s machines',1650,win(t,39.4,41.6),C.gold);cc('Errors',1650,win(t,41.8,43.6),C.red);
  cc('Saved now',1450,win(t,46.4,48.6),C.cyan);cc('Opened years later',1450,win(t,48.9,50.8),C.amber);cc('Post-quantum encryption',1450,win(t,52.0,55.0),C.cyan);
- {const a=seg(t,55.1,55.5);big('Like it. Share it.',365,a,76,'#fff');big('(encrypted, of course)',450,a,48,C.cyan)}
+ {const a=seg(t,55.1,55.5);ui.save();ui.globalAlpha=.8*a;ui.fillStyle='#070d1c';ui.beginPath();ui.roundRect(W/2-400,300,800,215,36);ui.fill();ui.restore();big('Like it. Share it.',365,a,76,'#fff');big('(encrypted, of course)',455,a,50,'#fff')}
  if(t<55){ui.save();ui.font=`500 28px ${FONT}`;ui.fillStyle='rgba(255,255,255,.45)';ui.textAlign='center';ui.fillText('Conceptual illustration · not to scale',W/2,1560);ui.restore()}
  cc('Follow for more',1370,seg(t,55.7,56.1),C.cyan);cc('NEXT · why the night sky is black',1480,seg(t,56.5,56.9),C.box);
  if(t<55.05)captions(t)}
