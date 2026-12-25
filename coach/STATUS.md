@@ -2,7 +2,15 @@
 
 The living summary of where Learn Things Fast stands: what's made, what's posted, what's next. **Update it at the end of every session** (and whenever something is made, posted or decided), then commit and push. Details live in the files linked here.
 
-_Last updated: 2026-12-20_
+_Last updated: 2026-12-25_
+
+## CURRENT DIRECTION (2026-12-23; replaces every older roadmap and series plan below)
+**Read `coach/vision.md` first.** The user wants Max to think like a CEO: vision, brand and image before view counts.
+- **Vision:** no idea is too hard for anyone, it just hasn't been shown properly yet. We make hard ideas clear.
+- **Series:** Movie Science and Impossible Machines (start now), Space Mysteries (home base), Everyday Physics (on hold). The themes are the user's; the names are proposed by Max.
+- **Posted:** everything through quantum (user confirmed 2026-12-25).
+- **Next (order proposed):** "Could two universes really crash into each other?", then night sky, then the stealth jet. **Waiting for:** the user's hook pick (A, B or C in `vision.md`), and the night sky audio.
+- Still valid from below: standing rules, production workflow, puzzle channel, topic-mix rule on metals.
 
 **Streak (S1):** the gold Short hit, so the next Shorts ride its angle, a series on "elements forged by dead stars": 1) Why is Earth's core still hot? (uranium) 2) What's the heaviest atom a dying star can make? (plutonium-244 on the seafloor). Still post the cosmic-ray Short (already made).
 
@@ -123,7 +131,7 @@ Cosmic-ray votes flopped (user's report; numbers pending), joining every other c
 ## Quantum Short (TECH 2), 2026-12-22
 - **DELIVERED 2026-12-22; 9:16 cover ready (`thumbnail_9x16.png`).** `production/videos/quantum-lock/`: 59.5s, 8 directed scenes; `build_all.sh` finishes everything. The user's audio lacks the spoken CTA ("So like this, share it, encrypted of course, and follow for more."), so it's on screen from 55.1s; if they record it, place it at 55.2s. Planned for Thu Dec 24. Upload text in `upload.md`.
 
-- **2026-12-25: the user confirmed everything through quantum is POSTED** (cosmic-ray, Earth, iron, quantum). Links and stats still to collect. Next: night sky (SPACE 1), audio not received yet. The user mentioned a newer "series idea" discussed with Max in another chat; it isn't in these notes, ask for it and log it here.
+- **2026-12-25: the user confirmed everything through quantum is POSTED** (cosmic-ray, Earth, iron, quantum). Links and stats still to collect. Next: night sky (SPACE 1), audio not received yet. The newer series idea from another chat is now logged in `coach/vision.md`.
 
 ## Who's who
 - **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
