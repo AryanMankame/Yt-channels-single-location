@@ -1,0 +1,20 @@
+# Caption lines, in the order they are spoken. One line = one caption. [word] gets the blue box.
+# A line starting with "-" is spoken but not captioned, because big text on screen already says it.
+# The times come from audio/words.json, so a new voiceover only needs align_words.py again.
+Your body is older than the [Earth.]
+- So what's the oldest thing inside you?
+It isn't the [calcium] in your bones.
+It isn't the [iron] in your blood.
+And you're losing a little of it
+with every [breath] you take.
+You have a [birthday.]
+But the pieces you're made of
+were here long [before] it.
+Before [people...]
+before the [oceans...]
+before there was any [ground] to stand on.
+To find the oldest piece,
+we have to run time [backwards.]
+And every stop along the way
+had to [happen,]
+or you wouldn't be here.

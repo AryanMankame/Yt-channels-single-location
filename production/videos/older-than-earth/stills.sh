@@ -1,0 +1,4 @@
+# usage: stills.sh 1a 0,1.5,3 [width] -> build/check_1a.jpg (contact sheet, two across)
+cd "$(dirname "$0")"; export CHROME=/opt/pw-browsers/chromium; D=$PWD/../../../.claude/skills/director/scripts/direct.mjs
+bash build.sh $1; cd build/$1; rm -rf check; node $D stills film.js $2 2>&1 | cut -c1-220 | grep -vE "^/|^film" | head -12; L=$(ls check/still-*.jpg | sort -t- -k2 -g); n=$(echo $L | wc -w); a=""; f=""; g=""; i=0; for x in $L; do a="$a -i $x"; f="$f[$i]scale=${3:-960}:-1[v$i];"; g="$g[v$i]"; i=$((i+1)); done
+if [ $n = 1 ]; then ffmpeg -loglevel error -y $a -vf scale=${3:-1920}:-1 ../check_$1.jpg; else l=""; for ((k=0;k<n;k++)); do c=$([ $((k%2)) = 1 ] && echo w0 || echo 0); r=0; for ((j=0;j<k/2;j++)); do r="$r+h0"; done; l="$l|${c}_$r"; done; ffmpeg -loglevel error -y $a -filter_complex "$f${g}xstack=inputs=$n:layout=${l#|}:fill=black" ../check_$1.jpg; fi && echo "$1 ok"

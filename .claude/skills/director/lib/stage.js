@@ -53,7 +53,7 @@
 
     // ---------- post chain
     const half = { type: T.HalfFloatType, minFilter: T.LinearFilter, magFilter: T.LinearFilter, depthBuffer: false };
-    const sceneRT = is3 ? new T.WebGLRenderTarget(pw, ph, { type: T.HalfFloatType, samples: 4, depthTexture: new T.DepthTexture(pw, ph, T.UnsignedIntType) }) : null;
+    const sceneRT = is3 ? new T.WebGLRenderTarget(pw, ph, { type: T.HalfFloatType, samples: spec.lens?.fast ? 0 : 4, depthTexture: new T.DepthTexture(pw, ph, T.UnsignedIntType) }) : null;
     const dofRT = new T.WebGLRenderTarget(pw, ph, half), acc = new T.WebGLRenderTarget(pw, ph, half), dn = [], up = []; for (let i = 0, w = pw, h = ph; i < 6; i++) { w = Math.max(2, w >> 1); h = Math.max(2, h >> 1); dn.push(new T.WebGLRenderTarget(w, h, half)); up.push(new T.WebGLRenderTarget(w, h, half)); }
     const qs = new T.Scene(), qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), qm = new T.Mesh(new T.PlaneGeometry(2, 2)); qm.frustumCulled = false; qs.add(qm);
     const fx = {}; for (const [k, f] of Object.entries(FX)) fx[k] = new T.ShaderMaterial({ vertexShader: QUAD, fragmentShader: f, depthTest: false, depthWrite: false, uniforms: {}, ...(k === 'add' ? { blending: T.CustomBlending, blendEquation: T.AddEquation, blendSrc: T.OneFactor, blendDst: T.OneFactor } : { blending: T.NoBlending }) });
@@ -138,16 +138,18 @@
     }
     // does anything move far enough during one shutter to smear? then average several moments, as a film camera does
     const moving = (t, sh) => film.segs.some((s) => s.kind === 'move' && t + sh > s.a && t - sh < s.b && MOTION.dist(film.fns[s.name](t - sh / 2), film.fns[s.name](t + sh / 2)) > .006 * Math.max(1e-6, MOTION.dist(film.fns[s.name](s.a), film.fns[s.name](s.b))));
+    const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
     D.seek = (t, { blur = 1, words = true } = {}) => {
-      t = cl(t, 0, film.dur - 1e-4); const sh = .5 / film.fps, n = blur > 1 && moving(t, sh) ? blur : 1; let m; blit('add', { a: null, k: 0, lift: 0 }, acc);
+      t = cl(t, 0, film.dur - 1e-4); const sh = .5 / film.fps, FAST = is3 && spec.lens?.fast, n = blur > 1 && (FAST || moving(t, sh)) ? blur : 1; let m; blit('add', { a: null, k: 0, lift: 0 }, acc);
       for (let i = 0; i < n; i++) { const tt = cl(n > 1 ? t + ((i + .5) / n - .5) * sh : t, 0, film.dur); m = pose(tt); let s;
-        if (is3) { R.setRenderTarget(sceneRT); R.render(scene, cam); s = sceneRT.texture; const ap = spec.lens?.blur ?? L.blur ?? .5; if (ap > 0) { const foc = cam.position.distanceTo(new T.Vector3(...focusP)); blit('dof', { a: s, d: sceneRT.depthTexture, px: new T.Vector2(1 / pw, 1 / ph), near: cam.near, far: cam.far, foc, ap: ap * 2.2, maxr: ph * .011 }, dofRT); s = dofRT.texture; } }
+        if (is3) { if (FAST) cam.setViewOffset(pw, ph, halton(i + 1, 2) - .5, halton(i + 1, 3) - .5, pw, ph); R.setRenderTarget(sceneRT); R.render(scene, cam); if (FAST) cam.clearViewOffset(); s = sceneRT.texture; const ap = spec.lens?.blur ?? L.blur ?? .5; if (ap > 0 && !FAST) { const foc = cam.position.distanceTo(new T.Vector3(...focusP)); blit('dof', { a: s, d: sceneRT.depthTexture, px: new T.Vector2(1 / pw, 1 / ph), near: cam.near, far: cam.far, foc, ap: ap * 2.2, maxr: ph * .011 }, dofRT); s = dofRT.texture; } }
         else s = cTex;
         blit('add', { a: s, k: 1 / n, lift: is3 ? 0 : .5 }, acc, false); }
-      let a = acc.texture; dn.forEach((r, i) => { const w = i ? dn[i - 1] : acc; blit('down', { a, px: new T.Vector2(1 / w.width, 1 / w.height), th: i ? 0 : (is3 ? 1.05 : .95) }, r); a = r.texture; });
+      let pic = acc; if (FAST && (spec.lens?.blur ?? L.blur ?? .5) > 0) { blit('dof', { a: acc.texture, d: sceneRT.depthTexture, px: new T.Vector2(1 / pw, 1 / ph), near: cam.near, far: cam.far, foc: cam.position.distanceTo(new T.Vector3(...focusP)), ap: (spec.lens?.blur ?? L.blur ?? .5) * 2.2, maxr: ph * .011 }, dofRT); pic = dofRT; }
+      let a = pic.texture; dn.forEach((r, i) => { const w = i ? dn[i - 1] : acc; blit('down', { a, px: new T.Vector2(1 / w.width, 1 / w.height), th: i ? 0 : (is3 ? 1.05 : .95) }, r); a = r.texture; });
       for (let i = dn.length - 2; i >= 0; i--) { blit('up', { a, b: dn[i].texture, px: new T.Vector2(1 / dn[i + 1].width, 1 / dn[i + 1].height), k: .9 }, up[i]); a = up[i].texture; }
       const hasT = words && drawWords(t); const G = spec.lens || {};
-      blit('print', { a: acc.texture, b: a, txt: tTex, f: new T.Vector2(focusUV[0], 1 - focusUV[1]), asp: W / H, bl: (G.bloom ?? .5) * (is3 ? .42 : .30), ex: (G.exposure ?? 1) * (m['light.exposure'] ?? 1), edge: (L.edge ?? .5), rad: (L.radius ?? .30) * Math.min(1, W / H * 1.35), gr: G.grain ?? .028, seed: Math.round(t * film.fps) % 97 / 97, sat: G.saturation ?? 1.06, vig: G.vignette ?? .42, film: is3 ? 1 : 0, hasT: hasT ? 1 : 0, sh: C(L.shadowTint || L.fill).multiplyScalar(is3 ? .035 : .015) }, null);
+      blit('print', { a: pic.texture, b: a, txt: tTex, f: new T.Vector2(focusUV[0], 1 - focusUV[1]), asp: W / H, bl: (G.bloom ?? .5) * (is3 ? .42 : .30), ex: (G.exposure ?? 1) * (m['light.exposure'] ?? 1), edge: (L.edge ?? .5), rad: (L.radius ?? .30) * Math.min(1, W / H * 1.35), gr: G.grain ?? .028, seed: Math.round(t * film.fps) % 97 / 97, sat: G.saturation ?? 1.06, vig: G.vignette ?? .42, film: is3 ? 1 : 0, hasT: hasT ? 1 : 0, sh: C(L.shadowTint || L.fill).multiplyScalar(is3 ? .035 : .015) }, null);
       return { focus: focusUV.slice(), n };
     };
     // the box a mark fills on screen, as shares of the frame (for the checker)
