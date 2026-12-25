@@ -6,7 +6,13 @@ The channel's first real long-form test. Read `SCRIPT.md` here first, then this 
 **Big idea:** time runs backwards through the viewer's body. The oldest thing in you is held back until part 8.
 **Voice:** 9 clips, part1 to part9, from `SCRIPT-gemini-tts.txt`. Either the user attaches them, or, if `GEMINI_API_KEY` is set in this environment, make them with `production/tools/gemini_voice.py` (works with the real key, 2026-12-25). The user picked the voice **Sadaltager**. Send the user the audio and wait for their OK before building. Never ask him to paste the key in chat. Match their loudness, trim silence at the ends, join them in order as audio/narration.wav with about 0.6 s between parts, then take all timings from that file. For captions use `SCRIPT.md`.
 
-**Voice status (2026-12-25):** all 9 clips made with Sadaltager and joined: 7:22.6, -16.6 LUFS. In git: `audio/narration_Sadaltager.mp3` and `audio/parts.json` (start and end of each part). The WAVs are not in git; in a new session run `ffmpeg -i audio/narration_Sadaltager.mp3 -ar 48000 -ac 1 audio/narration.wav`. To redo a part: `gemini_voice.py ... --voice Sadaltager --only N`, then `python3 join_voice.py` (needs all nine WAVs). **Waiting for the user's OK on this audio.**
+**Voice status (2026-12-25):** the user approved the Sadaltager voiceover **for now** ("I may later change but keep this for now"). It is one file, 7:22.6, -16.6 LUFS: `audio/narration_Sadaltager.mp3`, with `audio/parts.json` (start and end of each part) and `audio/words.json` (start and end of every word). `assemble.sh` makes the WAV it needs. If the voice changes: `gemini_voice.py ... --only N`, `join_voice.py`, then `align_words.py`; captions follow by themselves, but scene times in `scenes.json` and inside the scenes must be moved to the new word times.
+
+## The kit (built with part 1, reuse it for every part)
+- `src/common.js`: glowing glass body (`HUMAN`), bones, blood vessels and heart, the body in pieces, real Earth that can melt (`PLANET`), rocks (`RUBBLE`), sky, specks, flares. **Blue = you, orange = the young hot Earth, white-gold = the oldest thing** (never named before part 8).
+- `scenes.json` lists the scenes of each part and when they start. `captions.txt` holds the caption lines, typed by hand, checked against the voice.
+- One scene: `stills.sh 1a 0,2.4,5` (look at `build/check_1a.jpg`), then `render.sh "1a:5 1b:5"` (three at once), then `assemble.sh 1` gives `out/part1.mp4`.
+- Measured: about 1.5 to 2.5 seconds per frame, so about 25 minutes for a 34-second part.
 
 ## The device that holds it together
 A small **time clock** at the top left, always moving backwards: TODAY > 66 MILLION YEARS AGO > 4.5 BILLION > 4.6 BILLION > BEFORE THE SUN (parts 4 to 7: no exact date, nobody knows it) > 13.8 BILLION. In part 9 it returns to TODAY.
@@ -47,8 +53,8 @@ Change the picture or the camera at least every 4 to 6 seconds. One directed sce
 1. The old `render.sh` and `stills.sh` have a fixed path, `/home/user/Yt-channels-single-location`. Use the real repo path. In the cloud, set `CHROME=/opt/pw-browsers/chromium`.
 2. Get exact timings from the audio first (`ffmpeg silencedetect`, -35 dB, 0.18 s). Never guess timings and fix them later.
 3. **Build part 1 only, render it, send it to the user and wait for his OK.** It sets the look for everything.
-4. Then one part at a time: stills first, fix, render, commit the source, move on. Render at most 2 scenes at once.
-5. Join the parts, lay captions on top, mix sound with `production/tools/remix.sh` (its timings must cover the full film). The voice sits at least 15 dB above the effects.
+4. Then one part at a time: stills first, fix, render, commit the source, move on. Render at most 3 scenes at once.
+5. Join each part with `assemble.sh N` (captions and one effects-only track included). Check the voice with `voice_gap.py --part <folder> <start> <length> build/sfxN.wav`: at least 15 dB above the effects.
 6. Check: nothing still for more than 2 seconds, no black frames, captions match the voice, all facts above.
 7. Send the MP4 to the user straight away. Rendered videos aren't in git and are lost when the container resets.
 8. Then give the upload pack (title, description with sources and chapters, tags, 16:9 thumbnail prompt, pinned comment, end screen settings).

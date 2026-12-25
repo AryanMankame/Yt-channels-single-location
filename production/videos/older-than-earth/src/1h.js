@@ -1,5 +1,5 @@
 // 1H, 29.63 to 34.00: "And every stop along the way had to happen, or you wouldn't be here." The road back in time; break one link and you vanish.
-film({ title: 'every stop', seconds: 4.3667, stage: '3d', size: [1920, 1080], look: { ...SPACE, edge: 1, radius: 1.4 }, lens: { ...LENS, bloom: .62 },
+film({ title: 'every stop', seconds: 4.3667, stage: '3d', size: [1920, 1080], look: { ...SPACE, edge: 1, radius: 1.4 }, lens: { ...LENS, bloom: .62, burst: [[3.08, 4.4, 16]] },
   moves: { back: [{ t: 0, v: 0 }, { t: .15, v: 0 }, { t: 1.75, v: 6.2, ease: 'soft', sound: 'whoosh', db: -4 }], fwd: [{ t: 0, v: 0 }, { t: 1.75, v: 0 }, { t: 2.55, v: 1, ease: 'in', sound: 'riser', db: -3, len: .7 }], cut: [{ t: 0, v: 0 }, { t: 2.80, v: 0 }, { t: 2.92, v: 1, ease: 'snap', sound: 'power-down', db: 3, pitch: .8 }], gone: [{ t: 0, v: 0 }, { t: 3.06, v: 0 }, { t: 4.0, v: 1, ease: 'soft', sound: 'shimmer', db: -3, pitch: .8 }] },
   light: { you: [{ t: 0, v: .75 }, { t: 2.3, v: .75 }, { t: 2.58, v: 1.55, ease: 'out', sound: 'chime', db: -5 }, { t: 2.9, v: 1, ease: 'soft' }] },
   focus: [{ t: 0, on: 'road' }],

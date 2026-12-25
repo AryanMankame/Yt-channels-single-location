@@ -1,5 +1,5 @@
 // 1E, 16.20 to 19.70: "But the pieces you're made of were here long before it."
-film({ title: 'the pieces', seconds: 3.5, stage: '3d', size: [1920, 1080], look: { ...SPACE, edge: .95 }, lens: { ...LENS, bloom: .65 },
+film({ title: 'the pieces', seconds: 3.5, stage: '3d', size: [1920, 1080], look: { ...SPACE, edge: .95 }, lens: { ...LENS, bloom: .65, burst: [[2.25, 3.6, 14]] },
   moves: { form: [{ t: 0, v: 0 }, { t: .25, v: 0 }, { t: 1.35, v: .15, ease: 'soft', sound: 'glass', db: -5, pitch: .9 }, { t: 3.5, v: 1, ease: 'in', sound: 'shimmer', db: 1, len: 1.5 }], skin: [{ t: 0, v: 1 }, { t: .28, v: 1 }, { t: .95, v: 0, ease: 'soft', quiet: 'the skin fades as the pieces show' }] },
   light: { flash: [{ t: 0, v: 0 }, { t: .26, v: 0 }, { t: .40, v: 1, ease: 'out' }, { t: 1.5, v: 0, ease: 'soft' }] },
   focus: [{ t: 0, on: 'you' }],

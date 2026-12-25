@@ -140,7 +140,7 @@
     const moving = (t, sh) => film.segs.some((s) => s.kind === 'move' && t + sh > s.a && t - sh < s.b && MOTION.dist(film.fns[s.name](t - sh / 2), film.fns[s.name](t + sh / 2)) > .006 * Math.max(1e-6, MOTION.dist(film.fns[s.name](s.a), film.fns[s.name](s.b))));
     const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
     D.seek = (t, { blur = 1, words = true } = {}) => {
-      t = cl(t, 0, film.dur - 1e-4); const sh = .5 / film.fps, FAST = is3 && spec.lens?.fast, n = blur > 1 && (FAST || moving(t, sh)) ? blur : 1; let m; blit('add', { a: null, k: 0, lift: 0 }, acc);
+      t = cl(t, 0, film.dur - 1e-4); const sh = .5 / film.fps, FAST = is3 && spec.lens?.fast, n0 = blur > 1 && (FAST || moving(t, sh)) ? blur : 1, B = n0 > 1 && (spec.lens?.burst || []).find(([a, b]) => t >= a && t <= b), n = B ? Math.max(n0, B[2] || 14) : n0; let m; blit('add', { a: null, k: 0, lift: 0 }, acc);
       for (let i = 0; i < n; i++) { const tt = cl(n > 1 ? t + ((i + .5) / n - .5) * sh : t, 0, film.dur); m = pose(tt); let s;
         if (is3) { if (FAST) cam.setViewOffset(pw, ph, halton(i + 1, 2) - .5, halton(i + 1, 3) - .5, pw, ph); R.setRenderTarget(sceneRT); R.render(scene, cam); if (FAST) cam.clearViewOffset(); s = sceneRT.texture; const ap = spec.lens?.blur ?? L.blur ?? .5; if (ap > 0 && !FAST) { const foc = cam.position.distanceTo(new T.Vector3(...focusP)); blit('dof', { a: s, d: sceneRT.depthTexture, px: new T.Vector2(1 / pw, 1 / ph), near: cam.near, far: cam.far, foc, ap: ap * 2.2, maxr: ph * .011 }, dofRT); s = dofRT.texture; } }
         else s = cTex;
