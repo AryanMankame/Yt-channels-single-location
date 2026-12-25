@@ -83,11 +83,29 @@ Crowded means demand is proven but the plain question is taken, so bring a new a
 
 Fact-check every claim before scripting, then run story-loop.
 
-## Order (PROPOSED)
-Universe crash (while the movie is fresh), night sky, stealth jet, galaxy with no dark matter, power plant, faster than light.
+## Roadmap (2026-12-25; target dates, not promises: the user can't commit to a fixed schedule)
+| # | Target | Short | Series |
+|---|---|---|---|
+| 1 | Sun Dec 27 | Could two universes really crash into each other? | Movie Science 1 |
+| 2 | Mon Dec 28 | Why is the night sky black if space is full of stars? | Space Mysteries |
+| 3 | Wed Dec 30 | Why is spotting a stealth jet not enough to hit it? | Impossible Machines 1 |
+| 4 | Fri Jan 1 | Is the quantum realm a real place? | Movie Science 2 |
+| 5 | Sun Jan 3 | How can a galaxy have no dark matter? | Space Mysteries |
+| 6 | Tue Jan 5 | Why can't a nuclear power plant explode like a bomb? | Impossible Machines 2 |
+
+- **Thu Jan 7: review.** First look only, two Shorts per series. Judge a series properly after five.
+- **About Jan 10 to 14: one long-form pilot**, "Where did everything in your body come from?", 5 to 7 minutes, 16:9, one new story from the Big Bang to you, reusing some 3D scenes. Success: 40%+ average watched and a better subscriber rate than Shorts. If it works, one a month.
+- **Bench:** Movie Science: time travel like in Endgame, Iron Man's reactor. Machines: missile and moving target, what a nuclear submarine can't make. Space: faster than light, water older than the Sun. Everyday Physics stays on hold.
+- If a Short slips, keep the order and move the dates.
+
+## CTA test (Shorts 1 to 5 of this roadmap)
+Replaces "like, share and follow" for these five; then compare subscribers per 1,000 views (now about 0.6, first target 2).
+1. Middle, silent on screen: "Follow for Part 2" at the most exciting moment.
+2. End, spoken, about 5 seconds: tease the next Short, then one ask: "Follow, so you don't miss it."
+3. Pinned comment: one easy question.
 
 ## Open with the user
-1. Pick a hook for the universe-crash Short; then Max writes the script.
-2. Confirm the series names and the order.
+1. Approve and record the universe-crash and night sky scripts (hook A chosen by Max; the user can swap it).
+2. Confirm the series names.
 3. New channel description (the earlier drafts don't match the final vision; write a new one).
 4. Fix one look, voice, opening and ending for every video.

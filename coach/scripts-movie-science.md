@@ -21,7 +21,7 @@ They checked more carefully. The evidence wasn't strong enough. Those spots coul
 
 But that doesn't prove we're alone. It only means nobody has found the bruise. Yet.
 
-Like this. In another universe, you already did. Share it, and follow for more.
+Next: space is full of stars, so why is the night sky black? Follow, so you don't miss it.
 
 Facts: Feeney, Johnson, Mortlock, Peiris, "First Observational Tests of Eternal Inflation", PRL 107, 071301 (2011), arXiv:1012.1995. First version: four features in WMAP data consistent with bubble collisions. Final version: the data do not warrant adding bubble collisions. Bubble universes are a theory, not established. No film names, clips, characters or spoilers.
 NEXT line: why the night sky is black.
