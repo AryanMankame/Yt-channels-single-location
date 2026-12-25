@@ -95,11 +95,17 @@ The user can't commit to a fixed schedule, so this is an order, not dates.
 - Max's caution: the movie buzz behind the universe-crash Short is fading. He suggested posting that one Short while the long video is built. The user hasn't decided.
 - **Bench:** time travel like in Endgame, Iron Man's reactor, missile and moving target, what a nuclear submarine can't make, faster than light, water older than the Sun. Everyday Physics on hold.
 
-## CTA test (the next five Shorts)
-Replaces "like, share and follow" for these five; then compare subscribers per 1,000 views (now about 0.6, first target 2).
-1. Middle, silent on screen: "Follow for Part 2" at the most exciting moment.
-2. End, spoken, about 5 seconds: tease the next Short, then one ask: "Follow, so you don't miss it."
-3. Pinned comment: one easy question.
+## CTA test (the next five Shorts; changed 2026-12-25 because the user wants CTAs that get viewers to comment something meaningful)
+1. **Spoken ending, one ask, about 6 seconds:** a question the viewer can answer in a few words and has an opinion about. Rotate three types:
+   - Pick a side ("Is ours the only universe?")
+   - Your question becomes a video ("What about space never made sense to you?")
+   - Vote for the next one ("Submarine, missile or drone?")
+2. **Follow and NEXT are silent, on screen:** "Follow for Part 2" in the middle, "NEXT · topic" in the last 2 seconds.
+3. **Pin the same question** and reply to every comment on the first day. When a viewer's question becomes a video, show their name on screen. Only promise this if we do it.
+4. **Never:** "comment YES if you agree" bait, or promising something we don't deliver.
+5. **"Comment a word and I'll DM you" is for Instagram only.** Test it once, with something worth sending (a one-page "What you're made of" map) alongside the long video.
+- Baseline from the last five Shorts: 3 viewer comments and 3 subscribers from 5,008 views, about 0.6 each per 1,000. First targets: 3 comments and 2 subscribers per 1,000.
+- What the platforms say: YouTube lists comments among engagement it considers (answer/16533387), but its ranking page names watch choice, watch time, likes and surveys, not comments (answer/11914225). Instagram's head names watch time, likes and sends as the top three. Comments help, but can't rescue a video people swipe away.
 
 ## Open with the user
 1. Approve and record the universe-crash and night sky scripts (hook A chosen by Max; the user can swap it).

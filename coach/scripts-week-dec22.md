@@ -54,7 +54,7 @@ But here's the strange part. The sky isn't really black. Every direction is glow
 
 So when you stare into the dark, you're looking towards the beginning of everything.
 
-Next: radar can see a stealth jet. So why can't it hit it? Follow, so you don't miss it.
+Now your turn. What's one thing about space that never made sense to you? Comment it. The best one becomes a video.
 
 Facts: Olbers' paradox; age 13.8 billion years; cosmic microwave background, released about 380,000 years after the Big Bang. "More stars than you could count" is safe; don't say the universe is infinite.
 
