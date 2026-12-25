@@ -127,6 +127,9 @@ The merged rulebook for Learn Things Fast. Every rule carries a source tag (see 
 - **Keep the spoken CTA to about 5 seconds.**
 
 
+## Story-loop is required [User, 2026-12-25]
+- **Run the `story-loop` skill on every script BEFORE sending it to the user to record**, long or short. Max skipped it on the long-form script and the user caught it.
+
 ## Voice tone (the user asked, 2026-12-25)
 - **Every voiceover script comes with tone changes**, never one flat block. Use ElevenLabs v4 audio tags in square brackets before the line ([curious], [awed], [pause]); "…" for weight; CAPITALS for one stressed word. SSML break tags don't work in v4.
 - Change the tone when the story turns, not on every sentence. Tags are never spoken: strip them for captions.

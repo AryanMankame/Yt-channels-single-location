@@ -4,10 +4,10 @@ The channel's first real long-form test. Read `SCRIPT.md` here first, then this 
 **Title (the user's choice):** Your Body Is Older Than the Earth
 **Format:** 1920x1080, 30 fps, about 6 to 7 minutes, voice plus sound effects only (no music).
 **Big idea:** time runs backwards through the viewer's body. The oldest thing in you is held back until part 8.
-**Voice:** the user generates 9 clips in Google AI Studio (`SCRIPT-gemini-tts.txt`), part1 to part9. Match their loudness, trim silence at the ends, join them in order as audio/narration.wav with about 0.6 s between parts, then take all timings from that file. For captions use `SCRIPT.md`. (`SCRIPT-tagged.txt` is the ElevenLabs v4 version.)
+**Voice:** the user generates 9 clips in Google AI Studio (`SCRIPT-gemini-tts.txt`), part1 to part9. Match their loudness, trim silence at the ends, join them in order as audio/narration.wav with about 0.6 s between parts, then take all timings from that file. For captions use `SCRIPT.md`.
 
 ## The device that holds it together
-A small **time clock** at the top left, always moving backwards: TODAY > 66 MILLION YEARS AGO > 4.5 BILLION > 4.6 BILLION > BEFORE THE SUN (parts 4 to 7: no exact date, nobody knows it) > 13.8 BILLION. In part 9 it races forward to TODAY.
+A small **time clock** at the top left, always moving backwards: TODAY > 66 MILLION YEARS AGO > 4.5 BILLION > 4.6 BILLION > BEFORE THE SUN (parts 4 to 7: no exact date, nobody knows it) > 13.8 BILLION. In part 9 it returns to TODAY.
 A faint **human outline** returns between parts and fills in: breath, skin, bones and blood, neck, then water lights the whole body.
 
 ## Scenes
@@ -15,15 +15,15 @@ Change the picture or the camera at least every 4 to 6 seconds. One directed sce
 
 | Part | What we see | Reuse |
 |---|---|---|
-| 1 Opening | Frame 0: a glowing human outline in front of a half-formed molten Earth. Clock starts to spin back. | earth-hot-inside s1, s2 |
+| 1 Opening | Frame 0: a glowing human outline in front of a half-formed molten Earth, with the question on screen: "What's the oldest thing inside you?" Bones and blood light up and are crossed out; a breath drifts away. Clock starts to spin back. | earth-hot-inside s1, s2 |
 | 2 Lunch | Baby scale, plate of food, bread turning to grain, rain, soil; giant dinosaur silhouette; molten Earth gathering rocks | iron-blood s7; earth-hot-inside s2 |
 | 3 Cloud | Vast cold cloud, faint outline of a person as specks inside it; cloud flattens; the Sun lights; crumbs become Earth | iron-blood s6 |
 | 4 Breath | Lungs glow; giant star opens in layers; collapse; explosion; "about 73% of your weight" fills the outline | iron-blood s2, s3 |
 | 5 Skin | Hand; a small star swells red and sheds layers; white dwarf left behind | iron-blood s4 (start) |
-| 6 Bones and blood | Teeth and skeleton; white dwarf pulls gas from its neighbour and explodes; blood cells | iron-blood s4, s8 |
+| 6 Blood and bones | White dwarf pulls gas from its neighbour and explodes; iron into blood cells, calcium into teeth; the outline is nearly full | iron-blood s4, s8 |
 | 7 Neck | Neck close-up; tiny speck of iodine on a spoon; two neutron stars spiral, hit, ripples spread | earth-hot-inside s4 |
 | 8 Water | Glass of water; clock races past the last star, then the first; hot glow; hydrogen centres; "13.8 billion years" | new, the hero moment of the film |
-| 9 Ending | Fast forward: Big Bang, stars, cloud, Earth, plant, plate, person. Then stillness on "ancient, on a young one". | clips from all parts |
+| 9 Ending | One breath leaves the body as glowing hydrogen and drifts into air, rain, sea and a leaf (pays off the breath in part 1). Then stillness on "ancient, on a young one". | iron-blood s7 |
 
 **Tested 2026-12-25:** iron-blood s2 and s4 and earth-hot-inside s4 render correctly at `size: [1920, 1080]` with no other change. The big star is cropped top and bottom, so raise the camera's `wide`.
 
