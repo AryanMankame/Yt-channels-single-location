@@ -123,6 +123,8 @@ Cosmic-ray votes flopped (user's report; numbers pending), joining every other c
 ## Quantum Short (TECH 2), 2026-12-22
 - **DELIVERED 2026-12-22; 9:16 cover ready (`thumbnail_9x16.png`).** `production/videos/quantum-lock/`: 59.5s, 8 directed scenes; `build_all.sh` finishes everything. The user's audio lacks the spoken CTA ("So like this, share it, encrypted of course, and follow for more."), so it's on screen from 55.1s; if they record it, place it at 55.2s. Planned for Thu Dec 24. Upload text in `upload.md`.
 
+- **2026-12-25: the user confirmed everything through quantum is POSTED** (cosmic-ray, Earth, iron, quantum). Links and stats still to collect. Next: night sky (SPACE 1), audio not received yet. The user mentioned a newer "series idea" discussed with Max in another chat; it isn't in these notes, ask for it and log it here.
+
 ## Who's who
 - **The user** runs the faceless YouTube/Instagram channel **Learn Things Fast** (@learn-things-fast): science, space and tech explainers as 45–90s Shorts and Reels.
 - **Max** is the channel's manager and coach (`.claude/skills/max/SKILL.md`). The user talks to Max by name.
