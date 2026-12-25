@@ -10,6 +10,7 @@ _Last updated: 2026-12-25_
 - **Series:** Movie Science and Impossible Machines (start now), Space Mysteries (home base), Everyday Physics (on hold). The themes are the user's; the names are proposed by Max.
 - **Posted:** everything through quantum (user confirmed 2026-12-25).
 - **Next (order proposed):** "Could two universes really crash into each other?", then night sky, then the stealth jet. **Waiting for:** the user's hook pick (A, B or C in `vision.md`), and the night sky audio.
+- **Dec 25 review done** (`channel.md`, last section): hooks decide the first gate, flat stretches after 0:08 lose people. Universe-crash script is in `coach/scripts-movie-science.md`, waiting for the user's approval and audio. Recheck quantum after 48 hours.
 - Still valid from below: standing rules, production workflow, puzzle channel, topic-mix rule on metals.
 
 **Streak (S1):** the gold Short hit, so the next Shorts ride its angle, a series on "elements forged by dead stars": 1) Why is Earth's core still hot? (uranium) 2) What's the heaviest atom a dying star can make? (plutonium-244 on the seafloor). Still post the cosmic-ray Short (already made).

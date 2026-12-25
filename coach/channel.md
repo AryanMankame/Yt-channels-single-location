@@ -246,3 +246,22 @@ Heaviest-atom Short (Bwpbz3WRzpQ) was posted Dec 20: no data yet. Retention (% s
 6. **Subscribers:** 0.10–0.20% of views per Short. The Bitcoin long-form video got 1 subscriber from 6 views (tiny sample; may hint that long-form viewers subscribe more).
 7. **Audience:** 99.1% new, 0.9% returning (24 people). US 22%, India 21%, Philippines 4%. Ages 25–34 (36%), 35–44 (26%), 18–24 (13%).
 8. **Comments:** only 10 across the channel and one real question (uranium). Viewers praise clarity and visuals ("the green coin visual made it stick").
+
+## Review 2026-12-25: the last five Shorts (Ask Studio, pasted by the user)
+| Short | 22h views | Total | Stayed | Avg % viewed | 0:10 | 0:30 | End | Biggest drop | Subs |
+|---|---|---|---|---|---|---|---|---|---|
+| Heaviest atom (80s) | 1,616 | 1,716 | 71.2% | 74.1% | 105% | 91% | 48% | -5.9 at 0:04 | 2 |
+| Cosmic-ray votes (71s) | 554 | 577 | 57.7% | 53.5% | 84% | 52% | 17% | -6.0 at 0:10 | 0 |
+| Earth hot inside (56s) | 1,318 | 1,320 | 74.2% | 70.1% | 92% | 63% | 39% | -6.4 at 0:01 | 0 |
+| Iron in blood (63s) | 1,283 | 1,286 | 79.1% | 48.2% | 67% | 45% | 11% | -9.6 at 0:08 | 1 |
+| Quantum encryption (60s) | n/a (17h old) | 109 | 57.6% | 65.7% | n/a | n/a | n/a | n/a | 0 |
+
+Findings (five Shorts, so patterns to test, not proof):
+1. Stayed 71-79% = 1,283-1,616 views; about 58% = 554 and 109. First gate: 70%+ stay.
+2. Iron had the best hook and the worst middle. It lost viewers at 0:08, when the script left the viewer's body for "It fuses atoms, and that energy holds it up".
+3. Heaviest atom is the longest and held best: a new turn every few seconds ("And even heavier", "But there's a ceiling", "But here's the problem"). Length isn't the problem; a flat stretch is.
+4. Elements isn't collapsing (1,616, 1,318, 1,283), and iron's stay rate was the highest.
+5. Views nearly stop after the first day (Studio may lag).
+6. Endings: unclear. 3 subscribers from 5,008 views. Iron's 6.5s spoken CTA came with 11% left; Earth had no spoken CTA, ended at 39%, and gained 0.
+7. Quantum: weak hook so far; recheck after 48 hours.
+

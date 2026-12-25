@@ -119,3 +119,10 @@ The merged rulebook for Learn Things Fast. Every rule carries a source tag (see 
 - **Hook gate before building:** (1) a question, negation or surprise in the first 3 seconds, (2) the question on screen in frame 1, (3) no dates or "In 20xx" openers, (4) something big and moving on screen in the first 3 seconds. Max gives 3 hook options per script; the user picks.
 - A story opener about a past event (cosmic-ray votes, Knight Capital, the bank failure) underperforms a direct question about something awe-inspiring.
 
+## Rules from the Dec 25 review [Data, five Shorts, to be tested]
+- **Two gates:** 70%+ stay (hook), then 90%+ still watching at 0:10 and 60%+ at 0:30 (middle).
+- **No lecture after the hook.** The first line after the question must raise the stakes or add a twist, never "start with...". Stay on the viewer's object or question.
+- **A new turn about every 6 to 8 seconds** (but, so, yet, a new question).
+- **60 seconds is a guide, not a wall:** an 80s Short held best. Cut flat stretches before cutting length.
+- **Keep the spoken CTA to about 5 seconds.**
+
