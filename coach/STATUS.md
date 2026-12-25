@@ -9,8 +9,8 @@ _Last updated: 2026-12-25_
 - **Vision:** no idea is too hard for anyone, it just hasn't been shown properly yet. We make hard ideas clear.
 - **Series:** Movie Science and Impossible Machines (start now), Space Mysteries (home base), Everyday Physics (on hold). The themes are the user's; the names are proposed by Max.
 - **Posted:** everything through quantum (user confirmed 2026-12-25).
-- **Next:** the roadmap table in `vision.md`. **Waiting for:** the user's audio for universe crash and night sky; then build both. After that Max writes the stealth jet and quantum realm scripts.
-- **CTA test** for the next five Shorts and **one long-form pilot** in January: see `vision.md`.
+- **Next (the user's decision, 2026-12-25):** long-form pilot first (`coach/scripts-long-body.md`), then three Shorts from it, then the series. Order in `vision.md`. **Waiting for:** the user's approval and 8 audio files for the long video. The universe-crash and night sky scripts are also ready to record.
+- **CTA test** runs on the next five Shorts: see `vision.md`.
 - **Dec 25 review done** (`channel.md`, last section): hooks decide the first gate, flat stretches after 0:08 lose people. Universe-crash script is in `coach/scripts-movie-science.md`, waiting for the user's approval and audio. Recheck quantum after 48 hours.
 - Still valid from below: standing rules, production workflow, puzzle channel, topic-mix rule on metals.
 

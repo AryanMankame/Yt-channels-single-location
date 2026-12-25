@@ -83,22 +83,19 @@ Crowded means demand is proven but the plain question is taken, so bring a new a
 
 Fact-check every claim before scripting, then run story-loop.
 
-## Roadmap (2026-12-25; target dates, not promises: the user can't commit to a fixed schedule)
-| # | Target | Short | Series |
-|---|---|---|---|
-| 1 | Sun Dec 27 | Could two universes really crash into each other? | Movie Science 1 |
-| 2 | Mon Dec 28 | Why is the night sky black if space is full of stars? | Space Mysteries |
-| 3 | Wed Dec 30 | Why is spotting a stealth jet not enough to hit it? | Impossible Machines 1 |
-| 4 | Fri Jan 1 | Is the quantum realm a real place? | Movie Science 2 |
-| 5 | Sun Jan 3 | How can a galaxy have no dark matter? | Space Mysteries |
-| 6 | Tue Jan 5 | Why can't a nuclear power plant explode like a bomb? | Impossible Machines 2 |
+## Roadmap (2026-12-25, the user's decision: long-form FIRST, then Shorts from it, then the series)
+The user can't commit to a fixed schedule, so this is an order, not dates.
 
-- **Thu Jan 7: review.** First look only, two Shorts per series. Judge a series properly after five.
-- **About Jan 10 to 14: one long-form pilot**, "Where did everything in your body come from?", 5 to 7 minutes, 16:9, one new story from the Big Bang to you, reusing some 3D scenes. Success: 40%+ average watched and a better subscriber rate than Shorts. If it works, one a month.
-- **Bench:** Movie Science: time travel like in Endgame, Iron Man's reactor. Machines: missile and moving target, what a nuclear submarine can't make. Space: faster than light, water older than the Sun. Everyday Physics stays on hold.
-- If a Short slips, keep the order and move the dates.
+**Phase 1: long-form pilot.** "Where did everything in your body come from?" Script: `scripts-long-body.md`. Success: 40%+ average watched and a better subscriber rate than Shorts. Don't judge it by views at first.
 
-## CTA test (Shorts 1 to 5 of this roadmap)
+**Phase 2: three Shorts from it.** How old are you really? / Where did the calcium in your teeth come from? / What's hiding in your neck that a normal star can't make?
+
+**Phase 3: the series, in this order.** Universe crash (Movie Science) / Night sky (Space Mysteries) / Stealth jet (Impossible Machines) / Quantum realm (Movie Science) / Galaxy with no dark matter (Space Mysteries) / Power plant vs bomb (Impossible Machines). First review after these six; judge a series properly after five each.
+
+- Max's caution: the movie buzz behind the universe-crash Short is fading. He suggested posting that one Short while the long video is built. The user hasn't decided.
+- **Bench:** time travel like in Endgame, Iron Man's reactor, missile and moving target, what a nuclear submarine can't make, faster than light, water older than the Sun. Everyday Physics on hold.
+
+## CTA test (the next five Shorts)
 Replaces "like, share and follow" for these five; then compare subscribers per 1,000 views (now about 0.6, first target 2).
 1. Middle, silent on screen: "Follow for Part 2" at the most exciting moment.
 2. End, spoken, about 5 seconds: tease the next Short, then one ask: "Follow, so you don't miss it."
