@@ -4,7 +4,7 @@ The living summary of where Learn Things Fast stands: what's made, what's posted
 
 _Last updated: 2026-12-25_
 
-**Voice decision (the user, 2026-12-25):** long videos use Gemini TTS only (`production/tools/gemini_voice.py`), not ElevenLabs, because of its plan limits. Target: sound like Mike Mills. Samples of Iapetus, Charon and Rasalgethi made for older-than-earth; Iapetus measured closest overall (pitch, range, pauses). Then tested with Mike-like styles (`production/videos/older-than-earth/audio/VOICE-STYLES.md`). Waiting for the user to pick.
+**Voice decision (the user, 2026-12-25):** long videos use Gemini TTS only (`production/tools/gemini_voice.py`), not ElevenLabs, because of its plan limits. Target: sound like Mike Mills. Samples of Iapetus, Charon and Rasalgethi made for older-than-earth; Iapetus measured closest overall (pitch, range, pauses). Then tested with Mike-like styles (`production/videos/older-than-earth/audio/VOICE-STYLES.md`). Waiting for the user to pick. **Latest:** the user asked for Rasalgethi, upbeat and excited (styles C and D in VOICE-STYLES.md); NOT made yet, the free Gemini quota ran out. **Quota: 10 TTS requests per day** for this model, resets 08:00 UTC, 1 request = 1 part. Make ONE part 1 sample, keep it as part 1 if approved, then parts 2 to 9 (9 of 10 used).
 
 ## CURRENT DIRECTION (2026-12-23; replaces every older roadmap and series plan below)
 **Read `coach/vision.md` first.** The user wants Max to think like a CEO: vision, brand and image before view counts.
