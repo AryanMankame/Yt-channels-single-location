@@ -1,0 +1,41 @@
+film    /home/user/yt-channels-single-location/production/videos/lost-count/film.html
+look    /home/user/yt-channels-single-location/production/videos/lost-count/check/sheet.jpg
+ok      17 moves, none at a steady speed
+ok      6 with a wind-up
+ok      follow-through on lean
+ok      40 sounds, every move has one
+ok      every frame is a pure function of time
+ok      one bright focal point all the way through
+maybe   SAME SHOT the camera frames everything at nearly one size. Let the widest be at least 1.4 times the tightest, or change the angle clearly.
+maybe   WORDS  "PUZZLE 11" sit too near the edge for a phone app
+maybe   WORDS  "COUNT THE *PASSENGERS*" sit too near the edge for a phone app
+maybe   WORDS  "DON'T *LOSE TRACK*" sit too near the edge for a phone app
+maybe   WORDS  "DON'T *LOSE TRACK*" leave before most people can read them
+maybe   WORDS  "The bus starts *empty*" sit too near the edge for a phone app
+maybe   WORDS  "Bakery *5 get on*" sit too near the edge for a phone app
+maybe   WORDS  "Market *2 off, 4 on*" sit too near the edge for a phone app
+maybe   WORDS  "School *nobody moves*" sit too near the edge for a phone app
+maybe   WORDS  "Park *3 off, 1 on*" sit too near the edge for a phone app
+maybe   WORDS  "Beach *4 get off*" sit too near the edge for a phone app
+maybe   WORDS  "Got your number? *FORGET IT." sit too near the edge for a phone app
+maybe   WORDS  "HOW MANY *STOPS* AFTER THE S" sit too near the edge for a phone app
+maybe   WORDS  "THINK BACK" sit too near the edge for a phone app
+maybe   WORDS  "COMMENT *YOUR ANSWER*" sit too near the edge for a phone app
+maybe   WORDS  "COMMENT *YOUR ANSWER*" leave before most people can read them
+maybe   WORDS  "COMMENT *YOUR ANSWER* I'll l" sit too near the edge for a phone app
+maybe   WORDS  "COMMENT *YOUR ANSWER* I'll l" leave before most people can read them
+maybe   WORDS  "LIKE + FOLLOW + *SHARE* Next" sit too near the edge for a phone app
+
+Checks passed. Now look at check/sheet.jpg yourself: the checks cannot see whether it is beautiful.
+sound   /home/user/yt-channels-single-location/production/videos/lost-count/film.wav  (40 sounds, -17.1 LUFS)
+frame   60/1068  1.69 s each
+frame   120/1068  1.68 s each
+frame   180/1068  1.91 s each
+frame   240/1068  2.01 s each
+frame   300/1068  2.01 s each
+frame   360/1068  2.09 s each
+frame   420/1068  2.09 s each
+frame   480/1068  2.08 s each
+frame   540/1068  2.11 s each
+frame   600/1068  2.08 s each
+frame   660/1068  2.04 s each

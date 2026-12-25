@@ -1,0 +1,10 @@
+Twenty ghosts haunt a hotel with twenty rooms.
+Every light is off.
+The first ghost flips every switch. Now they're all on.
+The second ghost flips rooms two, four, six, and so on.
+The third flips three, six, nine.
+It goes on like this, until ghost twenty flips only room twenty.
+Then, silence.
+How many lights are still on?
+Comment your number. I'll like every correct one.
+Like, follow, and share this with someone who sleeps with the light on.

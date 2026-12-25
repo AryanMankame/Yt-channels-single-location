@@ -1,0 +1,39 @@
+film    /home/user/yt-channels-single-location/production/videos/haunted-hotel/film.html
+look    /home/user/yt-channels-single-location/production/videos/haunted-hotel/check/sheet.jpg
+ok      4 moves, none at a steady speed
+ok      2 with a wind-up
+ok      follow-through on sway
+ok      46 sounds, every move has one
+ok      every frame is a pure function of time
+ok      one bright focal point all the way through
+maybe   SAME SHOT the camera frames everything at nearly one size. Let the widest be at least 1.4 times the tightest, or change the angle clearly.
+maybe   WORDS  "PUZZLE 8" sit too near the edge for a phone app
+maybe   WORDS  "20 GHOSTS. *20 ROOMS.*" sit too near the edge for a phone app
+maybe   WORDS  "Every light is *off*" sit too near the edge for a phone app
+maybe   WORDS  "Ghost 1 flips *every switch*" sit too near the edge for a phone app
+maybe   WORDS  "Ghost 2 flips *2, 4, 6 ...*" sit too near the edge for a phone app
+maybe   WORDS  "Ghost 3 flips *3, 6, 9 ...*" sit too near the edge for a phone app
+maybe   WORDS  "And so on, up to *ghost 20*" sit too near the edge for a phone app
+maybe   WORDS  "Then ... *silence*" sit too near the edge for a phone app
+maybe   WORDS  "HOW MANY *STILL ON?*" sit too near the edge for a phone app
+maybe   WORDS  "WORK IT OUT" sit too near the edge for a phone app
+maybe   WORDS  "COMMENT *YOUR NUMBER*" sit too near the edge for a phone app
+maybe   WORDS  "COMMENT *YOUR NUMBER*" leave before most people can read them
+maybe   WORDS  "COMMENT *YOUR NUMBER* I'll l" sit too near the edge for a phone app
+maybe   WORDS  "COMMENT *YOUR NUMBER* I'll l" leave before most people can read them
+maybe   WORDS  "LIKE + FOLLOW + *SHARE* Next" sit too near the edge for a phone app
+
+Checks passed. Now look at check/sheet.jpg yourself: the checks cannot see whether it is beautiful.
+sound   /home/user/yt-channels-single-location/production/videos/haunted-hotel/film.wav  (46 sounds, -17.2 LUFS)
+frame   60/1086  2.51 s each
+frame   120/1086  2.09 s each
+frame   180/1086  1.96 s each
+frame   240/1086  1.93 s each
+frame   300/1086  1.90 s each
+frame   360/1086  1.89 s each
+frame   420/1086  1.88 s each
+frame   480/1086  1.87 s each
+frame   540/1086  1.86 s each
+frame   600/1086  1.85 s each
+frame   660/1086  1.84 s each
+frame   720/1086  1.84 s each
