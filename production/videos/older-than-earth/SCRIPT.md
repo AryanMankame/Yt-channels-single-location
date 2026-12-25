@@ -1,6 +1,6 @@
 # Script: Your Body Is Older Than the Earth (final draft, 2026-12-25)
 
-About 6 to 7 minutes. The user generates ONE audio file for the whole script (audio/narration.mp3). The part titles are not spoken.
+About 6 to 7 minutes. The voice is made as 9 clips, part1 to part9. The part titles are not spoken.
 
 [1] OPENING
 
