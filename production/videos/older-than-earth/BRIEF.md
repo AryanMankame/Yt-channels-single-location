@@ -6,6 +6,8 @@ The channel's first real long-form test. Read `SCRIPT.md` here first, then this 
 **Big idea:** time runs backwards through the viewer's body. The oldest thing in you is held back until part 8.
 **Voice:** 9 clips, part1 to part9, from `SCRIPT-gemini-tts.txt`. Either the user attaches them, or, if `GEMINI_API_KEY` is set in this environment, make them with `production/tools/gemini_voice.py` (works with the real key, 2026-12-25). The user picked the voice **Sadaltager**. Send the user the audio and wait for their OK before building. Never ask him to paste the key in chat. Match their loudness, trim silence at the ends, join them in order as audio/narration.wav with about 0.6 s between parts, then take all timings from that file. For captions use `SCRIPT.md`.
 
+**Voice status (2026-12-25):** all 9 clips made with Sadaltager and joined: 7:22.6, -16.6 LUFS. In git: `audio/narration_Sadaltager.mp3` and `audio/parts.json` (start and end of each part). The WAVs are not in git; in a new session run `ffmpeg -i audio/narration_Sadaltager.mp3 -ar 48000 -ac 1 audio/narration.wav`. To redo a part: `gemini_voice.py ... --voice Sadaltager --only N`, then `python3 join_voice.py` (needs all nine WAVs). **Waiting for the user's OK on this audio.**
+
 ## The device that holds it together
 A small **time clock** at the top left, always moving backwards: TODAY > 66 MILLION YEARS AGO > 4.5 BILLION > 4.6 BILLION > BEFORE THE SUN (parts 4 to 7: no exact date, nobody knows it) > 13.8 BILLION. In part 9 it returns to TODAY.
 A faint **human outline** returns between parts and fills in: breath, skin, bones and blood, neck, then water lights the whole body.
