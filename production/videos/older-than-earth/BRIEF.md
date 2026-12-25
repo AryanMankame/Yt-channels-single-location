@@ -4,7 +4,7 @@ The channel's first real long-form test. Read `SCRIPT.md` here first, then this 
 **Title (the user's choice):** Your Body Is Older Than the Earth
 **Format:** 1920x1080, 30 fps, about 6 to 7 minutes, voice plus sound effects only (no music).
 **Big idea:** time runs backwards through the viewer's body. The oldest thing in you is held back until part 8.
-**Voice:** the user's Mike Mills recordings.
+**Voice:** the user's Mike Mills recording, one file for the whole film (audio/narration.mp3). Find the start of each part from the pauses and the script, and cut the scenes to it.
 
 ## The device that holds it together
 A small **time clock** at the top left, always moving backwards: TODAY > 66 MILLION YEARS AGO > 4.5 BILLION > 4.6 BILLION > BEFORE THE SUN (parts 4 to 7: no exact date, nobody knows it) > 13.8 BILLION. In part 9 it races forward to TODAY.
