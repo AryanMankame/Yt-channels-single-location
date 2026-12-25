@@ -126,3 +126,9 @@ The merged rulebook for Learn Things Fast. Every rule carries a source tag (see 
 - **60 seconds is a guide, not a wall:** an 80s Short held best. Cut flat stretches before cutting length.
 - **Keep the spoken CTA to about 5 seconds.**
 
+
+## Voice tone (the user asked, 2026-12-25)
+- **Every voiceover script comes with tone changes**, never one flat block. Use ElevenLabs v4 audio tags in square brackets before the line ([curious], [awed], [pause]); "…" for weight; CAPITALS for one stressed word. SSML break tags don't work in v4.
+- Change the tone when the story turns, not on every sentence. Tags are never spoken: strip them for captions.
+- Test the opening alone before spending credits on the full script.
+- The user says tone rules were agreed earlier for a finance video. Those notes aren't here: ask for them and add them.

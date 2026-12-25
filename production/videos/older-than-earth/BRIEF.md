@@ -4,6 +4,7 @@ The channel's first real long-form test. Read `SCRIPT.md` here first, then this 
 **Title (the user's choice):** Your Body Is Older Than the Earth
 **Format:** 1920x1080, 30 fps, about 6 to 7 minutes, voice plus sound effects only (no music).
 **Big idea:** time runs backwards through the viewer's body. The oldest thing in you is held back until part 8.
+**Voice text with tone tags:** `SCRIPT-tagged.txt` (same words; strip the [tags] for captions).
 **Voice:** the user's Mike Mills recording, one file for the whole film (audio/narration.mp3). Find the start of each part from the pauses and the script, and cut the scenes to it.
 
 ## The device that holds it together
