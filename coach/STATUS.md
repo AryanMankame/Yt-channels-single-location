@@ -12,6 +12,7 @@ _Last updated: 2026-12-25_
 - **Next (the user's decision, 2026-12-25):** long-form pilot first (`coach/scripts-long-body.md`), then three Shorts from it, then the series. Order in `vision.md`. **Waiting for:** the user's approval and 8 audio files for the long video. The universe-crash and night sky scripts are also ready to record.
 - **CTA test** runs on the next five Shorts: see `vision.md`.
 - **Dec 25 review done** (`channel.md`, last section): hooks decide the first gate, flat stretches after 0:08 lose people. Universe-crash script is in `coach/scripts-movie-science.md`, waiting for the user's approval and audio. Recheck quantum after 48 hours.
+- **Channel trailer** (the user on camera): draft in `coach/script-channel-trailer.md`, waiting for his edits. **Long-form title** "How Many Stars Died to Make You?" is also waiting for his yes.
 - Still valid from below: standing rules, production workflow, puzzle channel, topic-mix rule on metals.
 
 **Streak (S1):** the gold Short hit, so the next Shorts ride its angle, a series on "elements forged by dead stars": 1) Why is Earth's core still hot? (uranium) 2) What's the heaviest atom a dying star can make? (plutonium-244 on the seafloor). Still post the cosmic-ray Short (already made).
