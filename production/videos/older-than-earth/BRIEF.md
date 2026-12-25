@@ -1,0 +1,59 @@
+# Build brief: Your Body Is Older Than the Earth
+The channel's first real long-form test. Read `SCRIPT.md` here first, then this page, then `VIDEO_PRODUCTION_GUIDE.md` and `.claude/skills/director/SKILL.md`.
+
+**Title (the user's choice):** Your Body Is Older Than the Earth
+**Format:** 1920x1080, 30 fps, about 6 to 7 minutes, voice plus sound effects only (no music).
+**Big idea:** time runs backwards through the viewer's body. The oldest thing in you is held back until part 8.
+**Voice:** the user's Mike Mills recordings.
+
+## The device that holds it together
+A small **time clock** at the top left, always moving backwards: TODAY > 66 MILLION YEARS AGO > 4.5 BILLION > 4.6 BILLION > BEFORE THE SUN (parts 4 to 7: no exact date, nobody knows it) > 13.8 BILLION. In part 9 it races forward to TODAY.
+A faint **human outline** returns between parts and fills in: breath, skin, bones and blood, neck, then water lights the whole body.
+
+## Scenes
+Change the picture or the camera at least every 4 to 6 seconds. One directed scene can carry two beats with a camera move, so aim for about 40 scenes, not 60.
+
+| Part | What we see | Reuse |
+|---|---|---|
+| 1 Opening | Frame 0: a glowing human outline in front of a half-formed molten Earth. Clock starts to spin back. | earth-hot-inside s1, s2 |
+| 2 Lunch | Baby scale, plate of food, bread turning to grain, rain, soil; giant dinosaur silhouette; molten Earth gathering rocks | iron-blood s7; earth-hot-inside s2 |
+| 3 Cloud | Vast cold cloud, faint outline of a person as specks inside it; cloud flattens; the Sun lights; crumbs become Earth | iron-blood s6 |
+| 4 Breath | Lungs glow; giant star opens in layers; collapse; explosion; "about 73% of your weight" fills the outline | iron-blood s2, s3 |
+| 5 Skin | Hand; a small star swells red and sheds layers; white dwarf left behind | iron-blood s4 (start) |
+| 6 Bones and blood | Teeth and skeleton; white dwarf pulls gas from its neighbour and explodes; blood cells | iron-blood s4, s8 |
+| 7 Neck | Neck close-up; tiny speck of iodine on a spoon; two neutron stars spiral, hit, ripples spread | earth-hot-inside s4 |
+| 8 Water | Glass of water; clock races past the last star, then the first; hot glow; hydrogen centres; "13.8 billion years" | new, the hero moment of the film |
+| 9 Ending | Fast forward: Big Bang, stars, cloud, Earth, plant, plate, person. Then stillness on "ancient, on a young one". | clips from all parts |
+
+**Tested 2026-12-25:** iron-blood s2 and s4 and earth-hot-inside s4 render correctly at `size: [1920, 1080]` with no other change. The big star is cropped top and bottom, so raise the camera's `wide`.
+
+## On screen
+- Word-synced captions near the bottom, smaller than in Shorts (about 48 to 54px at 1920 wide). Labels 40px or more, because many people watch on phones.
+- "Conceptual illustration, not to scale" on the space scenes.
+- Middle (about the end of part 6): silent "Subscribe for the next one", 3 seconds.
+- **Last 15 to 20 seconds:** keep the right side calm and empty for YouTube's end screen.
+
+## Facts: never overstate these
+- It is the **atoms** that are old, not the living body. The script says "the pieces you're made of".
+- Nobody can date your oxygen, carbon, calcium or iron exactly. Only say they are older than the Sun.
+- 73% by weight from exploding massive stars, 16.5% dying low-mass stars, 9.5% Big Bang (Chandra, chandra.harvard.edu/chemistry). Oxygen about 65%, carbon 18%.
+- Iodine: neutron star crashes are ONE possible source. The 2017 crash is an example, not our source.
+- Hydrogen: the centres of the atoms formed in the first minutes, whole atoms much later.
+- Earth about 4.54 billion years, Sun about 4.6, universe about 13.8. 13.8 / 4.54 = 3.04.
+
+## How to build it
+1. The old `render.sh` and `stills.sh` have a fixed path, `/home/user/Yt-channels-single-location`. Use the real repo path. In the cloud, set `CHROME=/opt/pw-browsers/chromium`.
+2. Get exact timings from the audio first (`ffmpeg silencedetect`, -35 dB, 0.18 s). Never guess timings and fix them later.
+3. **Build part 1 only, render it, send it to the user and wait for his OK.** It sets the look for everything.
+4. Then one part at a time: stills first, fix, render, commit the source, move on. Render at most 2 scenes at once.
+5. Join the parts, lay captions on top, mix sound with `production/tools/remix.sh` (its timings must cover the full film). The voice sits at least 15 dB above the effects.
+6. Check: nothing still for more than 2 seconds, no black frames, captions match the voice, all facts above.
+7. Send the MP4 to the user straight away. Rendered videos aren't in git and are lost when the container resets.
+8. Then give the upload pack (title, description with sources and chapters, tags, 16:9 thumbnail prompt, pinned comment, end screen settings).
+
+**Thumbnail idea (the user makes it in Gemini):** a glowing human shape standing in front of a young molten Earth, text "YOU WERE HERE FIRST".
+
+**Success:** 60%+ still watching at 0:30, 30%+ average watched, a better subscriber rate than the Shorts.
+
+## Afterwards: three Shorts, each with its own hook and vertical scenes
+How old are you really? (part 8) / The star that died twice to make your blood (part 6) / What's hiding in your neck that a normal star can't make? (part 7)

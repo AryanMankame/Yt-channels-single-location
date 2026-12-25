@@ -6,10 +6,7 @@
 - **Shorts viewers don't automatically watch long videos** (YouTube Help 16559651), so the title and thumbnail must work without the Shorts.
 - **Crowding:** ESO already has "Where do elements in our body come from?" (7:49), with a similar Big Bang to stars structure. A plain "made of stardust" explainer is not enough.
 
-## Title options for the pilot (PROPOSED, the user is choosing)
-1. **How Many Stars Died to Make You?** (Max's pick)
-2. You're Made of 450 Million Dead Stars (gives the answer away; sounds more certain than the science)
-3. Most of Your Atoms Are 13.8 Billion Years Old (better as the first spin-off Short)
-
-**The answer the video must give:** about 450 million, from Fiore, Matteucci and others, "A Census of Sun's Ancestors and their Contributions to the Solar System Chemical Composition" (arXiv:2406.08036). Model estimate for our part of the Milky Way, before the Sun formed: about 424 million stars that became white dwarfs, 23 million neutron stars, 2.5 million black holes. About 93% died quietly. Always call it an estimate. Read the paper itself before the final script: the figures here came from a summary, and a few numbers in the paper disagree with each other.
-**Twist:** most of the stars died quietly, but the few giants that exploded made about 73% of your weight (Chandra).
+## Title decision (2026-12-25)
+**Chosen by the user: "Your Body Is Older Than the Earth".** He rejected "How Many Stars Died to Make You?" (not engaging, sounds like a quiz question). Lesson: he responds to a short statement about the viewer that sounds wrong but is true.
+Not used: "73% of You Has Already Exploded", "There Are Dead Stars Inside You".
+The "450 million dead stars" figure was Max's own sum from arXiv:2406.08036; the paper gives no total, so don't present it as a published number.
