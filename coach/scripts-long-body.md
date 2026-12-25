@@ -1,5 +1,7 @@
 # Long-form pilot: Where did everything in your body come from? (2026-12-25, waiting for approval and audio)
 
+**HOLD, don't record yet (2026-12-25):** the title is being rethought, and a new title changes the opening and ending. See `sources/05-long-form-success.md`.
+
 16:9, about 6 to 7 minutes, 1,020 words. The user records one audio file per numbered part. Reuse: neutron stars (gold, heaviest atom), dying star and white dwarf (iron), forming solar system (Earth, iron); re-render wide, don't crop.
 
 [1] OPENING

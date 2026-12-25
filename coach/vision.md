@@ -86,7 +86,7 @@ Fact-check every claim before scripting, then run story-loop.
 ## Roadmap (2026-12-25, the user's decision: long-form FIRST, then Shorts from it, then the series)
 The user can't commit to a fixed schedule, so this is an order, not dates.
 
-**Phase 1: long-form pilot.** "Where did everything in your body come from?" Script: `scripts-long-body.md`. Success: 40%+ average watched and a better subscriber rate than Shorts. Don't judge it by views at first.
+**Phase 1: long-form pilot.** "Where did everything in your body come from?" Script: `scripts-long-body.md`. Success: 30%+ average watched, 60%+ still watching at 0:30, and a better subscriber rate than Shorts. Don't judge it by views at first.
 
 **Phase 2: three Shorts from it.** How old are you really? / Where did the calcium in your teeth come from? / What's hiding in your neck that a normal star can't make?
 
