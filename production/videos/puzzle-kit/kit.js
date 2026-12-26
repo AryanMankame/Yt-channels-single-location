@@ -2,6 +2,8 @@
 const KIT = {
   heart: (T) => ({ 'heart.pop': [{ t: 0, v: 0 }, { t: T.like - .1, v: 0 }, { t: T.like + .5, v: 1, pull: .12, sound: 'pop' }, { t: T.cta + .3, v: 1 }, { t: T.cta + .8, v: 0, quiet: 'heart leaves' }] }),
   cues: (T) => [...[0, 1, 2, 3].map(i => ({ t: T.count + .1 + i, s: 'knock', pitch: 1.2, for: 'countdown' })), { t: T.comment + .1, s: 'hit', db: -7, for: 'comment ask' }],
+  tag: (n) => ({ t: -.6, text: `PUZZLE ${n}`, y: .058, size: 38 }), // the series label, on screen the whole time
+  hit: (D, on, box, pos) => { const H = D.THREE, m = new H.Mesh(new H.BoxGeometry(...box), new H.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); m.position.set(...pos); D.scene.add(m); D.mark(on, m); }, // invisible focus box
   tail: (T, ask, next, timer = 'WORK IT OUT') => [
     { t: T.count, out: T.comment - .1, text: timer, y: .115, size: 92 },
     { t: T.comment, out: T.like - .1, text: `COMMENT\n*${ask}*`, y: .09, size: 100 },
@@ -18,7 +20,7 @@ const KIT = {
     D.segs = Array.from({ length: 40 }, (_, i) => { const a = Math.PI / 2 - i / 40 * 6.283; const s = D.add(D.box(.03, .1, .03, .008), D.glow('#ffc24a', 1), [Math.cos(a) * .38, Math.sin(a) * .38, 0], g); s.rotation.z = a - Math.PI / 2; return s; });
     const hs = new H.Shape(); hs.moveTo(0, -.3); hs.bezierCurveTo(-.46, .02, -.36, .38, 0, .16); hs.bezierCurveTo(.36, .38, .46, .02, 0, -.3);
     D.heart = D.add(D.plate(hs, .08, .03), D.mat('#ff3b5c', { rough: .3, clearcoat: 1, glow: .35 }), [0, 0, 0], g);
-    if (wrong) { D.wrong = dig(wrong, .95); D.slash = D.add(D.box(.95, .075, .04, .02), D.glow('#ff3b4e', 1.2), [0, .02, .06], g); D.slash.rotation.z = .7; }
+    if (wrong) { D.wrong = dig(wrong, .95); D.slash = D.add(D.box(.95, .075, .04, .02), D.glow('#ff3b4e', 1.2), [0, .02, .06], g); D.slash.rotation.z = .7; D.slash.renderOrder = 6; D.slash.material.depthTest = false; D.slash.material.transparent = true; }
   },
   drawSign(D, t, m, T) {
     const c = t - T.count - .1, on = c >= 0 && c < 4, k = Math.floor(c);

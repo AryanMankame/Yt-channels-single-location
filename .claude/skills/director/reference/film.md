@@ -8,6 +8,8 @@ film({
   title: 'Name', seconds: 8, stage: '3d', size: [1080, 1920],          // 1920x1080 and 1080x1080 work too
   look:  { light: 'window', floor: '#4a3325', accent: '#ffc27a' },
   lens:  { blur: .5, bloom: .5, exposure: 1, grain: .028, vignette: .42, saturation: 1.06 },   // all optional
+         // fast: 1 smooths edges by shifting each blur moment part of a pixel instead of multisampling: same look, about 1.6 times faster in 3D. Render with --blur 5 or more.
+         // burst: [[3.1, 4, 14]] averages 14 moments per frame between 3.1 and 4 s, for things that fly so fast that they would show as rows of dots.
   moves: { 'lid.angle': [{ t: 0, v: 0 }, { t: .9, v: 0 }, { t: 2, v: 1.9, ease: 'launch', pull: .12, sound: 'creak' }] },
   follows: { tag: { of: 'lid.angle', swing: 1.8, damp: .2, gain: 1 } },
   light: { key: [{ t: 0, v: 1 }, { t: 2, v: 1.4 }], backdrop: [...], lamp: [...] },

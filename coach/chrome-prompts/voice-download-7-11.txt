@@ -1,0 +1,20 @@
+Please download 5 voice recordings for me from ElevenLabs. I am logged in.
+
+They already exist. Do NOT press Generate, that costs credits.
+
+Open each link below. It opens one recording from my history. Click its download button and save it as MP3. Then open the next one.
+
+1. "One of these nine gold coins is fake" (24 seconds)
+https://elevenlabs.io/app/speech-synthesis/text-to-speech?historyItemId=3KDSg2GjQ0LPVugXAoUU
+2. "Twenty ghosts haunt a hotel" (32 seconds)
+https://elevenlabs.io/app/speech-synthesis/text-to-speech?historyItemId=x4o3FVR3YYPScnbZvvqu
+3. "This looks too easy" (28 seconds)
+https://elevenlabs.io/app/speech-synthesis/text-to-speech?historyItemId=5tzblStvz5L0PFu0ctuB
+4. "Four friends. One dark tunnel" (28 seconds)
+https://elevenlabs.io/app/speech-synthesis/text-to-speech?historyItemId=qFn4cDALqdQTU0uAEDtn
+5. "Count the passengers" (31 seconds)
+https://elevenlabs.io/app/speech-synthesis/text-to-speech?historyItemId=J64Oe0WwpRAPoSgXzEYf
+
+If a link doesn't open the right recording, find it in the History tab. All five were made on 25 December 2026 with the voice "Mike Mills - eLearning & Training".
+
+At the end, tell me the names of the 5 downloaded files. If you see a login page or an error, stop and tell me.

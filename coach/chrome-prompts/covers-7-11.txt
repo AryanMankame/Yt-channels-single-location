@@ -1,0 +1,64 @@
+Please make 5 cover images for me in Gemini. I am logged in.
+
+1. Open https://gemini.google.com in a new tab.
+2. For each of the 5 prompts below, start a new chat, paste the prompt exactly, and wait for the image.
+3. Check the image: it must be vertical, and the big text must be spelled exactly as written. If not, ask Gemini once to fix that one thing.
+4. Download the image in full size. Then go to the next one.
+5. At the end, tell me which of the 5 are downloaded and which had a problem.
+
+Do nothing else on the page. If a login page, a CAPTCHA or a limit message appears, stop and tell me.
+
+=== IMAGE 7: fake-coin ===
+Create one vertical 9:16 cover illustration.
+
+Scene: a big shiny brass balance scale in a dark green treasure vault, with a few identical gold coins stamped with a star resting on each pan and more coins on a red velvet board in front. One coin on the board has a small glowing question mark floating above it.
+
+Text, in huge bold white letters with the key word in amber: "ONE IS FAKE"
+
+Put the text in the upper third and the main object large in the middle. Keep the bottom quarter free of anything important.
+
+Style: polished 3D animated illustration, soft rounded toy-like shapes, rich cinematic light, strong contrast, uncluttered. Fictional cartoon characters only, no real people, no logos, no brand names, no watermark. Spell the text exactly as given and add no other text.
+
+=== IMAGE 8: haunted-hotel ===
+Create one vertical 9:16 cover illustration.
+
+Scene: a cute, spooky purple hotel at night under a big moon, with rows of windows whose teal shutters are all closed, and a pink neon sign that says HOTEL. In front floats a large friendly white cartoon ghost holding a small glowing bedside lamp and looking confused.
+
+Text, in huge bold white letters with the key word in amber: "HOW MANY STAY ON?"
+
+Put the text in the upper third and the main object large in the middle. Keep the bottom quarter free of anything important.
+
+Style: polished 3D animated illustration, soft rounded toy-like shapes, rich cinematic light, strong contrast, uncluttered. Fictional cartoon characters only, no real people, no logos, no brand names, no watermark. Spell the text exactly as given and add no other text.
+
+=== IMAGE 9: chocolate-cube ===
+Create one vertical 9:16 cover illustration.
+
+Scene: a large glossy chocolate-covered cube on a pink cake stand, marked with thin cut lines into a neat grid of small cubes, against a dark raspberry curtain. Next to it stands one small, clean, pinkish white marshmallow cube with tiny legs and a cheeky smile. A big white number 8 with a red line through it floats beside the cube.
+
+Text, in huge bold white letters with the key word in amber: "IT'S NOT 8"
+
+Put the text in the upper third and the main object large in the middle. Keep the bottom quarter free of anything important.
+
+Style: polished 3D animated illustration, soft rounded toy-like shapes, rich cinematic light, strong contrast, uncluttered. Fictional cartoon characters only, no real people, no logos, no brand names, no watermark. Spell the text exactly as given and add no other text.
+
+=== IMAGE 10: dark-tunnel ===
+Create one vertical 9:16 cover illustration.
+
+Scene: a stone tunnel entrance at night, very dark inside, with a few pairs of cute glowing eyes looking out. In front stand four cheerful cartoon friends in red, blue, purple and green clothes around one bright flaming torch, looking nervously into the dark.
+
+Text, in huge bold white letters with the key word in amber: "CAN YOU BEAT 20 MINUTES?"
+
+Put the text in the upper third and the main object large in the middle. Keep the bottom quarter free of anything important.
+
+Style: polished 3D animated illustration, soft rounded toy-like shapes, rich cinematic light, strong contrast, uncluttered. Fictional cartoon characters only, no real people, no logos, no brand names, no watermark. Spell the text exactly as given and add no other text.
+
+=== IMAGE 11: lost-count ===
+Create one vertical 9:16 cover illustration.
+
+Scene: a bright yellow toy bus on a sunny little street in front of a pink bakery, with cute wooden peg people hopping on through the open door and more waving from the windows. One passenger looks straight at the viewer with a puzzled face.
+
+Text, in huge bold white letters with the key word in amber: "DON'T LOSE COUNT"
+
+Put the text in the upper third and the main object large in the middle. Keep the bottom quarter free of anything important.
+
+Style: polished 3D animated illustration, soft rounded toy-like shapes, rich cinematic light, strong contrast, uncluttered. Fictional cartoon characters only, no real people, no logos, no brand names, no watermark. Spell the text exactly as given and add no other text.

@@ -177,7 +177,7 @@ Three people. Three statements. Two of them are lies.
 The gold has vanished from the museum, and one of these three took it:
 • Ava says: "It was Ben."
 • Ben says: "It wasn't me."
-• Cleo says: "It wasn't me either."
+• Cleo says: "It wasn't me."
 
 Exactly one of them is telling the truth. The other two are lying. Can you name the one who took it?
 
@@ -206,7 +206,7 @@ who stole the gold, who is lying riddle, truth and lies puzzle, detective riddle
 
 ### Pinned comment
 ```text
-Name your suspect 👇 and tell me how you worked it out. I'm liking every correct answer.
+Name your suspect 👇 One clue: Cleo is only talking about herself, not about Ben. I'm liking every correct answer.
 
 Next puzzle: one baker, one oven, three orders, and the clock is running. 🔥
 ```
@@ -217,7 +217,7 @@ The gold is gone. Two of these three are lying. 🕵️
 
 Ava: "It was Ben."
 Ben: "It wasn't me."
-Cleo: "It wasn't me either."
+Cleo: "It wasn't me."
 
 Only ONE is telling the truth. So who took it?
 

@@ -1,0 +1,170 @@
+Please fill in and schedule 5 YouTube Shorts for me in YouTube Studio. I am logged in.
+
+BEFORE YOU START
+1. Open https://studio.youtube.com. The channel name must be "Sharpen Your Mind". If it is any other channel, stop and tell me. Never switch accounts or type a password.
+2. I have already dropped the 5 video files into Studio, so they are waiting as drafts under Content, Shorts. Their names are: fake-coin, haunted-hotel, chocolate-cube, dark-tunnel, lost-count. If a draft is missing, tell me which one.
+3. I attached 5 cover images to this chat. Match each one to its video by what it shows. If one is missing, skip the cover and tell me at the end.
+
+FOR EACH DRAFT, IN THIS ORDER
+1. Open the draft. Delete what is in the title field and paste the TITLE. Paste the DESCRIPTION. Copy my texts exactly, change nothing.
+2. Thumbnail: upload the matching cover image.
+3. Playlist: "Sharpen Your Mind Puzzles". Create it as public if it doesn't exist.
+4. Audience: "No, it's not made for kids".
+5. Show more: Altered content "No". Paste the TAGS. Category "Education". Comments on.
+6. Go on to Checks and wait. If there is a warning, stop and tell me.
+7. Visibility: Schedule, 8:30 PM India time. Puzzle 7 on [FIRST DATE], then one video each following day.
+
+ASK ME ONCE
+Fill in the first video completely and stop before the last Schedule click. Show me the title, the cover, the audience setting, the date and the time. When I say OK, schedule it and do the other four the same way without asking again.
+
+NEVER: publish now, delete anything, edit older videos, or write comments. If the same step fails three times, stop and tell me.
+
+AT THE END: give me a table with video, link, date, time, and whether the cover is set.
+
+=== PUZZLE 7: draft "fake-coin" ===
+TITLE:
+9 Gold Coins, 1 Fake: How Many Weighings to Find It?
+
+DESCRIPTION:
+Nine gold coins. One is a fake. How many weighings do you need to find it, every single time?
+You only have an old balance scale, and it can't show numbers.
+
+The rules: all nine coins look the same. The fake is a tiny bit lighter than the real ones. A balance scale has two pans, and it only tells you which side is heavier, or that both sides are equal. You can put as many coins as you like on each side. Each time you use the scale counts as one weighing.
+
+You need the fewest weighings that always work, even when you are unlucky. Finding the fake by a lucky first guess doesn't count.
+
+This is a classic logic puzzle, and versions of it turn up in maths competitions and job interviews. Most people start by comparing one coin with another. It works, but it is slow.
+
+Questions to think about:
+• What does the scale tell you when it stays level?
+• What do you learn about the coins you leave on the table?
+• How many coins can one weighing rule out at best?
+
+Comment your answer before you read anyone else's. I like every correct one.
+
+Follow Sharpen Your Mind for a new 30-second puzzle, and share this with the friend who still owes you money.
+
+Part 7 of 'Sharpen Your Mind Puzzles' · Playlist: Sharpen Your Mind Puzzles
+
+#puzzle #brainteaser #logicpuzzle #riddle #shorts
+
+TAGS:
+fake coin puzzle, 9 coins puzzle, counterfeit coin problem, balance scale puzzle, coin weighing puzzle, lighter coin riddle, logic puzzle, brain teaser, math puzzle, maths puzzle, interview puzzle, riddle, hard riddle, can you solve this, 30 second puzzle, puzzle shorts, brain teasers with comments, iq puzzle, mind game, sharpen your mind
+
+=== PUZZLE 8: draft "haunted-hotel" ===
+TITLE:
+20 Ghosts Flip 20 Light Switches. How Many Stay On?
+
+DESCRIPTION:
+Twenty ghosts, a hotel with twenty rooms, and one light switch in every room. How many lights are still on at the end?
+You can try to track all twenty rooms in your head. Or you can find the pattern.
+
+The rules: every light starts off. The first ghost flips the switch in every room, so all the lights come on. The second ghost flips rooms 2, 4, 6 and so on. The third flips rooms 3, 6, 9 and so on. Each new ghost does the same with its own number, until ghost 20 flips only room 20. Flipping a switch turns an off light on, and an on light off.
+
+This is a spooky version of a famous maths puzzle about a long corridor of lockers. It looks like a memory test, but it is really about one simple question that you ask for each room.
+
+Questions to think about:
+• Which ghosts visit room 6? Which visit room 7?
+• What has to be true about the number of visits for a light to stay on?
+• Can you work it out without drawing every ghost?
+
+Comment your answer before you read anyone else's. I like every correct one.
+
+Follow Sharpen Your Mind for a new 30-second puzzle, and share this with someone who sleeps with the light on.
+
+Part 8 of 'Sharpen Your Mind Puzzles' · Playlist: Sharpen Your Mind Puzzles
+
+#puzzle #brainteaser #mathpuzzle #riddle #shorts
+
+TAGS:
+light switch puzzle, locker problem, 20 ghosts puzzle, haunted hotel riddle, light bulb puzzle, how many lights are on, number pattern puzzle, math puzzle, maths puzzle, logic puzzle, brain teaser, riddle, interview puzzle, can you solve this, 30 second puzzle, puzzle shorts, brain teasers with comments, iq puzzle, mind game, sharpen your mind
+
+=== PUZZLE 9: draft "chocolate-cube" ===
+TITLE:
+How Many Pieces Have No Chocolate? (It's Not 8)
+
+DESCRIPTION:
+A big marshmallow cube is covered in chocolate and cut into 64 pieces. How many pieces have no chocolate at all?
+The obvious answer is 8. It isn't 8.
+
+The rules: chocolate covers the top of the cube and all four sides. The bottom stays completely clean. Then the cube is cut into 64 equal small cubes, four by four by four. You want the pieces that did not get any chocolate on any side.
+
+Most people remember a similar puzzle about a painted cube, and answer from memory. One small detail makes this one different, and the video tells you what it is.
+
+It is a good workout for spatial thinking, which means turning and slicing shapes in your mind. Designers, surgeons and builders use the same skill, and like any skill it gets better with practice.
+
+Questions to think about:
+• Which pieces are hidden from the top and from every side?
+• What changes for a piece that sits on the plate?
+• Can you picture the cube one layer at a time?
+
+Comment your answer before you read anyone else's. I like every correct one.
+
+Follow Sharpen Your Mind for a new 30-second puzzle, and share this with someone who'd steal the middle piece.
+
+Part 9 of 'Sharpen Your Mind Puzzles' · Playlist: Sharpen Your Mind Puzzles
+
+#puzzle #brainteaser #mathpuzzle #riddle #shorts
+
+TAGS:
+painted cube puzzle, chocolate cube puzzle, marshmallow puzzle, cube cut into 64, spatial reasoning puzzle, visual puzzle, 3d puzzle, math puzzle, maths puzzle, logic puzzle, brain teaser, riddle, aptitude test cube, can you solve this, 30 second puzzle, puzzle shorts, brain teasers with comments, iq puzzle, mind game, sharpen your mind
+
+=== PUZZLE 10: draft "dark-tunnel" ===
+TITLE:
+4 Friends, 1 Torch: How Fast Can They Escape the Tunnel?
+
+DESCRIPTION:
+Four friends have to get through a dark tunnel with only one torch. How fast can all four make it?
+The obvious answer is 20 minutes. You can beat it.
+
+The rules: at most two people can walk through at the same time, and nobody walks without the torch. That means someone has to bring the torch back for the others. Ava needs 1 minute to walk through, Ben needs 2, Cleo needs 7 and Dan needs 9. When two people walk together, they move at the slower one's speed.
+
+There is no trick in the wording. Nobody is carried, the torch can't be thrown, and nobody waits halfway.
+
+This is a fresh version of a well known river and bridge puzzle that has been used in job interviews. Most people find a sensible plan right away and stop there. The fun starts when you ask whether that plan is really the best one.
+
+Questions to think about:
+• Who should bring the torch back?
+• Which walks cost the most time?
+• Is there a way to make an expensive walk count for more?
+
+Comment your answer before you read anyone else's. I like every correct one.
+
+Follow Sharpen Your Mind for a new 30-second puzzle, and share this with your slowest friend.
+
+Part 10 of 'Sharpen Your Mind Puzzles' · Playlist: Sharpen Your Mind Puzzles
+
+#puzzle #brainteaser #logicpuzzle #riddle #shorts
+
+TAGS:
+bridge and torch problem, tunnel puzzle, four friends one torch, crossing puzzle, bridge crossing riddle, logic puzzle, brain teaser, interview puzzle, math puzzle, maths puzzle, riddle, hard riddle, optimization puzzle, can you solve this, 30 second puzzle, puzzle shorts, brain teasers with comments, iq puzzle, mind game, sharpen your mind
+
+=== PUZZLE 11: draft "lost-count" ===
+TITLE:
+Can You Count the Passengers Without Losing Track?
+
+DESCRIPTION:
+An empty bus leaves the station. Count the passengers, and don't lose track.
+It sounds like the easiest puzzle on this channel. Watch until the question before you decide.
+
+The rules: the bus starts empty. At each place some people get on and some get off, and the video tells you exactly how many. You only need simple adding and taking away. There is no hidden passenger and no trick with the driver.
+
+This one is a workout for attention. When we get a job to do, our mind puts almost everything else in the background, even things that happen right in front of us. Psychologists call this selective attention, and you can feel it happen in about 20 seconds.
+
+Try it honestly the first time: no pausing, no rewinding and no notes. Then watch it once more and see how much you missed.
+
+Questions to think about:
+• What did you focus on, and why?
+• What else did the video tell you?
+• Would a friend do better than you?
+
+Comment your answer before you read anyone else's, and be honest about the first try. I like every correct one.
+
+Follow Sharpen Your Mind for a new 30-second puzzle, and share this with someone who always misses their stop.
+
+Part 11 of 'Sharpen Your Mind Puzzles' · Playlist: Sharpen Your Mind Puzzles
+
+#puzzle #brainteaser #memorytest #riddle #shorts
+
+TAGS:
+bus passenger riddle, bus puzzle, attention test, focus test, memory test, count the passengers, selective attention, trick question, brain teaser, riddle, brain test, concentration test, logic puzzle, can you solve this, 30 second puzzle, puzzle shorts, brain teasers with comments, iq puzzle, mind game, sharpen your mind

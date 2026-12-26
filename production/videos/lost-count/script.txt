@@ -1,0 +1,11 @@
+Count the passengers. Don't lose track.
+An empty bus leaves the station.
+At the bakery, five get on.
+At the market, two get off, and four get on.
+At the school, the doors open, but nobody moves.
+At the park, three get off, and one gets on.
+At the beach, four get off.
+Got your number? Forget it.
+How many stops did the bus make, after the station?
+Comment your answer. I'll like every correct one.
+Like, follow, and share this with someone who always misses their stop.
