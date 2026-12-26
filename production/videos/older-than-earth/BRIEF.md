@@ -79,3 +79,8 @@ Change the picture or the camera at least every 4 to 6 seconds. One directed sce
 
 ## Afterwards: three Shorts, each with its own hook and vertical scenes
 How old are you really? (part 8) / The star that died twice to make your blood (part 6) / What's hiding in your neck that a normal star can't make? (part 7)
+
+## Revision 2 (the user, 2026-12-26)
+New opening, replaces part 1 (about 22 s): "Breathe out. / Something just left your body that's older than the Earth. / And there's a lot more of it still inside you. / You'd think it came from the Earth, like everything you eat. But the Earth wasn't even here yet. / So what's the oldest thing inside you? / To find it, we have to run time backwards, past stars that had to die to make you."
+Picture: a face breathing out, gold specks leave the mouth, follow one speck back in time while the Earth disappears behind it.
+Music map (parts): 1 tension · 2 calm · 3 tension · 4 calm, then tension up to the explosion · 5 calm · 6 tension, stop dead before "twice" · 7 tension to the crash, calm after · 8 silence at "no stars at all", then awe · 9 warm. At least 15 dB under the voice, dip while it speaks, short silences before big moments.
