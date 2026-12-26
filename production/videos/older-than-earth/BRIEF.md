@@ -16,7 +16,8 @@ The user called the detailed 3D build overkill and chose the **gold / heaviest-a
 - `pace.py` makes the calm voice track: 0.93 speed, 0.8 s between sentences, 1.35 s between paragraphs, 1.7 s between parts (`audio/paced.wav`, rebuilt when missing; `audio/paced.json` = word times). Whole film: 7:35. Shots and sounds take their times from the words with `at('phrase', n)`.
 - `audio/parts.json` and `audio/words.json` are redone for Rasalgethi. "And" at 8.73 was corrected by hand (the tool said 8.38), so check the first word after each pause.
 - A new part needs only a new `partN.js`. Don't reuse the old scene times (`scenes.json`, `captions.txt`, `overlay.html`, `src/1*.js`, `src/2*.js`): they belong to the old voice and look.
-- One part at a time: send it, wait for the user's OK, then the next.
+- All 9 parts are built (2026-12-26). `props.js` = shared objects (body dots, Earth, stars, bursts, animals from `models/`, CC0). `bash flat/test.sh 4 "1,3.5"` = quick test sheet. `bash flat/join.sh` joins the 9 parts.
+- Lessons: coloured dots turn white when blue ones or the blue shell sit behind them, so dim the rest to almost black; keep effects out of words (15 dB or more under the voice, `voice_gap.py`); part 9 has a 6 s quiet tail with an empty right side for the end screen.
 
 ## The kit (built with part 1, reuse it for every part)
 - `src/common.js`: glowing glass body (`HUMAN`), bones, blood vessels and heart, the body in pieces, real Earth that can melt (`PLANET`), rocks (`RUBBLE`), sky, specks, flares. **Blue = you, orange = the young hot Earth, white-gold = the oldest thing** (never named before part 8).

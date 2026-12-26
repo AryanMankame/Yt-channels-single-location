@@ -17,7 +17,7 @@ K.part({
       veil.forEach((m, i) => { const u = clamp((t - BREATHE - i * 1.7) / 5.5); m.visible = u > 0 && u < 1; m.position.set(0, -.35, -.5); m.scale.setScalar(5 + 8 * u); m.material.opacity = .7 * Math.sin(u * 3.1416); }); if (c2 > 0) { P.earth.visible = false; s3.set(lerp(9, 4.3, c2), -.35, 1.5, '#ff9a4a', 1, 1); } cam(0, .1, lerp(9.4, lerp(9.8, 7.4, seg(t, LEFT, DWARF + 1)), seg(t, LOT, SWELL)), 0, -.3, 0);
       return () => { chip('A smaller star', 1450, 480, win(t, SMALL, SWELL - .1, .5), { accent: C.gold, at: toScreen(V(.7, -.1, .3)) }); chip('Carbon drifts away', 1560, 860, win(t, DRIFT + .2, LEFT - .1, .5), { accent: '#cfd8e6' }); chip('White dwarf', 1380, 480, win(t, DWARF + .5, ISNT - .3, .5), { accent: C.white, at: toScreen(V(.16, -.3, .1)), size: 44 }); }; } },
   ],
-  cues: [{ t: LOOK + 1.6, s: 'air', db: -17, len: 1.2 }, { t: CARB + .8, s: 'chime', db: -14 }, { t: REDD + .9, s: 'rumble', db: -18, len: 2 }, { t: BREATHE + 4.4, s: 'air', db: -9, len: 2.4 }, { t: LEFT + 2.6, s: 'power-down', db: -16 }, { t: ISNT + 1.1, s: 'riser', db: -13, len: 1 }],
+  cues: [{ t: LOOK + 1.6, s: 'air', db: -17, len: 1.2 }, { t: CARB + .8, s: 'chime', db: -14 }, { t: REDD + .9, s: 'rumble', db: -18, len: 2 }, { t: BREATHE + 4.4, s: 'air', db: -9, len: 2.4 }, { t: LEFT + 2.6, s: 'power-down', db: -20 }, { t: ISNT + 1.1, s: 'riser', db: -13, len: 1 }],
 });
 function handAt() { you.updateMatrixWorld(true); return V(.262, .84, .03).applyMatrix4(you.matrixWorld); }
 

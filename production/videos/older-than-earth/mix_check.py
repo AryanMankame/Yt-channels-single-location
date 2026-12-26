@@ -7,6 +7,8 @@ pcm = lambda f, ss: subprocess.run(['ffmpeg', '-loglevel', 'error', '-ss', str(s
 mix, clean = pcm(film, 0), pcm(P + '/audio/narration.wav', start)
 D = Decoder(samprate=16000, bestpath=False, loglevel='FATAL', beam=1e-80, wbeam=1e-60, pbeam=1e-80)
 key = lambda w: re.sub(r"[^a-z0-9'-]", '', w.lower().replace('’', "'")).strip("'"); say = [key(w['w']) for w in W]
+if '2017' in say: D.add_word('2017', 'T W EH N IY S EH V AH N T IY N')
+if 'sixty-six' in say: D.add_word('sixty-six', 'S IH K S T IY S IH K S')
 D.set_align_text(' '.join(say)); D.start_utt(); D.process_raw(mix, full_utt=True); D.end_utt()
 seg = [(x.word, start + x.start_frame / 100) for x in D.seg() if not re.match(r'[<\[(]', x.word)]
 off = [(abs(s[1] - w['a']), w['w'], w['a'], round(s[1], 2)) for s, w in zip(seg, W)]; print('words found in the mix:', len(seg), 'of', len(W)); off.sort(reverse=True); print('biggest time differences (s):', [(w, a, b) for _, w, a, b in off[:5]]); print('within 0.1 s:', sum(o[0] <= .1 for o in off), 'of', len(off))
