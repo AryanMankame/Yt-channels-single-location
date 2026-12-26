@@ -5,7 +5,7 @@ from pocketsphinx import Decoder, get_model_path
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 parts = json.load(open('audio/parts.json')); s = open('SCRIPT.md', encoding='utf-8').read()
 text = {int(n): t.strip() for n, t in re.findall(r'\n\[(\d+)\][^\n]*\n(.*?)(?=\n\[\d+\]|\s*\Z)', s, re.S)}
-if not os.path.exists('audio/narration.wav'): subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', 'audio/narration_Sadaltager.mp3', '-ar', '48000', '-ac', '1', 'audio/narration.wav'], check=True)
+if not os.path.exists('audio/narration.wav'): subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', 'audio/narration.mp3', '-ar', '48000', '-ac', '1', 'audio/narration.wav'], check=True)
 SAY = {'dna': 'd n a', '2017': 'twenty seventeen'}
 EXTRA = {'thyroid': 'TH AY R OY D', 'iodine': 'AY AH D AY N', 'neutron': 'N UW T R AA N', 'centres': 'S EH N T ER Z', "you'll": 'Y UW L', 'kilos': 'K IY L OW Z'}
 D = Decoder(samprate=16000, bestpath=False, loglevel='FATAL', beam=1e-80, wbeam=1e-60, pbeam=1e-80)

@@ -8,6 +8,14 @@ The channel's first real long-form test. Read `SCRIPT.md` here first, then this 
 
 **Replaced on 2026-12-26 by Rasalgethi (line above); `parts.json`, `words.json` and the current scene times still belong to the OLD voice, so realign before building.** Old status (2026-12-25): the user approved the Sadaltager voiceover **for now** ("I may later change but keep this for now"). It is one file, 7:22.6, -16.6 LUFS: `audio/narration_Sadaltager.mp3`, with `audio/parts.json` (start and end of each part) and `audio/words.json` (start and end of every word). `assemble.sh` makes the WAV it needs. If the voice changes: `gemini_voice.py ... --only N`, `join_voice.py`, then `align_words.py`; captions follow by themselves, but scene times in `scenes.json` and inside the scenes must be moved to the new word times.
 
+## CURRENT BUILD (2026-12-26, the user's decision; replaces the 3D "director" build below)
+The user called the detailed 3D build overkill and chose the **gold / heaviest-atom Shorts look** in 16:9, with the final Rasalgethi voice (he listened to all of it and said OK). Everything is in `flat/`:
+- `kit.js` = the shared look (captions at the top with a blue box on key words, pill labels, element cards, red crosses, body, bones, blood). `partN.js` = the shots, label texts and sound cues of one part. All times are seconds inside the part.
+- Test frames: from `production/`, `node tools/render.js videos/older-than-earth/flat --w 1920 --h 1080 --part 1 --stills 1.9,4.2` (about a second each). Whole part with sound: `bash flat/make.sh 1` (about 80 seconds) gives `flat/out/part1.mp4`. Only the sound: `SOUND=1 bash flat/make.sh 1`.
+- `audio/parts.json` and `audio/words.json` are redone for Rasalgethi. "And" at 8.73 was corrected by hand (the tool said 8.38), so check the first word after each pause.
+- A new part needs only a new `partN.js`. Don't reuse the old scene times (`scenes.json`, `captions.txt`, `overlay.html`, `src/1*.js`, `src/2*.js`): they belong to the old voice and look.
+- One part at a time: send it, wait for the user's OK, then the next.
+
 ## The kit (built with part 1, reuse it for every part)
 - `src/common.js`: glowing glass body (`HUMAN`), bones, blood vessels and heart, the body in pieces, real Earth that can melt (`PLANET`), rocks (`RUBBLE`), sky, specks, flares. **Blue = you, orange = the young hot Earth, white-gold = the oldest thing** (never named before part 8).
 - `scenes.json` lists the scenes of each part and when they start. `captions.txt` holds the caption lines, typed by hand, checked against the voice.

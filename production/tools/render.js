@@ -1,6 +1,7 @@
 // Frame-exact renderer: node tools/render.js videos/<slug> [--fps 30] [--from 0 --to <sec>] [--stills 0,3,6]
 // Serves production/ over HTTP, opens index.html?render=1 in headless Chromium, calls seek(i/fps)
 // for every frame, and pipes PNG screenshots to ffmpeg -> <slug>/out/video.mp4 (1080x1920, H.264).
+// Long 16:9 film: --w 1920 --h 1080 --part 1
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 
@@ -19,10 +20,10 @@ const server = http.createServer((req, res) => {
   await new Promise(r => server.listen(0, r));
   const port = server.address().port, outDir = path.join(ROOT, dir, 'out'); fs.mkdirSync(outDir, { recursive: true });
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: +(opt('w') || 1080), height: +(opt('h') || 1920) }, deviceScaleFactor: 1 });
   page.on('console', m => m.type() === 'error' && console.error('[page]', m.text()));
   page.on('pageerror', e => console.error('[page error]', e.message));
-  await page.goto(`http://127.0.0.1:${port}/${dir}/index.html?render=1`);
+  await page.goto(`http://127.0.0.1:${port}/${dir}/index.html?render=1${opt('part') ? '&part=' + opt('part') : ''}`);
   await page.waitForFunction('window.READY === true', null, { timeout: 60000 });
   const stage = await page.$('#stage');
   const fps = +(opt('fps') || await page.evaluate('window.FPS')), dur = await page.evaluate('window.DURATION');

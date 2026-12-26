@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Your Body Is Older Than the Earth</title>
+<style>html,body{margin:0;background:#000}#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#000}#stage canvas{position:absolute;left:0;top:0;width:1920px;height:1080px}</style>
+<script type="importmap">{"imports":{"three":"../../../node_modules/three/build/three.module.js","three/addons/":"../../../node_modules/three/examples/jsm/"}}</script>
+<script src="../src/human.js"></script></head>
+<body><div id="stage"><canvas id="gl" width="1920" height="1080"></canvas><canvas id="ui" width="1920" height="1080"></canvas></div>
+<script type="module">
+// index.html?part=1 : each part is one file (part1.js) with its shots; kit.js is the shared look
+const n = +(new URLSearchParams(location.search).get('part') || 1);
+const kit = await import('./kit.js'); await kit.init(n); await import(`./part${n}.js`);
+kit.start();
+</script></body></html>
