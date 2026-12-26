@@ -1,0 +1,57 @@
+{
+  "name": "project-70",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:db": "bash tests/db/run.sh",
+    "e2e": "playwright test --trace off",
+    "check": "npm run typecheck && npm run lint && npm run test",
+    "hosted:build": "vite build --config hosted/vite.config.ts",
+    "library:docs": "node --experimental-strip-types --no-warnings scripts/library-docs.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "@fontsource-variable/instrument-sans": "6.0.0",
+    "@fontsource-variable/newsreader": "6.0.0",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@supabase/supabase-js": "2.121.0",
+    "idb": "8.0.4",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "three": "0.188.0",
+    "zod": "4.6.7",
+    "zustand": "5.1.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/postcss": "4.3.5",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.188.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "fake-indexeddb": "6.2.9",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

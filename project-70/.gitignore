@@ -1,0 +1,15 @@
+node_modules/
+.next/
+hosted/dist/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+coverage/
+
+# Secrets and personal data never enter git. This repository may be public.
+.env*
+!.env.example
+private/
+*.private.md
+*.private.json
