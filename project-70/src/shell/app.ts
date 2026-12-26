@@ -5,7 +5,8 @@ import { makeBackup } from "@/data/backup";
 import { openStore } from "@/data/local";
 import { Sync, type SyncState } from "@/data/sync";
 import { record, type Store, type StoredRecord } from "@/data/types";
-import { advance, begin, type Ctx, type Effect, type EntryKey, type Event, lights, type Profile, RESUME_FOR, type Session, type SetDown } from "@/engine";
+import { advance, begin, type Ctx, type Effect, type EntryKey, type Event, lights, mend, type Profile, RESUME_FOR, type Session, type SetDown } from "@/engine";
+import { newId } from "@/lib/id";
 import { useWorld } from "@/world/state";
 import type { Dictation, Host, Who } from "./host";
 
@@ -106,7 +107,7 @@ export const hourOf = (t: number) => {
 export function contextNow(): Ctx {
   const { history, profile, coach } = useApp.getState();
   const now = Date.now();
-  return { now, hour: hourOf(now), history, profile, coach: coach && navigator.onLine !== false, newId: () => crypto.randomUUID() };
+  return { now, hour: hourOf(now), history, profile, coach: coach && navigator.onLine !== false, newId };
 }
 
 export const useApp = create<AppState>((set, get) => {
@@ -124,10 +125,10 @@ export const useApp = create<AppState>((set, get) => {
     if (r.deleted || r.kind !== "session" || r.body?.status !== "open") sync?.nudge();
   };
 
-  const adopt = (session: Session, effects: Effect[]) => {
+  const adopt = (session: Session, effects: Effect[], aside = false) => {
     keep(record("session", session));
     set({ unsent: keepUnsent(null) });
-    if (session.status === "open") set({ open: session, aside: false });
+    if (session.status === "open") set({ open: session, aside });
     else {
       const history = [...get().history.filter((s) => s.id !== session.id), session];
       set({ open: null, aside: false, history, lit: lights([session]).length ? session.id : null });
@@ -136,7 +137,7 @@ export const useApp = create<AppState>((set, get) => {
       if (e.type === "ask_coach") void ask(session);
       else {
         const now = Date.now();
-        const item: SetDown = { id: crypto.randomUUID(), text: e.text, createdAt: now, returnsAt: e.returnsAt, status: "held", sessionId: session.id, updatedAt: now };
+        const item: SetDown = { id: newId(), text: e.text, createdAt: now, returnsAt: e.returnsAt, status: "held", sessionId: session.id, updatedAt: now };
         keep(record("set_down", item));
         set({ setDowns: [...get().setDowns, item] });
         useWorld.getState().show({ setDownAt: performance.now() });
@@ -167,13 +168,14 @@ export const useApp = create<AppState>((set, get) => {
     const now = Date.now();
     // What is on screen right now is always newer than what is on disk.
     let { open } = get();
+    let waiting: Session | null = null;
     const history: Session[] = [];
     const left: Session[] = [];
     // Newest first, so the most recent unfinished one is the one offered back.
     for (const s of sessions.flatMap((r) => (r.body ? [r.body] : [])).sort((a, b) => b.startedAt - a.startedAt)) {
       if (s.status !== "open") history.unshift(s);
       else if (s.id === open?.id) continue;
-      else if (!open && now - s.updatedAt < RESUME_FOR) open = s;
+      else if (!open && !waiting && now - s.updatedAt < RESUME_FOR) waiting = s;
       else {
         // Left behind. It ends quietly, with nothing held against anyone.
         const { session } = advance(s, { type: "leave" }, { ...contextNow(), now: s.updatedAt + 1 });
@@ -181,6 +183,7 @@ export const useApp = create<AppState>((set, get) => {
         left.push(session);
       }
     }
+    if (waiting) open = mend(waiting, { ...contextNow(), history });
     set({ history, open, setDowns: setDowns.flatMap((r) => (r.body ? [r.body] : [])), profile: profiles[0]?.body ?? get().profile });
     for (const session of left) keep(record("session", session));
   };
@@ -270,7 +273,8 @@ export const useApp = create<AppState>((set, get) => {
       const { session, effects } = advance(open, event, contextNow());
       if (session === open) return;
       if (event.type !== "coach") asking?.abort();
-      adopt(session, effects);
+      // An answer from the coach must not pull someone back who has just left.
+      adopt(session, effects, event.type === "coach" && get().aside);
     },
 
     putAside: () => set({ aside: true }),

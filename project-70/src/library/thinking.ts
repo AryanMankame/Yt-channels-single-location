@@ -134,13 +134,13 @@ export const THINKING = [
         kind: "choose",
         say: "If you choose wrong, can you undo it within a week?",
         choices: [
-          { key: "yes", label: "Yes", to: "pick" },
-          { key: "mostly", label: "Mostly", to: "pick" },
+          { key: "yes", label: "Yes", to: "take" },
+          { key: "mostly", label: "Mostly", to: "take" },
           { key: "no", label: "No", to: "today" },
         ],
         unsure: { label: "Not sure", to: "today" },
       },
-      pick: { kind: "do", say: "Then it doesn't need this much of you. Take the one you can start first.", done: "Taken", smaller: "coin" },
+      take: { kind: "do", say: "Then it doesn't need this much of you. Take the one you can start first.", done: "Taken", smaller: "coin" },
       start: { kind: "do", say: "Do the first minute of it now, before it opens up again.", done: "Started", to: "end" },
       today: {
         kind: "choose",

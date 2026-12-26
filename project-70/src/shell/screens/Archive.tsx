@@ -7,7 +7,7 @@ import { until, when } from "../ui/dates";
 import { counted, Marks, MarksKey } from "../ui/Marks";
 import { Page, Part } from "../ui/Page";
 
-export const labelOf = (s: Session) => [...WAYS_IN, JUST_HELP].find((w) => w.key === s.entry)!.label;
+export const labelOf = (s: Session) => [...WAYS_IN, JUST_HELP].find((w) => w.key === s.entry)?.label ?? "Something else";
 
 /** Records, in three kinds: what helped, what was set down, and every time. */
 export function Archive({ onLook }: { onLook: (id: string) => void }) {

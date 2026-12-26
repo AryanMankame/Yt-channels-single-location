@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DOMAINS, type Help, NEVER, type Script, STATES, type Step } from "@/engine";
+import { advance, begin, DOMAINS, type Event, type Help, NEVER, type Script, STATES, type Step } from "@/engine";
 import { rank } from "@/engine/pick";
 import { next } from "@/engine/machine";
 import { normalise } from "@/engine/beliefs";
@@ -59,6 +59,29 @@ describe("script graph", () => {
       walk(s.first);
       expect(Object.keys(s.steps).filter((k) => !seen.has(k)), s.key).toEqual([]);
     }
+  });
+
+  it("shows every step to a person who answers that way, through the engine itself", () => {
+    const seen = new Set<string>();
+    for (const s of all) {
+      const waiting = [begin("just_help", ctx(), `run:${s.key}`).session];
+      while (waiting.length) {
+        const session = waiting.pop()!;
+        const { view } = session;
+        if (view.kind !== "step" || view.script !== s.key || seen.has(`${view.script}/${view.step}`)) continue;
+        seen.add(`${view.script}/${view.step}`);
+        const step = s.steps[view.step]!;
+        const answers: Event[] =
+          step.kind === "choose"
+            ? [...step.choices.map((c) => c.key), ...(step.unsure ? ["unsure"] : [])].map((key) => ({ type: "choose", key }))
+            : step.kind === "write"
+              ? [{ type: "done", text: "The report" }, { type: "skip" }]
+              : [{ type: "done" }, { type: "cant" }];
+        for (const a of answers) waiting.push(advance(session, a, ctx()).session);
+      }
+    }
+    const missed = all.flatMap((s) => Object.keys(s.steps).map((k) => `${s.key}/${k}`)).filter((id) => !seen.has(id));
+    expect(missed).toEqual([]);
   });
 
   it("never goes round in circles, inside a script or between scripts", () => {

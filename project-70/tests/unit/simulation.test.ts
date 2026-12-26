@@ -116,6 +116,7 @@ describe("ten thousand sessions", () => {
           must(new Set(helps).size === helps.length, where("repeated"));
           must(after.turns <= COACH_TURNS, where("too many coach turns"));
           must(hasCoach || !effects.some((e) => e.type === "ask_coach"), where("asked an absent coach"));
+          must((after.view.kind === "listening") === effects.some((e) => e.type === "ask_coach"), where("waiting for nobody"));
           must(STATES.every((k) => after.beliefs[k] > 0 && after.beliefs[k] < 1), where("bad weights"));
 
           for (const k of helps) used.add(k);

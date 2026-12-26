@@ -32,7 +32,7 @@ export function Support({ say, crisis, back, onBack }: { say: string; crisis?: b
   );
 }
 
-function Row({ line }: { line: Line }) {
+export function Row({ line }: { line: Line }) {
   return (
     <div className="card px-4 py-3.5">
       <p className="text-[1.0625rem] font-medium">{line.name}</p>

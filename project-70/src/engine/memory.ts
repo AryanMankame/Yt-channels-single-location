@@ -1,4 +1,4 @@
-import { SCRIPTS, script } from "@/library";
+import { SCRIPTS } from "@/library";
 import { fill } from "./words";
 import type { EntryKey, Session, SetDown, StateKey } from "./types";
 
@@ -24,8 +24,10 @@ export interface Tally {
   marks: ("helped" | "a_little" | "no" | "worse")[];
 }
 
+/** Another device may be on another version, so a key can be unknown here. It still happened. */
 export function titleOf(key: string): string {
-  return key === "coach" ? "Thinking it through together" : script(key).title;
+  if (key === "coach") return "Thinking it through together";
+  return SCRIPTS.get(key)?.title ?? (key.charAt(0).toUpperCase() + key.slice(1)).replaceAll("-", " ");
 }
 
 /** Everything that was tried and answered, most helpful first. */

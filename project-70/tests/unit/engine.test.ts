@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { advance, begin, COACH_TURNS, type Ctx, echo, ENTRIES, type EntryKey, type Event, type Help, present, type Session, story } from "@/engine";
+import { advance, begin, COACH_TURNS, type Ctx, echo, ENTRIES, type EntryKey, type Event, type Help, mend, present, type Session, story, whatHelps } from "@/engine";
 import { priorFor } from "@/engine/beliefs";
 import { trackOf } from "@/engine/pick";
 import { SCRIPTS } from "@/library";
@@ -384,4 +384,63 @@ it("keeps old results from outweighing new ones", () => {
   const recent = [past("anxious", "long-exhale", "overwhelm", "helped", 4)];
   expect(trackOf("long-exhale", "overwhelm", old, NOON).effect).toBeLessThan(trackOf("long-exhale", "overwhelm", recent, NOON).effect);
   expect(DAY).toBe(86_400_000);
+});
+
+describe("a session read back from storage", () => {
+  it("is left exactly as it was when nothing is wrong", () => {
+    const c = ctx();
+    const { session } = play("cant_start", [choose("work"), done], c);
+    expect(mend(session, c)).toBe(session);
+  });
+
+  it("goes on with something real when an update removed the step it was on", () => {
+    const c = ctx();
+    const { session } = play("cant_start", [choose("work"), done], c);
+    for (const view of [
+      { kind: "step", script: "open-it", step: "a-step-from-last-month" },
+      { kind: "step", script: "an-exercise-from-last-month", step: "x" },
+    ] as const) {
+      const back = mend({ ...session, view }, c);
+      const screen = present(back, c);
+      expect(screen.say.length).toBeGreaterThan(5);
+      expect(screen.lead).toBe("Let's go on from here.");
+      expect(SCRIPTS.get(back.runs.at(-1)!.key)!.kind).toBe("help");
+      expect(back.runs.length).toBe(session.runs.length + 1);
+    }
+    const people = mend({ ...session, view: { kind: "support", reason: "asked", back: { kind: "step", script: "gone", step: "x" } } }, c);
+    expect(present(people, c).kind).toBe("support");
+    expect(advance(people, { type: "resume" }, c).session.view.kind).toBe("close");
+  });
+
+  it("doesn't wait for an answer that was lost with the page", () => {
+    const c = ctx({ coach: true });
+    const { session } = play("think_with_me", [{ type: "done", text: "Too much at once" }], c);
+    expect(session.view.kind).toBe("listening");
+    expect(at(mend(session, c))).toBe("talk/kind");
+  });
+});
+
+describe("waiting for the coach", () => {
+  it("asks again after a look at the people to call, because the first question was dropped", () => {
+    const c = ctx({ coach: true });
+    const { session } = play("think_with_me", [{ type: "done", text: "Too much at once" }, { type: "support" }], c);
+    const back = advance(session, { type: "resume" }, c);
+    expect(back.session.view.kind).toBe("listening");
+    expect(back.effects).toEqual([{ type: "ask_coach" }]);
+    // And without a coach by then, the library goes on.
+    const alone = advance(session, { type: "resume" }, ctx());
+    expect(at(alone.session)).toBe("talk/kind");
+    expect(alone.effects).toEqual([]);
+  });
+});
+
+describe("history from another version", () => {
+  const history = [past("anxious", "breathing-with-a-cat", "overwhelm", "helped", 2), past("anxious", "long-exhale", "overwhelm", "helped", 3)];
+  it("is shown by its key when this version doesn't know the exercise", () => {
+    expect(whatHelps(history).map((t) => t.title)).toContain("Breathing with a cat");
+  });
+  it("never gets in the way of a new session", () => {
+    const c = ctx({ history });
+    for (const entry of ENTRIES) expect(present(begin(entry, c).session, c).say.length).toBeGreaterThan(5);
+  });
 });

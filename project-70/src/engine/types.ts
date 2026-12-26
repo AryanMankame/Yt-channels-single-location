@@ -48,6 +48,7 @@ export type Outcome = Rating | "cant" | "other" | "left" | "passed";
  *   "pick"         let the engine choose what helps next
  *   "run:<key>"    hand over to another script
  *   "support"      show real people and phone numbers
+ * So no step may be called end, pick or support.
  */
 export type Target = string;
 

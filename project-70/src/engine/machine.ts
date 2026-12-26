@@ -1,4 +1,4 @@
-import { HELPS, OPENERS, script } from "@/library";
+import { HELPS, OPENERS, script, SCRIPTS } from "@/library";
 import { starterFor } from "@/library/play";
 import { leading, priorFor, weigh } from "./beliefs";
 import { rank, withinHours } from "./pick";
@@ -62,6 +62,22 @@ export function advance(current: Session, event: Event, ctx: Ctx): Next {
   return { session: apply(s, event, ctx, effects) ?? current, effects };
 }
 
+/**
+ * For a session read back from storage. An update may have renamed the very
+ * step it was on, and an answer from the coach that was on its way is lost.
+ * The place is gone then, but not the session: it goes on with what fits best.
+ */
+export function mend(current: Session, ctx: Ctx): Session {
+  const exists = (v?: View) => v?.kind !== "step" || Boolean(SCRIPTS.get(v.script)?.steps[v.step]);
+  const { view } = current;
+  if (view.kind !== "listening" && exists(view) && (view.kind !== "support" || exists(view.back))) return current;
+  const s: Session = structuredClone(current);
+  s.tick++;
+  if (view.kind === "listening") return heard(s, null, ctx);
+  if (view.kind === "support") return show(s, { ...view, back: undefined });
+  return pickNext(s, ctx, "Let's go on from here.");
+}
+
 /** Returns null when the event makes no sense here; the session is left alone. */
 function apply(s: Session, event: Event, ctx: Ctx, effects: Effect[]): Session | null {
   switch (event.type) {
@@ -72,6 +88,8 @@ function apply(s: Session, event: Event, ctx: Ctx, effects: Effect[]): Session |
     case "resume":
       if (s.view.kind !== "support") return null;
       if (s.view.reason === "crisis") return pickNext(s, ctx, "Okay. Stay here a minute.");
+      // Nobody is thinking about an answer any more, so ask again or go on without.
+      if (s.view.back?.kind === "listening") return ctx.coach ? listen(s, effects) : heard(s, null, ctx);
       return show(s, s.view.back ?? { kind: "close" });
   }
 
@@ -145,10 +163,7 @@ function onStep(s: Session, event: Event, ctx: Ctx, effects: Effect[]): Session 
       if (step.hold === "morning" && text) effects.push({ type: "set_down", text, returnsAt: returnTime("morning", ctx) });
       if (step.slot && text) s.slots[step.slot] = text;
       const onward = text ? next(code, key) : (step.skipTo ?? next(code, key));
-      if (text && step.ask && ctx.coach) {
-        effects.push({ type: "ask_coach" });
-        return show(s, { kind: "listening" });
-      }
+      if (text && step.ask && ctx.coach) return listen(s, effects);
       return follow(s, onward, ctx);
     }
   }
@@ -223,7 +238,11 @@ function onCoach(s: Session, event: Event, ctx: Ctx, effects: Effect[]): Session
 }
 
 function askAgain(s: Session, ctx: Ctx, effects: Effect[]): Session {
-  if (!ctx.coach || s.turns >= COACH_TURNS) return pickNext(s, ctx, "Okay. Let's start here.");
+  return ctx.coach && s.turns < COACH_TURNS ? listen(s, effects) : pickNext(s, ctx, "Okay. Let's start here.");
+}
+
+/** The only way to the waiting screen, so it can never wait for nobody. */
+function listen(s: Session, effects: Effect[]): Session {
   effects.push({ type: "ask_coach" });
   return show(s, { kind: "listening" });
 }
@@ -235,11 +254,7 @@ function speak(s: Session, raw: string, ctx: Ctx, effects: Effect[]): Session | 
   const run = open(s, "talk", ctx);
   record(run, "say", ctx, "said", text);
   if (risk(text) === "crisis") return crisis(s, ctx);
-  if (ctx.coach && s.turns < COACH_TURNS) {
-    effects.push({ type: "ask_coach" });
-    return show(s, { kind: "listening" });
-  }
-  return show(s, { kind: "step", script: "talk", step: "kind" });
+  return ctx.coach && s.turns < COACH_TURNS ? listen(s, effects) : show(s, { kind: "step", script: "talk", step: "kind" });
 }
 
 /** The coach answered, or didn't. Either way the person gets a next step. */

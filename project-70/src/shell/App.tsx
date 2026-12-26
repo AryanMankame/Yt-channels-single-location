@@ -11,6 +11,7 @@ import { PLACES } from "./screens/Places";
 import { Settings } from "./screens/Settings";
 import { Unblock } from "./screens/Unblock";
 import { Stage } from "./Stage";
+import { Net } from "./ui/Net";
 
 /**
  * The whole interface, the same in every host. Order on the page is order of
@@ -23,8 +24,26 @@ export function App({ makeHost, router, initial }: { makeHost: () => Host | Prom
   }, [makeHost]);
   return (
     <NavProvider router={router} initial={initial}>
-      <Rooms />
+      <Caught />
     </NavProvider>
+  );
+}
+
+function Caught() {
+  const { go } = useNav();
+  const again = () => {
+    // Whatever was on screen may be what broke, so it isn't picked up again.
+    try {
+      useApp.getState().letGo();
+    } catch {
+      useApp.setState({ open: null });
+    }
+    go("/");
+  };
+  return (
+    <Net onAgain={again}>
+      <Rooms />
+    </Net>
   );
 }
 
