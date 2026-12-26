@@ -243,6 +243,16 @@ describe("learning", () => {
     expect(play("cant_start", [choose("work")], ctx({ history })).session.runs.at(-1)!.key).toBe("first-move");
   });
 
+  it("offers what helped twice here before something untried that only looks better on paper", () => {
+    const worry = (history: ReturnType<typeof past>[]) => play("overthinking", [choose("might")], ctx({ history })).session.runs.at(-1)!.key;
+    expect(worry([])).toBe("facts-and-forecast");
+    // Once could be luck, so it stays curious. Twice is something to go on.
+    expect(worry([past("overthinking", "set-it-down", "clarity", "helped", 9)])).toBe("facts-and-forecast");
+    expect(worry([past("overthinking", "set-it-down", "clarity", "helped", 9), past("overthinking", "set-it-down", "clarity", "helped", 5)])).toBe("set-it-down");
+    // Helping with something else entirely is not the same evidence.
+    expect(worry([past("anxious", "set-it-down", "overwhelm", "helped", 9), past("anxious", "set-it-down", "overwhelm", "helped", 5)])).toBe("facts-and-forecast");
+  });
+
   it("rests something that failed yesterday", () => {
     const history = [past("anxious", "long-exhale", "overwhelm", "no", 1)];
     expect(play("anxious", [], ctx({ history })).session.runs[0]!.key).not.toBe("long-exhale");

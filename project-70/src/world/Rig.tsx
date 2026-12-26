@@ -3,67 +3,9 @@ import { useEffect, useRef } from "react";
 import { MathUtils, PerspectiveCamera } from "three";
 import { breathAt } from "@/lib/breath";
 import { air } from "./atmosphere";
-import { FAR_PLACES, GATE, GATE_RADIUS, stoneAt } from "./layout";
-import { useWorld, type WorldState } from "./state";
+import { type Pose, poseFor, stillPose, type View } from "./pose";
+import { useWorld } from "./state";
 import { beacon, breathRing } from "./Water";
-
-/**
- * The camera never tilts. It looks straight at the horizon and the lens is
- * shifted instead, the way an architectural photographer would do it. That is
- * what keeps the gate and its reflection one true circle on any screen, and
- * it lets the picture make room for the words without distorting.
- */
-export interface Pose {
-  x: number;
-  y: number;
-  z: number;
-  yaw: number;
-  fov: number;
-  /** Where the point straight ahead lands on screen, 0..1 from the left and top. */
-  sx: number;
-  sy: number;
-}
-
-type View = Pick<WorldState, "place" | "mode" | "stone" | "reach"> & { breathing: boolean };
-
-export function poseFor(v: View, width: number, height: number): Pose {
-  const aspect = width / Math.max(1, height);
-  const tall = aspect < 0.95;
-  const fov = tall ? 46 : 36;
-  const half = Math.tan(MathUtils.degToRad(fov / 2));
-  // Far enough back that the ring spans about four fifths of a phone screen.
-  const back = Math.max(GATE_RADIUS / (0.8 * half * aspect), tall ? 22 : 24.5);
-
-  if (v.place !== "sanctuary") {
-    const p = FAR_PLACES[v.place];
-    const dx = p.x;
-    const dz = p.z - 6;
-    const d = Math.hypot(dx, dz);
-    const stand = Math.max(8.6 / (0.8 * half * aspect), 25);
-    return {
-      x: p.x - (dx / d) * stand,
-      y: 2.3,
-      z: p.z - (dz / d) * stand,
-      yaw: Math.atan2(-dx, -dz),
-      fov,
-      sx: tall ? 0.5 : 0.66,
-      sy: tall ? 0.33 : 0.6,
-    };
-  }
-
-  const idle: Pose = { x: 0, y: 1.42, z: GATE.z + back, yaw: 0, fov, sx: 0.5, sy: tall ? 0.43 : 0.45 };
-  if (v.mode === "idle") return idle;
-  if (v.mode === "choosing") return { ...idle, y: 1.3, z: idle.z - 0.8, sx: tall ? 0.5 : 0.7, sy: tall ? 0.215 : 0.46 };
-  if (v.mode === "arrived") {
-    return { ...idle, y: 1.5, z: GATE.z + (tall ? 15.5 : 13), sx: tall ? 0.5 : 0.68, sy: tall ? 0.33 : 0.52 };
-  }
-  // One stone ahead. A smaller step puts it closer to your feet.
-  const next = stoneAt(v.stone + 1);
-  const gap = (tall ? 6.6 : 5.6) + v.reach * 2.4;
-  // While breathing, the ring on the water is what matters: it sits just above the words.
-  if (v.breathing) return { ...idle, x: next.x * 0.6, y: tall ? 1.9 : 2.25, z: next.z + 7.6, sx: tall ? 0.5 : 0.7, sy: tall ? 0.12 : 0.27 };
-  return { ...idle, x: next.x * 0.6, y: 1.34, z: next.z + gap, sx: tall ? 0.5 : 0.68, sy: tall ? 0.205 : 0.46 };
-}
 
 /** busy: something is moving that deserves every frame. settled: the scene has been drawn. */
 export const motion = { busy: true, settled: false };
@@ -120,15 +62,21 @@ export function Rig({ calm }: { calm: boolean }) {
   useFrame((_, dt) => {
     if (!(camera instanceof PerspectiveCamera)) return;
     const w = useWorld.getState();
-    const view: View = { place: w.place, mode: w.mode, stone: w.stone, reach: w.reach, breathing: w.breath !== null };
-    const id = `${view.place}/${view.mode}/${view.mode === "step" ? `${view.stone}/${view.reach.toFixed(2)}/${view.breathing}` : ""}/${size.width}x${size.height}`;
+    const view: View = { place: w.place, mode: w.mode, stone: w.stone, reach: w.reach, floor: w.floor, breathing: w.breath !== null };
+    const detail = view.mode === "step" ? `${view.stone},${view.reach.toFixed(2)},${view.breathing}` : view.mode === "idle" ? (view.floor?.toFixed(2) ?? "") : "";
+    const id = `${view.place}/${view.mode}/${detail}/${size.width}x${size.height}`;
 
     if (id !== key.current) {
       const resized = key.current.split("/").slice(0, -1).join("/") === id.split("/").slice(0, -1).join("/");
       const before = goal.current;
       goal.current = poseFor(view, size.width, size.height);
       key.current = id;
-      if (!now.current || resized) {
+      if (!now.current && !calm) {
+        now.current = stillPose(view, size.width, size.height);
+        from.current = { ...now.current };
+        // Hold still while it fades in over the picture, then settle.
+        flight.current = { t: -0.5, length: 2.2 };
+      } else if (!now.current || resized) {
         now.current = { ...goal.current };
         from.current = { ...goal.current };
         flight.current = { t: 1, length: 1 };
@@ -144,8 +92,8 @@ export function Rig({ calm }: { calm: boolean }) {
     const b = goal.current!;
     const p = now.current!;
     if (f.t < 1) {
-      f.t = Math.min(1, f.t + dt / f.length);
-      const k = calm ? (f.t < 1 ? 0 : 1) : ease(f.t);
+      if (motion.settled) f.t = Math.min(1, f.t + dt / f.length);
+      const k = calm ? (f.t < 1 ? 0 : 1) : ease(Math.max(0, f.t));
       for (const n of KEYS) p[n] = a[n] + (b[n] - a[n]) * k;
     }
 

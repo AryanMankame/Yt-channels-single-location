@@ -1,5 +1,6 @@
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { homeLine } from "@/engine";
+import { useWorld } from "@/world/state";
 import { hourOf, useApp } from "../app";
 import { UNDER_BAR } from "../Bar";
 import { useArrival } from "../hooks";
@@ -13,7 +14,7 @@ export function Home({ onLook }: { onLook: (id: string) => void }) {
   const { phase, durable, history, open, setDowns, lit, coach, seen, start, pickUp, letGo, answerSetDown } = useApp();
   const { go } = useNav();
   const [now, setNow] = useState(0);
-  const heading = useArrival<HTMLHeadingElement>(phase);
+  const heading = useArrival<HTMLHeadingElement>("home");
   useEffect(() => {
     const tick = () => setNow(Date.now());
     tick();
@@ -31,6 +32,22 @@ export function Home({ onLook }: { onLook: (id: string) => void }) {
   }, [lit, seen]);
 
   const ready = phase === "ready" && now > 0;
+
+  // The picture makes room: the first stone always stands just above the words.
+  const words = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = words.current;
+    if (!ready || !el) return;
+    const tell = () => useWorld.getState().show({ floor: el.getBoundingClientRect().top / (document.querySelector(".stage")?.clientHeight || innerHeight) });
+    const watch = new ResizeObserver(tell);
+    watch.observe(el);
+    addEventListener("resize", tell);
+    return () => {
+      watch.disconnect();
+      removeEventListener("resize", tell);
+    };
+  }, [ready]);
+
   const line = ready ? homeLine(Math.max(now, open?.updatedAt ?? 0), hourOf(now), history, setDowns, open ?? undefined) : null;
 
   let say = line?.say ?? "";
@@ -79,8 +96,8 @@ export function Home({ onLook }: { onLook: (id: string) => void }) {
   }
 
   return (
-    <main className={`words words-low pad-x fixed inset-x-0 bottom-0 z-10 flex flex-col items-center text-center ${UNDER_BAR}`}>
-      <div key={say} className={ready ? "settle max-w-[30rem]" : "invisible"}>
+    <main ref={words} className={`words words-low pad-x fixed inset-x-0 bottom-0 z-10 flex flex-col items-center text-center ${UNDER_BAR}`}>
+      <div className={ready ? "settle max-w-[30rem]" : "invisible"}>
         <h1 ref={heading} tabIndex={-1} className="voice text-[1.85rem] leading-[1.18]">
           {say || "Sanctuary"}
         </h1>

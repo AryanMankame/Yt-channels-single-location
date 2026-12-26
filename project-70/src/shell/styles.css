@@ -104,7 +104,7 @@
 
 @media (min-aspect-ratio: 95/100) {
   .still { background-position: 50% 45%; }
-  .still[data-near="1"] { transform: translateX(19%) scale(1.02); box-shadow: -40vw 0 0 #02070a; }
+  .still[data-near="1"] { transform: translateX(19%); box-shadow: -40vw 0 0 #02070a; }
   .still { background-image: url("./stills/sanctuary-night-wide.webp"); }
   [data-sky="dawn"] .still { background-image: url("./stills/sanctuary-dawn-wide.webp"); }
   [data-sky="day"] .still { background-image: url("./stills/sanctuary-day-wide.webp"); }
@@ -170,10 +170,15 @@
   background: linear-gradient(to bottom, transparent, #040c0dcc 5.5rem, #040b0cf2 9rem);
   pointer-events: none;
 }
+/* At home the darkness starts lower, so the first stone stays in the light. */
+.words-low::before {
+  inset: -3.75rem 0 0;
+  background: linear-gradient(to bottom, transparent, #040c0dc9 3.5rem, #040b0cf2 7rem);
+}
 @media (min-width: 60rem) and (min-aspect-ratio: 95/100) {
   .words:not(.words-low)::before { display: none; }
   .scrim-home { background: linear-gradient(to bottom, #040c0de6, #040c0dad 7%, transparent 22%); }
-  .scrim-near, .scrim-list, .scrim-page { background: linear-gradient(to right, #040b0cf5 0, #040b0ceb 38%, #040b0c8c 54%, transparent 72%), linear-gradient(to bottom, #040c0dd1, #040c0d8c 7%, transparent 22%); }
+  .scrim-near, .scrim-list, .scrim-page { background: linear-gradient(to right, #040b0cf5 0, #040b0ceb 38%, #040b0c8c 54%, transparent 72%), linear-gradient(to bottom, #040c0de6, #040c0dad 7%, transparent 22%); }
 }
 
 /* -------------------------------------------------------------- the pieces */

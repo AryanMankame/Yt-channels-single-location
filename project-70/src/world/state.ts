@@ -27,6 +27,8 @@ export interface WorldState {
   stone: number;
   /** Size of the step being asked for, 0 (tiny, stone is close) to 1. */
   reach: number;
+  /** Where the words begin on the home screen, 0..1 from the top. The first stone stands just above. */
+  floor: number | null;
   breath: { pattern: BreathPattern; cycles: number; startedAt: number } | null;
   lanterns: WorldLantern[];
   /** A thought just set down on the water; it drifts away and dims. */
@@ -46,6 +48,7 @@ export const useWorld = create<WorldState & WorldActions>((set) => ({
   mode: "idle",
   stone: 0,
   reach: 0.6,
+  floor: null,
   breath: null,
   lanterns: [],
   setDownAt: null,

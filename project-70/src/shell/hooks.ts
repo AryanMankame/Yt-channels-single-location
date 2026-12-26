@@ -30,14 +30,22 @@ export function useAwake(on: boolean): void {
   }, [on]);
 }
 
-/** Moves keyboard and screen-reader focus to the new words. */
+/**
+ * Has anything been touched yet? The first screen keeps the browser's own
+ * focus. After that, new words get it, so a screen reader reads them and Tab
+ * continues from the right place.
+ */
+let touched = false;
+if (typeof window !== "undefined") {
+  const touch = () => (touched = true);
+  addEventListener("keydown", touch, { once: true, capture: true });
+  addEventListener("pointerdown", touch, { once: true, capture: true });
+}
+
 export function useArrival<T extends HTMLElement>(id: string) {
   const ref = useRef<T>(null);
-  const first = useRef(true);
   useEffect(() => {
-    // The first screen keeps the browser's own focus.
-    if (first.current) first.current = false;
-    else ref.current?.focus({ preventScroll: true });
+    if (touched) ref.current?.focus({ preventScroll: true });
   }, [id]);
   return ref;
 }

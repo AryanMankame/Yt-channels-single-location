@@ -14,13 +14,15 @@ const LESSON: Record<Outcome, { value: number; weight: number } | null> = {
   passed: null,
 };
 
-/** How many tries the editorial guess is worth. Three real ones outweigh it. */
-const GUESS = 3;
+/** How many tries the editorial guess is worth. Two real ones weigh as much. */
+const GUESS = 2;
 const HALF_LIFE = 120 * DAY;
 
 export interface Track {
   /** Estimated chance that this helps, 0..1. */
   effect: number;
+  /** How much help it has been in this very state. Old help fades here too. */
+  here: number;
   tries: number;
   lastAt: number;
   lastOutcome?: Outcome;
@@ -33,6 +35,7 @@ export interface Track {
 export function trackOf(key: string, state: StateKey, history: Session[], now: number, prior = 0.55): Track {
   let sum = prior * GUESS;
   let weight = GUESS;
+  let here = 0;
   let tries = 0;
   let lastAt = 0;
   let lastOutcome: Outcome | undefined;
@@ -45,6 +48,7 @@ export function trackOf(key: string, state: StateKey, history: Session[], now: n
       const w = lesson.weight * Math.pow(0.5, age / HALF_LIFE) * (run.state === state ? 1 : 0.4);
       sum += lesson.value * w;
       weight += w;
+      if (run.state === state && (run.outcome === "helped" || run.outcome === "a_little")) here += lesson.value * w;
       tries++;
       if (run.startedAt >= lastAt) {
         lastAt = run.startedAt;
@@ -52,7 +56,7 @@ export function trackOf(key: string, state: StateKey, history: Session[], now: n
       }
     }
   }
-  return { effect: sum / weight, tries, lastAt, lastOutcome };
+  return { effect: sum / weight, here, tries, lastAt, lastOutcome };
 }
 
 export function withinHours(hour: number, window?: [number, number]): boolean {
@@ -80,7 +84,8 @@ export interface Scored {
  *
  *   score = fit x (0.15 + 0.85 x effect + curiosity) x freshness x energy
  *
- * fit        how well it matches what seems to be in the way
+ * fit        how well it matches what seems to be in the way. That starts as an
+ *            editorial guess too, and rises each time it helps in that state
  * effect     how often it has helped this person (starts at an editorial guess)
  * curiosity  a small bonus for things rarely tried, so it keeps learning
  * freshness  rest something that just failed, or that is being overused
@@ -93,11 +98,14 @@ export function rank(beliefs: Beliefs, domain: Domain, helps: readonly Help[], c
     if (options.exclude.has(help.key) || help.effort > options.maxEffort) continue;
     if (!withinHours(ctx.hour, help.hours)) continue;
     if (help.domains && !help.domains.includes(domain)) continue;
+    const track = trackOf(help.key, state, ctx.history, ctx.now, help.prior);
     let fit = 0;
-    for (const s of STATES) fit += beliefs[s] * (help.fits[s] ?? 0);
+    for (const s of STATES) {
+      const guess = help.fits[s] ?? 0;
+      fit += beliefs[s] * (s === state ? guess + (1 - guess) * (track.here / (track.here + 1)) : guess);
+    }
     if (fit < 0.02) continue;
 
-    const track = trackOf(help.key, state, ctx.history, ctx.now, help.prior);
     const since = ctx.now - track.lastAt;
     let fresh = 1;
     if ((track.lastOutcome === "no" || track.lastOutcome === "worse") && since < 3 * DAY) fresh = track.lastOutcome === "worse" ? 0.15 : 0.4;

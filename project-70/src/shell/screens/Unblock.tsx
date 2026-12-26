@@ -63,7 +63,7 @@ export function Unblock({ screen }: { screen: Screen | null }) {
 function Frame({ onClose, onPerson, foot, children }: { onClose: () => void; onPerson?: () => void; foot?: ReactNode; children: ReactNode }) {
   const column = "pad-x w-full wide:max-w-[36rem] wide:pl-[max(2.5rem,6vw)] wide:pr-4";
   return (
-    <section className="fixed inset-x-0 top-0 z-10 flex h-dvh flex-col">
+    <main className="fixed inset-x-0 top-0 z-10 flex h-dvh flex-col">
       <Top onClose={onClose} onPerson={onPerson} />
       <div className={`flex min-h-0 flex-1 flex-col ${foot ? "wide:justify-center wide:pb-10" : ""}`}>
         <div className={`flex-1 overflow-y-auto overflow-x-clip overscroll-contain ${foot ? "wide:flex-none" : ""}`}>
@@ -73,7 +73,7 @@ function Frame({ onClose, onPerson, foot, children }: { onClose: () => void; onP
         </div>
         {foot && <div className={`${column} pb-[max(1rem,env(safe-area-inset-bottom))] pt-3`}>{foot}</div>}
       </div>
-    </section>
+    </main>
   );
 }
 

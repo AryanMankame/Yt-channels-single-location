@@ -16,9 +16,11 @@ const TABS: { to: Path; label: string }[] = [
  */
 export function Bar() {
   const { path } = useNav();
+  // On a wide screen the picture is the background at home; pages need the words to fade out first.
+  const ground = path === "/" ? "wide:[background:none]" : "wide:[background:linear-gradient(to_bottom,transparent,#040b0c_4rem)]";
   return (
-    <>
-      <nav aria-label="Main" className="bar fixed inset-x-0 bottom-0 z-20 pad-x pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-8 [background:linear-gradient(to_bottom,transparent,#040b0c_2.4rem)] wide:flex wide:justify-center wide:pb-8 wide:[background:none] wide:pointer-events-none">
+    <nav aria-label="Main" className="contents">
+      <div className={`bar pad-x fixed inset-x-0 bottom-0 z-20 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-8 [background:linear-gradient(to_bottom,transparent,#040b0c_2.4rem)] wide:pointer-events-none wide:flex wide:justify-center wide:pb-8 wide:pt-16 ${ground}`}>
         <Go to="/unblock" className="btn btn-step beacon w-full wide:pointer-events-auto wide:w-80">
           Unblock
         </Go>
@@ -39,11 +41,11 @@ export function Bar() {
             </li>
           ))}
         </ul>
-      </nav>
+      </div>
       <Go to="/settings" aria-label="Settings" aria-current={path === "/settings" ? "page" : undefined} className="absolute right-[max(0.6rem,env(safe-area-inset-right))] top-[max(0.6rem,env(safe-area-inset-top))] z-20 grid size-12 place-items-center rounded-full text-soft transition-colors hover:text-text aria-[current=page]:text-text wide:right-6 wide:top-5">
         <Gear />
       </Go>
-    </>
+    </nav>
   );
 }
 
