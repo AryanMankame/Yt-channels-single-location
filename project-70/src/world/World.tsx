@@ -104,6 +104,8 @@ function Contents({ spend, calm, onPick, onReady }: ContentsProps) {
 
   useEffect(() => {
     const made = bakeTextures(gl);
+    // Drawing needs the GPU, so it can only happen after mounting.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setBaked(made);
     return () => made.dispose();
   }, [gl]);

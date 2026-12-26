@@ -93,7 +93,7 @@ export type Step =
       /** Writing is never required. This is what not writing is called here. */
       skip: string;
       skipTo?: Target;
-      /** Keep the words for later steps under this name. */
+      /** Reuse the words in a later step, as {name|fallback}. */
       slot?: string;
       /** These words are for the coach, if there is one. */
       ask?: boolean;
@@ -134,6 +134,8 @@ export interface StepRecord {
   answer: string;
   /** Typed or spoken words. Private, stays with the session. */
   text?: string;
+  /** What the coach had said, when this was an answer to the coach. */
+  said?: string;
 }
 
 export interface Run {
@@ -184,6 +186,8 @@ export interface Session {
   slots: Record<string, string>;
   runs: Run[];
   view: View;
+  /** The most effort worth asking for. Falls after "I can't". */
+  cap: number;
   /** Coach turns used. */
   turns: number;
   /** Each step changes this, so the screen knows to move on. */

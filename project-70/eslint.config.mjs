@@ -27,6 +27,12 @@ export default defineConfig([
     { group: ["@/server/*"], message: "Server code never reaches the browser." },
   ]),
   {
+    // three.js objects are changed in place, every frame, on purpose. React
+    // never renders from them, so its immutability rule has nothing to protect.
+    files: ["src/world/**"],
+    rules: { "react-hooks/immutability": "off" },
+  },
+  {
     rules: {
       "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
     },

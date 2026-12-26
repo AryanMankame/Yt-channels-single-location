@@ -6,15 +6,17 @@
  * and it will miss things, which is why "I need a person" is always on screen.
  */
 const CRISIS: RegExp[] = [
-  /\b(kill(ing)?|end(ing)?|hurt(ing)?|harm(ing)?|cut(ting)?) (myself|my ?self|my (own )?life)\b/,
+  /\b(kill(ing)?|end(ing)?|hurt(ing)?|harm(ing)?) (my ?self|my (own )?life)\b(?! laughing)/,
+  /\bcut(ting)? my ?self\b(?! (some|a |off|out|short|loose|free))/,
   /\b(want|wanted|wanting|wish|ready|going|plan(ning)?|trying|tried) (i (was|were) dead|to die|to end it( all)?|to disappear forever)\b/,
   /\bwish i (was|were|had been) (dead|never born)\b/,
   /\bwish i('d| had) never been born\b/,
   /\bsuicid(e|al)\b/,
   /\btake my (own )?life\b/,
   /\bend(ing)? it all\b/,
-  /\b(don'?t|do not|no longer) want to (live|be alive|exist|wake up|be here any ?more)\b/,
-  /\b(no|without a?) (reason|point) (to|in) (live|living|going on|being alive)\b/,
+  /\b(don'?t|do not|no longer) want to (live|be alive|exist|be here any ?more)\b(?! (in|at|with|near|there) )/,
+  /\b(don'?t|do not|no longer) want to wake up( (any ?more|again|ever|tomorrow))?\s*([.,;!?]|$)/,
+  /\b(no|without a?) (reason|point) (to|in) (live|living|going on|being alive)\b(?! about)/,
   /\bbetter off (dead|without me)\b/,
   /\bself[- ]?harm/,
   /\boverdos(e|ing)\b/,

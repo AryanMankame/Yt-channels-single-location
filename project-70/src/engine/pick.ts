@@ -78,7 +78,7 @@ export interface Scored {
 /**
  * Rank everything that could help now. One line of arithmetic on purpose:
  *
- *   score = fit x (0.35 + 0.65 x effect + curiosity) x freshness x energy
+ *   score = fit x (0.15 + 0.85 x effect + curiosity) x freshness x energy
  *
  * fit        how well it matches what seems to be in the way
  * effect     how often it has helped this person (starts at an editorial guess)
@@ -108,7 +108,7 @@ export function rank(beliefs: Beliefs, domain: Domain, helps: readonly Help[], c
     const energy = 1 - beliefs.exhaustion * 0.4 * (help.effort / 3);
     // Something made for exactly this domain beats something general.
     const aimed = help.domains && domain !== "general" ? 1.2 : 1;
-    scored.push({ help, fit, effect: track.effect, score: fit * (0.35 + 0.65 * track.effect + curiosity) * fresh * energy * aimed });
+    scored.push({ help, fit, effect: track.effect, score: fit * (0.15 + 0.85 * track.effect + curiosity) * fresh * energy * aimed });
   }
   return scored.sort((a, b) => b.score - a.score || a.help.key.localeCompare(b.help.key));
 }
