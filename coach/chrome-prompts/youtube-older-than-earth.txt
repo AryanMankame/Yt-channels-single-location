@@ -1,0 +1,66 @@
+Please fill in and schedule 1 long YouTube video for me in YouTube Studio. I am logged in.
+
+BEFORE YOU START
+1. Open https://studio.youtube.com. The channel name must be "Learn Things Fast". If it is any other channel, stop and tell me. Never switch accounts or type a password.
+2. I have already dropped the video file into Studio, so it is waiting as a draft under Content, Videos. Its name is "older-than-earth_FULL" and it is 7:42 long. If the draft is missing, stop and tell me.
+3. I attached the 16:9 thumbnail to this chat. If it is missing, skip it and tell me at the end.
+
+STEPS
+1. Open the draft. Delete what is in the title field and paste the TITLE. Paste the DESCRIPTION. Copy my texts exactly, change nothing, and keep the line breaks (the chapter times need their own lines).
+2. Thumbnail: upload the image I attached.
+3. Playlist: "Space Mysteries". Create it as public if it doesn't exist.
+4. Audience: "No, it's not made for kids".
+5. Show more: Altered content "No". Paste the TAGS. Video language English. Category "Education". Comments on.
+6. Next, Video elements, Add an end screen. Add a Video element set to "Best for viewer" on the right half of the picture, and a Subscribe element under it, also on the right. Nothing may cover the speech bubble on the left. Both start at 7:34 and run to the end. Save. If the end screen isn't available yet because the video is still processing, go on and tell me at the end.
+7. Checks: wait for them. If there is a warning, stop and tell me.
+8. Visibility: Schedule, [DATE], 7:30 PM India time.
+
+ASK ME ONCE
+Stop before the last Schedule click. Show me the title, the thumbnail, the audience setting, the end screen, the date and the time. Click Schedule only after I say OK.
+
+NEVER: publish now, delete anything, edit older videos, or write comments. If the same step fails three times, stop and tell me.
+
+AT THE END: give me the video link, the date and time, and whether the thumbnail and the end screen are set.
+
+=== TITLE ===
+How Old Are the Atoms in Your Body? (Older Than Earth)
+
+=== DESCRIPTION ===
+Your body is older than the Earth. Not your birthday: the atoms you are made of.
+The oldest ones began almost 14 billion years ago, before there was a single star.
+
+In this video we follow your atoms backwards in time. The oxygen in your breath was made inside giant stars that exploded. Much of the carbon in your skin drifted out of smaller, quieter stars. Much of the iron in your blood came from dead stars that died a second time. The iodine in your neck may come from two neutron stars crashing, or from a rare kind of exploding star. Nobody knows for sure yet. And the oldest thing in you wasn't made by any star at all.
+
+KEY FACTS
+• Oxygen is about 65% of your weight
+• About 73% of your weight came from massive stars that exploded
+• About 62% of your atoms are hydrogen
+• Earth: 4.5 billion years. Sun: 4.6. Your hydrogen: 13.8
+
+CHAPTERS
+0:00 Your body is older than the Earth
+0:38 Your atoms before you were born
+1:39 Before the Earth and the Sun
+2:24 Your breath came from exploding stars
+3:14 The quiet stars that made your carbon
+3:50 The star that died twice
+4:31 The mystery in your neck
+5:45 The oldest thing inside you
+6:55 You only get to borrow it
+
+RELATED QUESTIONS
+Are we really made of stardust? What is the oldest thing in the human body? Where do the elements come from?
+
+What's one thing about space you always wanted to ask, but felt silly asking? Comment it. The best one becomes a video.
+Subscribe for more: @learn-things-fast
+
+SOURCES
+Johnson, "Populating the periodic table", Science (2019)
+LIGO and Virgo, GW170817 neutron star merger (2017)
+NASA (age of the universe, Earth images)
+3D models: Quaternius and Kenney (CC0).
+
+#space #science #stardust
+
+=== TAGS ===
+how old are the atoms in your body, atoms in your body, older than the earth, made of stardust, we are made of stars, oldest thing in your body, where do elements come from, origin of elements, big bang hydrogen, neutron star collision, white dwarf explosion, supernova, human body facts, space explained, science explained, space facts, age of the universe, learn things fast
