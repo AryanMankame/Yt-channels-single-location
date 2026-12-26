@@ -12,6 +12,7 @@ import {
   type WebGLRenderTarget,
 } from "three";
 import { air, applyPalette } from "./atmosphere";
+import { device, firstGuess } from "./device";
 import { Gate } from "./Gate";
 import { Lanterns } from "./Lanterns";
 import { paletteAt } from "./palette";
@@ -33,34 +34,37 @@ const TIERS = {
 } as const;
 type Tier = keyof typeof TIERS;
 
-function firstGuess(): Tier {
-  const nav = navigator as Navigator & { deviceMemory?: number };
-  const small = (nav.deviceMemory ?? 8) <= 4 || (nav.hardwareConcurrency ?? 8) <= 4;
-  return small ? "low" : "mid";
-}
+const LEAST = 0.65;
 
 export interface WorldProps {
   onPick: (pick: WorldPick) => void;
   /** First real frame is on screen. */
   onReady?: () => void;
-  /** No WebGL, a lost context or a crash. The app carries on without the world. */
-  onFail?: (reason: string) => void;
+  /** A lost context, a crash, or a device that can't keep up. The app carries on without the world. */
+  onFail?: (reason: "slow" | "broken") => void;
 }
 
 export default function World({ onPick, onReady, onFail }: WorldProps) {
   const calm = useWorld((s) => s.calm);
   const wish = useWorld((s) => s.quality);
   const cut = useWorld((s) => (s.calm ? `${s.place}/${s.mode}/${s.stone}` : ""));
-  const [tier, setTier] = useState<Tier>(firstGuess);
+  const [tier, setTier] = useState<Tier>(() => firstGuess(device().gpu, (navigator as Navigator & { deviceMemory?: number }).deviceMemory));
   const [shrink, setShrink] = useState(1);
   const active: Tier = wish === "auto" ? tier : wish;
   const spend = TIERS[active];
   const dpr = Math.min(typeof devicePixelRatio === "number" ? devicePixelRatio : 1, spend.dpr) * (wish === "auto" ? shrink : 1);
 
-  // Too slow for a second or two: first fewer pixels, then a lighter scene.
-  const struggle = () => {
+  /**
+   * Not keeping up: first fewer pixels, then a lighter scene, then hand over to
+   * the still picture. Someone who picked a quality themselves is left alone.
+   */
+  const struggle = (hopeless: boolean) => {
     if (wish !== "auto") return;
-    if (shrink > 0.75) setShrink(shrink - 0.2);
+    if (hopeless) {
+      if (tier === "low" && shrink <= LEAST) return onFail?.("slow");
+      setTier("low");
+      setShrink(LEAST);
+    } else if (shrink > LEAST) setShrink(Math.max(LEAST, shrink - 0.18));
     else if (tier !== "low") setTier("low");
   };
 
@@ -77,7 +81,7 @@ export default function World({ onPick, onReady, onFail }: WorldProps) {
           gl.toneMapping = ACESFilmicToneMapping;
           gl.toneMappingExposure = 1;
           gl.outputColorSpace = SRGBColorSpace;
-          gl.domElement.addEventListener("webglcontextlost", () => onFail?.("context lost"), { once: true });
+          gl.domElement.addEventListener("webglcontextlost", () => onFail?.("broken"), { once: true });
         }}
       >
         <Loop calm={calm} onStruggle={struggle} />
@@ -190,11 +194,14 @@ function Daylight({ cloud, now }: { cloud: Texture; now: Date }) {
   return <directionalLight ref={key} />;
 }
 
+/** How long to watch before judging, in ms. */
+const WATCH = 2000;
+
 /**
  * The frame governor. 60 while the camera moves, 30 at rest, nothing at all in
  * a hidden tab, and in calm mode only when something changed.
  */
-function Loop({ calm, onStruggle }: { calm: boolean; onStruggle: () => void }) {
+function Loop({ calm, onStruggle }: { calm: boolean; onStruggle: (hopeless: boolean) => void }) {
   const advance = useThree((s) => s.advance);
   const size = useThree((s) => s.size);
   const dpr = useThree((s) => s.viewport.dpr);
@@ -215,7 +222,7 @@ function Loop({ calm, onStruggle }: { calm: boolean; onStruggle: () => void }) {
   }, [size, dpr]);
 
   useFrame((_, dt) => {
-    air.uTime.value += Math.min(dt, 0.1);
+    air.uTime.value += dt;
   }, -3);
 
   useEffect(() => {
@@ -223,34 +230,42 @@ function Loop({ calm, onStruggle }: { calm: boolean; onStruggle: () => void }) {
     let last = performance.now();
     let seen = last;
     let time = 0;
-    let frames = 0;
-    let slow = 0;
-    let count = 0;
+    // Display ticks since we began watching, and how many of them came late.
+    let since = 0;
+    let ticks = 0;
+    let late = 0;
     const tick = (t: number) => {
       raf = requestAnimationFrame(tick);
       const gap = t - seen;
       seen = t;
-      if (document.hidden || gap > 400) {
+      const awake = motion.busy || !motion.settled || t < wake.current;
+      if (document.hidden || (calm && !awake)) {
         last = t;
-        if (document.hidden) return;
+        since = 0;
+        return;
       }
-      // The gap between display ticks stretches when the GPU cannot keep up.
-      if (frames > 30 && gap < 400) {
-        count++;
-        slow += gap > 27 ? 1 : 0;
-        if (count === 100) {
-          if (slow > 55) live.current();
-          count = slow = 0;
+
+      // Display ticks come late when the graphics chip can't keep up. Loading
+      // the scene is allowed to be slow; only what follows is judged.
+      if (!motion.settled) since = 0;
+      else if (since === 0 || gap > 1500) {
+        since = t;
+        ticks = late = 0;
+      } else {
+        ticks++;
+        if (gap > 27) late++;
+        if (t - since > WATCH) {
+          const fps = (ticks * 1000) / (t - since);
+          if (fps < 12) live.current(true);
+          else if (late / ticks > 0.55) live.current(false);
+          since = 0;
         }
       }
-      const awake = motion.busy || !motion.settled || t < wake.current;
-      if (calm && !awake) return;
-      const wait = awake ? 0 : 1000 / 30 - 4;
-      if (t - last < wait) return;
-      time += Math.min((t - last) / 1000, 0.1);
+
+      if (t - last < (awake ? 0 : 1000 / 30 - 4)) return;
+      time += Math.min((t - last) / 1000, 0.25);
       last = t;
       advance(time);
-      frames++;
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
@@ -260,13 +275,13 @@ function Loop({ calm, onStruggle }: { calm: boolean; onStruggle: () => void }) {
 }
 
 /** A crash in the picture must never take the help down with it. */
-class Guard extends Component<{ children: ReactNode; onFail?: (reason: string) => void }, { broken: boolean }> {
+class Guard extends Component<{ children: ReactNode; onFail?: WorldProps["onFail"] }, { broken: boolean }> {
   override state = { broken: false };
   static getDerivedStateFromError() {
     return { broken: true };
   }
-  override componentDidCatch(error: Error) {
-    this.props.onFail?.(error.message);
+  override componentDidCatch() {
+    this.props.onFail?.("broken");
   }
   override render() {
     return this.state.broken ? null : this.props.children;

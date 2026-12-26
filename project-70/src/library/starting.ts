@@ -173,7 +173,7 @@ export const STARTING = [
     effort: 0,
     prior: 0.58,
     basis:
-      "Putting off is mostly about avoiding a feeling, not about time (Sirois and Pychyl, 2013). Naming the feeling tends to turn it down a little (Lieberman and colleagues, 2007), and each kind of dread needs a different way in.",
+      "Putting off has more to do with repairing a mood than with time (Sirois and Pychyl, 2013). Putting a feeling into words turned down the brain's response to upsetting pictures in one small study (Lieberman and colleagues, 2007), and each kind of dread needs a different way in.",
     first: "what",
     steps: {
       what: {
@@ -257,7 +257,7 @@ export const STARTING = [
     effort: 0,
     prior: 0.6,
     basis:
-      "Being fair to yourself after a lapse leads to more effort afterwards, not less (Breines and Chen, 2012). A miss is treated as information about the plan.",
+      "In experiments, people who were kind to themselves after a failure put in more effort afterwards, not less (Breines and Chen, 2012). A miss is treated as information about the plan.",
     first: "fact",
     steps: {
       fact: { kind: "tell", say: "It didn't happen. That's a fact about one day.", done: "Okay" },

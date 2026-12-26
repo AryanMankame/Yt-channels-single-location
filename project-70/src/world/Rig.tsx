@@ -60,7 +60,8 @@ export function poseFor(v: View, width: number, height: number): Pose {
   // One stone ahead. A smaller step puts it closer to your feet.
   const next = stoneAt(v.stone + 1);
   const gap = (tall ? 6.6 : 5.6) + v.reach * 2.4;
-  if (v.breathing) return { ...idle, x: next.x * 0.6, y: 2.25, z: next.z + 7.4, sx: tall ? 0.5 : 0.68, sy: tall ? 0.2 : 0.34 };
+  // While breathing, the ring on the water is what matters: it sits just above the words.
+  if (v.breathing) return { ...idle, x: next.x * 0.6, y: tall ? 1.9 : 2.25, z: next.z + 7.6, sx: tall ? 0.5 : 0.7, sy: tall ? 0.12 : 0.27 };
   return { ...idle, x: next.x * 0.6, y: 1.34, z: next.z + gap, sx: tall ? 0.5 : 0.68, sy: tall ? 0.205 : 0.46 };
 }
 

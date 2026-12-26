@@ -5,6 +5,7 @@ import {
   InstancedBufferAttribute,
   InstancedMesh,
   LatheGeometry,
+  MathUtils,
   Matrix4,
   PlaneGeometry,
   Quaternion,
@@ -14,9 +15,13 @@ import {
 } from "three";
 import { AIR_GLSL, HAZE, air } from "./atmosphere";
 import { seeded } from "./geometry";
+import { GATE, stoneAt } from "./layout";
+import { motion } from "./Rig";
 import { useWorld, type WorldLantern, type WorldPick } from "./state";
 
 const MOST = 160;
+/** Seconds a thought takes to leave: from your feet, through the gate, out of sight. */
+const DRIFT = 18;
 
 /** Where a light floats. Decided once by its seed; it never moves or goes out. */
 export function lanternSpot(seed: number): Vector3 {
@@ -106,6 +111,7 @@ export function Lanterns({ onPick }: { onPick: (p: WorldPick) => void }) {
   const parts = useMemo(() => build(), []);
   const shown = useRef<WorldLantern[]>([]);
   const grow = useRef<number[]>([]);
+  const drift = useRef<{ at: number | null; from: Vector3 }>({ at: null, from: new Vector3() });
 
   useEffect(() => () => parts.dispose(), [parts]);
 
@@ -119,11 +125,35 @@ export function Lanterns({ onPick }: { onPick: (p: WorldPick) => void }) {
     const seeds = parts.seeds.array as Float32Array;
     list.forEach((l, i) => (seeds[i] = l.seed));
     parts.seeds.needsUpdate = true;
+    // One place is kept for a thought on its way out.
+    seeds[list.length] = 0.37;
     parts.body.count = parts.glow.count = list.length;
     place(parts, list, grow.current);
   }, [lanterns, parts]);
 
   useFrame((_, dt) => {
+    const { setDownAt, stone, calm } = useWorld.getState();
+    const gone = setDownAt === null ? 1 : (performance.now() - setDownAt) / 1000 / DRIFT;
+    const list = shown.current.length;
+    if (gone >= 0 && gone < 1 && !calm) {
+      if (drift.current.at !== setDownAt) drift.current = { at: setDownAt, from: stoneAt(stone + 1).add(new Vector3(0.75, 0, 0.9)) };
+      // A push out over the water, then it lifts: through the ring and away.
+      const t = 1 - Math.pow(1 - gone, 1.35);
+      const { from } = drift.current;
+      const a = (1 - t) * (1 - t);
+      const b = 2 * (1 - t) * t;
+      const c = t * t;
+      spot.set(from.x * a + 0.3 * b + away.x * c, away.y * c, from.z * a - 8 * b + away.z * c);
+      spot.x += Math.sin(gone * 7) * 0.18 * (1 - gone);
+      const size = Math.min(1, gone * 14) * (1 - MathUtils.smoothstep(gone, 0.8, 1));
+      matrix.compose(spot, still, scale.setScalar(Math.max(0.001, size)));
+      parts.body.setMatrixAt(list, matrix);
+      parts.glow.setMatrixAt(list, matrix);
+      parts.body.instanceMatrix.needsUpdate = parts.glow.instanceMatrix.needsUpdate = true;
+      parts.body.count = parts.glow.count = list + 1;
+      motion.busy = true;
+    } else if (parts.glow.count !== list) parts.body.count = parts.glow.count = list;
+
     let moving = false;
     for (let i = 0; i < grow.current.length; i++) {
       const g = grow.current[i]!;
@@ -171,7 +201,7 @@ function build(): Parts {
     [0.086, 0.34],
   ].map(([x, y]) => new Vector2(x, y));
   const geometry = new LatheGeometry(outline, 14);
-  const seeds = new InstancedBufferAttribute(new Float32Array(MOST), 1);
+  const seeds = new InstancedBufferAttribute(new Float32Array(MOST + 1), 1);
   geometry.setAttribute("aSeed", seeds);
   const quad = new PlaneGeometry(2, 2);
   quad.setAttribute("aSeed", seeds);
@@ -187,8 +217,8 @@ function build(): Parts {
     depthTest: false,
     blending: AdditiveBlending,
   });
-  const body = new InstancedMesh(geometry, paper, MOST);
-  const glow = new InstancedMesh(quad, light, MOST);
+  const body = new InstancedMesh(geometry, paper, MOST + 1);
+  const glow = new InstancedMesh(quad, light, MOST + 1);
   body.count = glow.count = 0;
   body.frustumCulled = glow.frustumCulled = false;
   glow.renderOrder = 5;
@@ -208,6 +238,8 @@ function build(): Parts {
   };
 }
 
+const spot = new Vector3();
+const away = new Vector3(-1.6, 9.5, GATE.z - 44);
 const matrix = new Matrix4();
 const still = new Quaternion();
 const scale = new Vector3();

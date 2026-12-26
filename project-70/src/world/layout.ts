@@ -1,5 +1,5 @@
 import { Vector3 } from "three";
-import type { PlaceKey } from "./state";
+import { type PlaceKey, STONES } from "./state";
 
 /**
  * Where things are, in metres. The gate is a half circle standing in the
@@ -12,8 +12,6 @@ export const GATE_RADIUS = 3.6;
 /** First stone: where UNBLOCK begins. */
 export const FIRST_STONE = new Vector3(0, 0, 5.4);
 
-/** Stones run from the near shore to the gate. */
-export const STONES = 9;
 export function stoneAt(index: number): Vector3 {
   const t = index / (STONES - 1);
   // A slight wander, so the path feels walked rather than ruled.

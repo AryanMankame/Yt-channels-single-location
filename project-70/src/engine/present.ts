@@ -117,8 +117,8 @@ export function present(s: Session, ctx: Ctx): Screen {
     }
     case "close": {
       const last = s.runs.findLast((r) => r.kind !== "ask");
-      const say = last?.outcome === "helped" ? "Good. That's enough for now." : last?.outcome === "a_little" ? "A little counts. That's enough for now." : "That's enough for now.";
-      return { ...base, kind: "close", say, more_left: options(s, ctx).length > 0 };
+      const lead = last?.outcome === "helped" ? "Good." : last?.outcome === "a_little" ? "A little counts." : undefined;
+      return { ...base, kind: "close", lead, say: "That's enough for now.", more_left: options(s, ctx).length > 0 };
     }
     case "support":
       return {

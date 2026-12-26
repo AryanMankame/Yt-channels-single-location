@@ -8,6 +8,9 @@ import type { BreathPattern } from "@/lib/breath";
 export const PLACES = ["sanctuary", "training", "observatory", "arena", "archive"] as const;
 export type PlaceKey = (typeof PLACES)[number];
 
+/** Stones run from the near shore to the gate. */
+export const STONES = 9;
+
 /** What the person is doing, in the only terms the scene needs. */
 export type WorldMode = "idle" | "choosing" | "step" | "arrived";
 

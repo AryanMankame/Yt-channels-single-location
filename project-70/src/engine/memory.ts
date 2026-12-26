@@ -88,7 +88,7 @@ export function homeLine(now: number, hour: number, history: Session[], setDowns
     .find((s) => s.runs.some((r) => r.outcome === "helped"));
   if (recent) {
     const run = recent.runs.findLast((r) => r.outcome === "helped")!;
-    return { kind: "evidence", say: `Last time, this helped: ${titleOf(run.key).toLowerCase()}.`, sessionId: recent.id };
+    return { kind: "evidence", say: `“${titleOf(run.key)}” helped last time.`, sessionId: recent.id };
   }
   if (hour < 5 || hour >= 22) return { kind: "still", say: "Nothing is needed from you tonight." };
   if (hour < 11) return { kind: "still", say: "Nothing is needed from you yet." };

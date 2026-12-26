@@ -109,7 +109,7 @@ export const BODY = [
     effort: 0,
     prior: 0.6,
     basis:
-      "Unfinished things keep coming back until there is a plan for them, and writing them down is enough of a plan (Masicampo and Baumeister, 2011). Then the day gets an ending.",
+      "Unfinished things keep intruding until there is a specific plan for them (Masicampo and Baumeister, 2011). Here the plan is one line, handed back in the morning. Then the day gets an ending.",
     first: "keep",
     steps: {
       keep: {
@@ -130,7 +130,7 @@ export const BODY = [
     effort: 0,
     prior: 0.62,
     basis:
-      "Two breaths in and one long breath out. In a month-long trial, five minutes a day of this lifted mood and slowed breathing more than the same time spent on mindfulness (Balban and colleagues, 2023). For some people attention on breathing makes things louder, so it checks and changes course.",
+      "Two breaths in and one long breath out. In a randomised trial, five minutes a day of this lifted mood and slowed breathing more than the same time spent on mindfulness (Balban and colleagues, 2023). For some people attention on breathing makes things louder, so it checks and changes course.",
     first: "breath",
     steps: {
       breath: {

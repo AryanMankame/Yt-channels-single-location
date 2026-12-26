@@ -26,6 +26,11 @@ if (q.has("breath")) {
   useWorld.getState().show({ breath: { pattern: { in: 4, out: 400 }, cycles: 1, startedAt: performance.now() - 0 } });
 }
 
+if (q.has("setdown")) {
+  // Hold a thought part of the way out: seconds since it was let go.
+  setInterval(() => useWorld.getState().show({ setDownAt: performance.now() - number("setdown", 0) * 1000 }), 50);
+}
+
 const w = window as unknown as { world: typeof useWorld; ready: boolean; failed?: string; three: () => unknown };
 w.world = useWorld;
 w.three = () => _roots.get(document.querySelector("canvas")!)?.store.getState();

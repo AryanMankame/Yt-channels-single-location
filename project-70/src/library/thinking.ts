@@ -71,7 +71,7 @@ export const THINKING = [
     effort: 0,
     prior: 0.62,
     basis:
-      "Giving a worry an appointment works better than ordering it to stop. Postponing worry to a set time reduces how often it intrudes (Borkovec and colleagues, 1983, and later trials).",
+      "Giving a worry an appointment works better than ordering it to stop. Postponing worry to a set time reduces how often and how long people worry (Borkovec and colleagues, 1983; seven trials pooled by Dippel and colleagues, 2024). It may do less for severe, constant worry.",
     first: "what",
     steps: {
       what: {
@@ -102,7 +102,7 @@ export const THINKING = [
     effort: 1,
     prior: 0.58,
     basis:
-      "Stepping back and seeing your own situation as another person's makes judgement wiser and feelings less sharp (Kross and Ayduk's work on self-distancing).",
+      "People reason more wisely about a friend's problem than their own, and stepping back closes the gap (Grossmann and Kross, 2014). Distance also takes the edge off the feeling (Ayduk and Kross, 2010).",
     first: "picture",
     steps: {
       picture: { kind: "do", say: "Picture someone you like, with exactly this problem, sitting across from you.", done: "Got them", smaller: "young" },
@@ -231,7 +231,7 @@ export const THINKING = [
     effort: 0,
     prior: 0.52,
     basis:
-      "Hearing a thought as words, rather than as the truth, makes it less believable and less painful (cognitive defusion, Masuda and colleagues, 2004). It feels silly. That's partly why it works.",
+      "Hears a thought as words rather than as the truth. A close relative of this made harsh thoughts less believable and less painful in a small study (cognitive defusion, Masuda and colleagues, 2004). It feels silly. That's part of it.",
     first: "having",
     steps: {
       having: { kind: "do", say: "Say the thought again, but start with: I'm having the thought that...", done: "Said it" },

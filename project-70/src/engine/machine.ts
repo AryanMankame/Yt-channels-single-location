@@ -33,7 +33,8 @@ import type {
 export const COACH_TURNS = 4;
 const HOUR = 3_600_000;
 
-export function begin(entry: EntryKey, ctx: Ctx): Next {
+/** `opener` starts one particular script ("run:<key>") instead of the usual opening. */
+export function begin(entry: EntryKey, ctx: Ctx, opener: string = OPENERS[entry]): Next {
   const session: Session = {
     id: ctx.newId(),
     entry,
@@ -49,7 +50,7 @@ export function begin(entry: EntryKey, ctx: Ctx): Next {
     turns: 0,
     tick: 0,
   };
-  return { session: follow(session, OPENERS[entry], ctx), effects: [] };
+  return { session: follow(session, opener, ctx), effects: [] };
 }
 
 export function advance(current: Session, event: Event, ctx: Ctx): Next {

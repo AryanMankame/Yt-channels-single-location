@@ -2,10 +2,10 @@ import { type ThreeEvent, useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import { type Group, type Mesh, MeshBasicMaterial, type Texture } from "three";
 import { arcBeam, steppingStone } from "./geometry";
-import { STONES, stoneAt } from "./layout";
+import { stoneAt } from "./layout";
 import { stoneMaterial } from "./materials";
 import { ripple } from "./ripples";
-import { useWorld, type WorldPick } from "./state";
+import { STONES, useWorld, type WorldPick } from "./state";
 import { ACCENT, beacon } from "./Water";
 
 const TOP = 0.13;

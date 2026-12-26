@@ -14,7 +14,7 @@ export const EATING = [
     effort: 0,
     prior: 0.56,
     basis:
-      "Tells hunger from boredom, stress and habit, with eating always allowed. Attention during the first bites is the part with evidence: people who eat attentively tend to eat less later (Robinson and colleagues, 2013).",
+      "Tells hunger from boredom, stress and habit, with eating always allowed. Attention is the part with evidence: people eat more, then and later, when they eat distracted (Robinson and colleagues, 2013).",
     first: "last",
     steps: {
       last: {
@@ -105,7 +105,7 @@ export const EATING = [
     effort: 0,
     prior: 0.64,
     basis:
-      "The danger after overeating is the reaction to it: guilt, then skipping, then the next one. Treating it as over, and eating normally at the normal time, breaks that loop (the abstinence violation effect, Marlatt and Gordon).",
+      "The trouble after overeating is often the reaction to it: guilt, then skipping, then the next one (what Marlatt and Gordon called the abstinence violation effect; findings for food are mixed). Treating it as over, and eating normally at the normal time, leaves nothing to react to.",
     first: "over",
     steps: {
       over: { kind: "tell", say: "You ate more than you wanted to. It's over, and nothing has to be paid back.", done: "Okay" },

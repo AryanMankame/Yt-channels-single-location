@@ -9,7 +9,7 @@ export const SELF = [
     effort: 0,
     prior: 0.6,
     basis:
-      "People judge themselves against others most when there's no other yardstick (Festinger, 1954), and mostly come away feeling worse (Gerber and colleagues, 2018). This separates what happened to them from what was concluded about you, then looks for anything worth keeping.",
+      "People judge themselves against others when there's no other yardstick (Festinger, 1954). They tend to pick someone ahead of them and come away rating themselves lower (Gerber and colleagues, 2018). This separates what happened to them from what was concluded about you, then looks for anything worth keeping.",
     first: "what",
     steps: {
       what: {
@@ -323,7 +323,7 @@ export const SELF = [
     effort: 1,
     prior: 0.62,
     basis:
-      "How moving feels while you do it says a lot about whether you will keep doing it (Rhodes and Kates, 2015). A small game with a number in it gets a body going without it being exercise.",
+      "How moving feels while you do it, not afterwards, is linked to whether people keep doing it (Rhodes and Kates, 2015). A small game with a number in it gets a body going without it being exercise.",
     first: "play",
     steps: {
       play: { kind: "do", say: "{play|Pick something you'd do even if it never improved you. Two minutes of it.}", done: "Did it", smaller: "hold" },

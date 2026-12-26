@@ -29,7 +29,7 @@ export const PEOPLE = [
     effort: 1,
     prior: 0.58,
     basis:
-      "Contact helps on bad days, and people reliably underestimate how much others like hearing from them (Liu and colleagues, 2022). It doesn't have to be a conversation about how you are.",
+      "Company is often what a bad day is missing, and people reliably underestimate how much others like hearing from them (Liu and colleagues, 2022). It doesn't have to be a conversation about how you are.",
     first: "who",
     steps: {
       who: { kind: "do", say: "Who's easy to be around? Think of one person.", done: "Got someone", smaller: "anyone" },

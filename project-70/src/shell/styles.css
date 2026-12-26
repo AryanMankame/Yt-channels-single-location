@@ -1,0 +1,346 @@
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/instrument-sans/index.css";
+@import "tailwindcss" source("../");
+
+/*
+ * One rule holds the palette together: lime means "help is here" or "the next
+ * step", and nothing else is ever lime. Lanterns and memories are amber.
+ */
+@theme {
+  --color-*: initial;
+  --color-ink: #050d0e;
+  --color-deep: #081615;
+  --color-panel: #0b1b1acc;
+  --color-solid: #0c1d1c;
+  --color-line: #e3f0ea24;
+  --color-edge: #e3f0ea3d;
+  --color-text: #eef4f0;
+  --color-soft: #b4c6bf;
+  --color-quiet: #93a8a0;
+  --color-lime: #cdf76a;
+  --color-lime-ink: #101f08;
+  --color-amber: #f3b877;
+  --color-transparent: transparent;
+  --font-voice: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --font-ui: "Instrument Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --breakpoint-wide: 60rem;
+  --ease-settle: cubic-bezier(0.22, 0.8, 0.28, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-text);
+    font-family: var(--font-ui);
+    font-synthesis: none;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: dark;
+  }
+  body {
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+  button,
+  a,
+  label {
+    touch-action: manipulation;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+  }
+  /* Headings receive focus when the screen changes, for screen readers. Nobody clicked them. */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+  ::selection {
+    background: #cdf76a55;
+  }
+}
+
+@utility voice {
+  font-family: var(--font-voice);
+  font-weight: 340;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+@utility pad-x {
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
+
+/* ------------------------------------------------------------- the picture */
+
+.still {
+  position: absolute;
+  inset: 0;
+  background-color: #02080c;
+  background-size: cover;
+  background-position: 50% 0;
+  transition: transform 1.4s var(--ease-settle);
+}
+/* The words move in from below, so the picture makes room. */
+.still[data-near="1"] {
+  transform: translateY(-21%);
+  box-shadow: 0 40vh 0 #02070a;
+}
+
+.still { background-image: url("./stills/sanctuary-night-tall.webp"); }
+[data-sky="dawn"] .still { background-image: url("./stills/sanctuary-dawn-tall.webp"); }
+[data-sky="day"] .still { background-image: url("./stills/sanctuary-day-tall.webp"); }
+[data-sky="dusk"] .still { background-image: url("./stills/sanctuary-dusk-tall.webp"); }
+.still[data-place="training"] { background-image: url("./stills/training-night-tall.webp"); }
+.still[data-place="observatory"] { background-image: url("./stills/observatory-night-tall.webp"); }
+.still[data-place="arena"] { background-image: url("./stills/arena-night-tall.webp"); }
+.still[data-place="archive"] { background-image: url("./stills/archive-night-tall.webp"); }
+:is([data-sky="day"], [data-sky="dawn"]) .still[data-place="training"] { background-image: url("./stills/training-day-tall.webp"); }
+:is([data-sky="day"], [data-sky="dawn"]) .still[data-place="observatory"] { background-image: url("./stills/observatory-day-tall.webp"); }
+:is([data-sky="day"], [data-sky="dawn"]) .still[data-place="arena"] { background-image: url("./stills/arena-day-tall.webp"); }
+:is([data-sky="day"], [data-sky="dawn"]) .still[data-place="archive"] { background-image: url("./stills/archive-day-tall.webp"); }
+
+@media (min-aspect-ratio: 95/100) {
+  .still { background-position: 50% 45%; }
+  .still[data-near="1"] { transform: translateX(19%) scale(1.02); box-shadow: -40vw 0 0 #02070a; }
+  .still { background-image: url("./stills/sanctuary-night-wide.webp"); }
+  [data-sky="dawn"] .still { background-image: url("./stills/sanctuary-dawn-wide.webp"); }
+  [data-sky="day"] .still { background-image: url("./stills/sanctuary-day-wide.webp"); }
+  [data-sky="dusk"] .still { background-image: url("./stills/sanctuary-dusk-wide.webp"); }
+  .still[data-place="training"] { background-image: url("./stills/training-night-wide.webp"); }
+  .still[data-place="observatory"] { background-image: url("./stills/observatory-night-wide.webp"); }
+  .still[data-place="arena"] { background-image: url("./stills/arena-night-wide.webp"); }
+  .still[data-place="archive"] { background-image: url("./stills/archive-night-wide.webp"); }
+  :is([data-sky="day"], [data-sky="dawn"]) .still[data-place="training"] { background-image: url("./stills/training-day-wide.webp"); }
+  :is([data-sky="day"], [data-sky="dawn"]) .still[data-place="observatory"] { background-image: url("./stills/observatory-day-wide.webp"); }
+  :is([data-sky="day"], [data-sky="dawn"]) .still[data-place="arena"] { background-image: url("./stills/arena-day-wide.webp"); }
+  :is([data-sky="day"], [data-sky="dawn"]) .still[data-place="archive"] { background-image: url("./stills/archive-day-wide.webp"); }
+}
+
+/* The live world, faded in over the still once it has really drawn. */
+.world {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+.world[data-on="1"] {
+  opacity: 1;
+}
+/* With calm motion, views change behind a short veil instead of flying. */
+.world-cut {
+  position: absolute;
+  inset: 0;
+  background: #071312;
+  animation: cut 0.6s both;
+  pointer-events: none;
+}
+@keyframes cut {
+  0%, 100% { opacity: 0; }
+  40%, 55% { opacity: 1; }
+}
+
+/* Words are always read against darkness, whatever the sky is doing. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.scrim[data-on="1"] { opacity: 1; }
+.scrim-home { background: linear-gradient(to bottom, #040c0dc4, #040c0d80 8%, transparent 20%); }
+.scrim-near { background: linear-gradient(to bottom, #040c0de0 0, #040c0da6 8%, transparent 21%); }
+.scrim-list { background: linear-gradient(to bottom, #040c0de0 0, #040c0da6 8%, #040c0dd9 24%, #040b0cf0 40%); }
+.scrim-page { background: linear-gradient(to bottom, #040c0dc4 0, #040c0d73 12%, #040c0d73 20%, #040c0de6 37%, #040b0cf5 60%); }
+/* Once a page is scrolled, its words are over the sky as well. */
+.scrim-deep { background: #040b0ce6; }
+[data-deep="1"] .scrim-deep { opacity: 1; }
+
+/* In a session the darkness belongs to the words, so it starts just above them. */
+.words { isolation: isolate; }
+.words:not(.fixed) { position: relative; }
+.words::before {
+  content: "";
+  position: absolute;
+  inset: -6.5rem 0 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, transparent, #040c0dcc 5.5rem, #040b0cf2 9rem);
+  pointer-events: none;
+}
+@media (min-width: 60rem) and (min-aspect-ratio: 95/100) {
+  .words:not(.words-low)::before { display: none; }
+  .scrim-home { background: linear-gradient(to bottom, #040c0de6, #040c0dad 7%, transparent 22%); }
+  .scrim-near, .scrim-list, .scrim-page { background: linear-gradient(to right, #040b0cf5 0, #040b0ceb 38%, #040b0c8c 54%, transparent 72%), linear-gradient(to bottom, #040c0dd1, #040c0d8c 7%, transparent 22%); }
+}
+
+/* -------------------------------------------------------------- the pieces */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 1.75rem;
+  font-size: 1.0625rem;
+  font-weight: 560;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.18s, border-color 0.18s, color 0.18s, transform 0.18s var(--ease-settle), opacity 0.18s;
+}
+.btn:active { transform: scale(0.982); }
+.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
+.btn-step { background: var(--color-lime); color: var(--color-lime-ink); }
+.btn-step:hover:not(:disabled) { background: #d9fc83; }
+.btn-ghost { border: 1px solid var(--color-edge); color: var(--color-text); background: #0b1b1a66; }
+.btn-ghost:hover:not(:disabled) { border-color: #e3f0ea70; background: #12282699; }
+.btn-text {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  white-space: nowrap;
+  color: var(--color-soft);
+  font-size: 1rem;
+  font-weight: 480;
+}
+.btn-text:hover { color: var(--color-text); }
+
+/* The one thing that is on every screen. It breathes, very slightly. */
+.beacon { position: relative; min-height: 3.75rem; border-radius: 2rem; font-size: 1.1875rem; font-weight: 600; letter-spacing: 0.005em; }
+.beacon::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  background: #cdf76a;
+  filter: blur(16px);
+  opacity: 0.22;
+  z-index: -1;
+  animation: breathe 7s ease-in-out infinite;
+}
+@keyframes breathe { 50% { opacity: 0.42; } }
+
+.choice {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.8rem 1.15rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1.1rem;
+  background: var(--color-panel);
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  text-align: left;
+  transition: background-color 0.16s, border-color 0.16s, transform 0.18s var(--ease-settle);
+}
+.choice:hover { border-color: var(--color-edge); background: #102523d9; }
+.choice:active { transform: scale(0.988); border-color: #cdf76a80; }
+
+/* The nine ways in: a list the hand can learn, not a wall of cards. */
+.way {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.55rem 0.15rem;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 1.0938rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  transition: padding 0.25s var(--ease-settle), color 0.15s;
+}
+.way:hover, .way:active { color: var(--color-lime); padding-left: 0.55rem; }
+
+.card { border: 1px solid var(--color-line); border-radius: 1.35rem; background: var(--color-panel); }
+.field {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.85rem 1.05rem;
+  border: 1px solid var(--color-edge);
+  border-radius: 1.1rem;
+  background: #07131299;
+  color: var(--color-text);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  resize: none;
+}
+.field::placeholder { color: var(--color-quiet); }
+.field:focus-visible { outline-offset: 0; }
+
+.switch { position: relative; flex: none; width: 3.1rem; height: 1.85rem; border-radius: 1rem; background: #e3f0ea2e; transition: background-color 0.2s; }
+.switch::after { content: ""; position: absolute; top: 0.2rem; left: 0.2rem; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--color-text); transition: transform 0.22s var(--ease-settle); }
+[aria-checked="true"] > .switch { background: #7f9c42; }
+[aria-checked="true"] > .switch::after { transform: translateX(1.25rem); }
+
+/* New words settle in. Nothing slides far, nothing bounces. */
+.settle { animation: settle 0.5s var(--ease-settle) both; }
+.settle-2 { animation: settle 0.55s 0.09s var(--ease-settle) both; }
+.settle-3 { animation: settle 0.6s 0.18s var(--ease-settle) both; }
+@keyframes settle { from { opacity: 0; transform: translateY(10px); } }
+
+dialog.sheet {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 88dvh;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-bottom: 0;
+  border-radius: 1.6rem 1.6rem 0 0;
+  background: var(--color-solid);
+  color: var(--color-text);
+  overflow: hidden;
+}
+dialog.sheet[open] { display: flex; flex-direction: column; animation: rise 0.42s var(--ease-settle) both; }
+dialog.sheet::backdrop { background: #02070ab3; animation: settle 0.3s both; }
+@keyframes rise { from { transform: translateY(2.5rem); opacity: 0; } }
+@media (min-width: 60rem) {
+  dialog.sheet { inset: 0; margin: auto; width: 34rem; height: fit-content; border: 1px solid var(--color-line); border-radius: 1.6rem; }
+}
+
+/* The breath, drawn, for when there is no water to draw it on. */
+.breath-ring {
+  --fill: 0;
+  width: 7.5rem;
+  height: 7.5rem;
+  margin: 0 0 1.1rem 0.4rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-lime);
+  background: radial-gradient(circle, #cdf76a24, transparent 68%);
+  opacity: calc(0.45 + var(--fill) * 0.55);
+  transform: scale(calc(0.5 + var(--fill) * 0.5));
+  transform-origin: 0 100%;
+}
+[data-world="live"] .breath-ring { display: none; }
+
+/* A light on the still picture, for people who don't run the 3D world. */
+.spark {
+  position: absolute;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -1.375rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe2b0 0 7%, #f3a754cc 11%, #f3a75433 26%, transparent 58%);
+}
+
+/* ------------------------------------------------------------ calm motion */
+
+[data-calm="1"] *, [data-calm="1"] *::before, [data-calm="1"] *::after { transition-duration: 0.01s !important; }
+[data-calm="1"] .settle, [data-calm="1"] .settle-2, [data-calm="1"] .settle-3, [data-calm="1"] dialog.sheet[open] { animation-name: fade; animation-delay: 0s; animation-duration: 0.25s; }
+[data-calm="1"] .beacon::before { animation: none; opacity: 0.3; }
+@keyframes fade { from { opacity: 0; } }
+
+@media (forced-colors: active) {
+  .btn, .choice, .card, .field, .switch { border: 1px solid ButtonBorder; }
+}
+@media print {
+  .stage, .bar { display: none; }
+}
