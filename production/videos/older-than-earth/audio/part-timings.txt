@@ -1,0 +1,10 @@
+part1 start 0.00 len 27.84 was -17.1 LUFS
+part2 start 28.44 len 47.92 was -16.8 LUFS
+part3 start 76.96 len 35.25 was -18.2 LUFS
+part4 start 112.81 len 37.73 was -18.5 LUFS
+part5 start 151.14 len 27.94 was -20.3 LUFS
+part6 start 179.68 len 30.48 was -17.0 LUFS
+part7 start 210.76 len 57.90 was -17.8 LUFS
+part8 start 269.26 len 59.59 was -18.4 LUFS
+part9 start 329.45 len 32.11 was -17.9 LUFS
+total 361.56075
