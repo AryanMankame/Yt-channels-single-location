@@ -7,7 +7,7 @@ import { Sync, type SyncState } from "@/data/sync";
 import { record, type Store, type StoredRecord } from "@/data/types";
 import { advance, begin, type Ctx, type Effect, type EntryKey, type Event, lights, type Profile, RESUME_FOR, type Session, type SetDown } from "@/engine";
 import { useWorld } from "@/world/state";
-import type { Host, Who } from "./host";
+import type { Dictation, Host, Who } from "./host";
 
 /** Choices about this screen, not about the person. They stay on the device. */
 export interface Prefs {
@@ -17,6 +17,8 @@ export interface Prefs {
   speak: boolean;
   /** The 3D world was too much for this device, so it was switched to the still picture. */
   slow?: boolean;
+  /** The person's own choice about the coach. Unset: on, unless this host has to ask first. */
+  coach?: boolean;
 }
 
 export interface AppState {
@@ -30,11 +32,17 @@ export interface AppState {
   setDowns: SetDown[];
   profile: Profile;
   prefs: Prefs;
+  /** The coach can be used right now, and is wanted. */
   coach: boolean;
+  /** It can be used right now, wanted or not. */
+  coachHere: boolean;
+  dictation: Dictation | null;
   sync: SyncState;
   who: Who | null;
   /** Someone asked for a person before starting anything. */
   person: boolean;
+  /** Words typed but not sent, and the screen they belong to. They survive the page being dropped. */
+  unsent: { on: string; text: string } | null;
   /** The light that was just lit. */
   lit: string | null;
   /** What was last sent to the coach, for anyone who wants to look. */
@@ -47,6 +55,9 @@ export interface AppState {
   send(event: Event): void;
   putAside(): void;
   pickUp(): void;
+  type(on: string, text: string): void;
+  /** False when this host asked the person, and they said no. */
+  switchCoach(on: boolean): Promise<boolean>;
   needPerson(on: boolean): void;
   /** The new light has been noticed. */
   seen(): void;
@@ -64,6 +75,26 @@ const EMPTY: Profile = { activities: [], shareAbout: false };
 const CALM: Prefs = { world: "auto", motion: "auto", quality: "auto", speak: false };
 /** An answer that arrives in a blink feels like it wasn't thought about, and cuts the breath short. */
 const LEAST_WAIT = 2600;
+
+/** Only for this tab, and gone as soon as they are sent. */
+const UNSENT = "project-70/unsent";
+function unsentWas(): AppState["unsent"] {
+  try {
+    const was = JSON.parse(sessionStorage.getItem(UNSENT) ?? "null") as AppState["unsent"];
+    return typeof was?.on === "string" && typeof was.text === "string" ? was : null;
+  } catch {
+    return null;
+  }
+}
+function keepUnsent(unsent: AppState["unsent"]): AppState["unsent"] {
+  try {
+    if (unsent) sessionStorage.setItem(UNSENT, JSON.stringify(unsent));
+    else sessionStorage.removeItem(UNSENT);
+  } catch {
+    // Some private windows refuse. The words are still on the screen.
+  }
+  return unsent;
+}
 
 const pause = (ms: number) => new Promise<void>((ok) => setTimeout(ok, ms));
 export const hourOf = (t: number) => {
@@ -95,6 +126,7 @@ export const useApp = create<AppState>((set, get) => {
 
   const adopt = (session: Session, effects: Effect[]) => {
     keep(record("session", session));
+    set({ unsent: keepUnsent(null) });
     if (session.status === "open") set({ open: session, aside: false });
     else {
       const history = [...get().history.filter((s) => s.id !== session.id), session];
@@ -153,6 +185,12 @@ export const useApp = create<AppState>((set, get) => {
     for (const session of left) keep(record("session", session));
   };
 
+  const findCoach = async () => {
+    const provider = get().host?.coach;
+    const here = (await provider?.ready()) ?? false;
+    set({ coachHere: here, coach: here && (get().prefs.coach ?? !provider?.ask) });
+  };
+
   const profileRecord = (profile: Profile) => record("profile", { ...profile, id: "me", updatedAt: Date.now() });
 
   return {
@@ -165,9 +203,12 @@ export const useApp = create<AppState>((set, get) => {
     profile: EMPTY,
     prefs: CALM,
     coach: false,
+    coachHere: false,
+    dictation: null,
     sync: { status: "off" },
     who: null,
     person: false,
+    unsent: null,
     lit: null,
     lastBrief: null,
     host: null,
@@ -175,7 +216,8 @@ export const useApp = create<AppState>((set, get) => {
     async boot(host) {
       if (booted) return;
       booted = true;
-      set({ host });
+      set({ host, unsent: unsentWas() });
+      void host.dictation.then((dictation) => set({ dictation }));
       store = await openStore();
       opened();
       const prefs = await store.getMeta<Partial<Prefs>>("prefs").catch(() => undefined);
@@ -183,7 +225,7 @@ export const useApp = create<AppState>((set, get) => {
       await load().catch(() => set({ durable: false }));
       set({ phase: "ready" });
 
-      void host.coach?.ready().then((coach) => set({ coach }));
+      void findCoach();
       host.account?.watch((who) => {
         if (who?.id === get().who?.id) return;
         sync?.stop();
@@ -192,7 +234,7 @@ export const useApp = create<AppState>((set, get) => {
         if (!who) return;
         sync = new Sync(store, host.account!.remote(who), (state) => set({ sync: state }), () => void load());
         void sync.run();
-        void host.coach?.ready().then((coach) => set({ coach }));
+        void findCoach();
       });
       addEventListener("online", () => sync?.nudge(300));
       document.addEventListener("visibilitychange", () => {
@@ -233,6 +275,14 @@ export const useApp = create<AppState>((set, get) => {
 
     putAside: () => set({ aside: true }),
     pickUp: () => set({ aside: false }),
+    type: (on, text) => set({ unsent: keepUnsent(text ? { on, text } : null) }),
+    async switchCoach(on) {
+      const provider = get().host?.coach;
+      const allowed = on && provider?.ask ? await provider.ask() : true;
+      get().savePrefs({ coach: on && allowed });
+      set({ coach: on && allowed && get().coachHere });
+      return allowed;
+    },
     needPerson: (person) => set({ person }),
     seen: () => set({ lit: null }),
     letGo() {
@@ -300,6 +350,7 @@ export const useApp = create<AppState>((set, get) => {
       sync?.stop();
       await writing;
       await store.erase();
+      set({ unsent: keepUnsent(null), coach: get().coachHere && !host?.coach?.ask });
       set({ history: [], open: null, aside: false, setDowns: [], profile: EMPTY, prefs: CALM, lit: null, lastBrief: null, sync: { status: "off" } });
       if (who && host?.account) {
         sync = new Sync(store, host.account.remote(who), (state) => set({ sync: state }), () => void load());

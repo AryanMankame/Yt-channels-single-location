@@ -14,9 +14,9 @@ interface Props {
 
 /** A place for words, typed or spoken. Never the only way forward. */
 export function Words({ label, placeholder, value, onChange, onEnter, rows = 3 }: Props) {
-  const host = useApp((s) => s.host);
+  const dictation = useApp((s) => s.dictation);
   const [before, setBefore] = useState("");
-  const mic = useDictation(host?.dictation, (text) => onChange([before, text].filter(Boolean).join(" ").slice(0, 600)));
+  const mic = useDictation(dictation, (text) => onChange([before, text].filter(Boolean).join(" ").slice(0, 600)));
   return (
     <div>
       <div className="relative">

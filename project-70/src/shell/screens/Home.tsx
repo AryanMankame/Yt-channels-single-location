@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { homeLine } from "@/engine";
 import { useWorld } from "@/world/state";
+import { liftFor } from "@/world/still";
 import { hourOf, useApp } from "../app";
 import { UNDER_BAR } from "../Bar";
 import { useArrival } from "../hooks";
@@ -11,7 +12,7 @@ import { useNav } from "../nav";
  * that was due back, an unfinished moment, something that helped, or nothing.
  */
 export function Home({ onLook }: { onLook: (id: string) => void }) {
-  const { phase, durable, history, open, setDowns, lit, coach, seen, start, pickUp, letGo, answerSetDown } = useApp();
+  const { phase, durable, who, history, open, setDowns, lit, coach, seen, start, pickUp, letGo, answerSetDown } = useApp();
   const { go } = useNav();
   const [now, setNow] = useState(0);
   const heading = useArrival<HTMLHeadingElement>("home");
@@ -38,7 +39,13 @@ export function Home({ onLook }: { onLook: (id: string) => void }) {
   useEffect(() => {
     const el = words.current;
     if (!ready || !el) return;
-    const tell = () => useWorld.getState().show({ floor: el.getBoundingClientRect().top / (document.querySelector(".stage")?.clientHeight || innerHeight) });
+    const stage = document.querySelector<HTMLElement>(".stage");
+    const tell = () => {
+      const height = stage?.clientHeight || innerHeight;
+      const floor = el.getBoundingClientRect().top / height;
+      useWorld.getState().show({ floor });
+      stage?.style.setProperty("--lift", `${(-100 * liftFor(floor, innerWidth, height)).toFixed(2)}%`);
+    };
     const watch = new ResizeObserver(tell);
     watch.observe(el);
     addEventListener("resize", tell);
@@ -103,7 +110,7 @@ export function Home({ onLook }: { onLook: (id: string) => void }) {
         </h1>
         {more && <p className="mx-auto mt-2.5 max-w-[22rem] text-[1.0313rem] leading-snug text-soft">{more}</p>}
         {acts && <div className="mt-2.5 flex flex-wrap justify-center gap-x-1">{acts}</div>}
-        {ready && !durable && (
+        {ready && !durable && !who && (
           <p role="status" className="mx-auto mt-3 max-w-[24rem] text-[0.95rem] leading-snug text-soft">
             This browser isn&apos;t keeping anything, maybe because the window is private. Unblock works, but it won&apos;t remember.
           </p>

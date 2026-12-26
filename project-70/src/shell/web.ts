@@ -14,7 +14,7 @@ export async function webHost(): Promise<Host> {
     client = createClient(URL_, KEY);
   }
   const token = async () => (client ? ((await client.auth.getSession()).data.session?.access_token ?? null) : null);
-  return { kind: "web", coach: httpCoach(token), account: client && account(client), dictation: speech(), saveFile };
+  return { kind: "web", coach: httpCoach(token), account: client && account(client), dictation: Promise.resolve(speech()), saveFile };
 }
 
 function account(client: SupabaseClient): Account {

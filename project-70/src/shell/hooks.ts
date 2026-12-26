@@ -16,7 +16,9 @@ export function useMedia(query: string): boolean {
 /** Keep the screen lit while someone breathes or waits with the phone in front of them. */
 export function useAwake(on: boolean): void {
   useEffect(() => {
-    if (!on || !navigator.wakeLock) return;
+    // Inside some frames it isn't allowed, and asking anyway only fills the console.
+    const policy = (document as Document & { featurePolicy?: { allowsFeature(name: string): boolean } }).featurePolicy;
+    if (!on || !navigator.wakeLock || policy?.allowsFeature("screen-wake-lock") === false) return;
     let lock: WakeLockSentinel | undefined;
     let over = false;
     navigator.wakeLock.request("screen").then(

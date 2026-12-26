@@ -9,12 +9,16 @@ interface Schema extends DBSchema {
 const strip = ({ dirty: _, ...rest }: StoredRecord & { dirty: 0 | 1 }): StoredRecord => rest as StoredRecord;
 const newer = (a: { updatedAt: number }, b: { updatedAt: number } | undefined) => !b || a.updatedAt > b.updatedAt;
 
+/** Longer than this and the browser's storage is stuck. Nobody waits for a database in a bad moment. */
+const STUCK = 4000;
+
 /** IndexedDB on this device. Falls back to memory so the help still works. */
-export async function openStore(name = "project-70"): Promise<Store> {
+export async function openStore(name = "project-70", patience = STUCK): Promise<Store> {
   if (typeof indexedDB === "undefined") return memoryStore();
   let db: IDBPDatabase<Schema>;
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
-    db = await openDB<Schema>(name, 1, {
+    const opening = openDB<Schema>(name, 1, {
       upgrade(d) {
         const records = d.createObjectStore("records", { keyPath: ["kind", "id"] });
         records.createIndex("kind", "kind");
@@ -24,8 +28,17 @@ export async function openStore(name = "project-70"): Promise<Store> {
       // Another tab is upgrading. Let go so it isn't stuck.
       blocking: () => db?.close(),
     });
+    const late = new Promise<null>((ok) => (timer = setTimeout(() => ok(null), patience)));
+    const first = await Promise.race([opening, late]);
+    if (!first) {
+      void opening.then((d) => d.close(), () => {});
+      return memoryStore();
+    }
+    db = first;
   } catch {
     return memoryStore();
+  } finally {
+    clearTimeout(timer);
   }
 
   return {

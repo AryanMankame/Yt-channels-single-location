@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Project 70</title>
+    <meta name="claude:search" content="A private, calm place that helps with the next step when your mind is stuck. Tap Unblock, say what is happening or just ask for help, and get one small thing to do at a time. It looks like a quiet lake with a ring-shaped gate, stepping stones and floating lanterns, in 3D, and follows the time of day. It remembers what helped. Other names for it: unblocking tool, get-unstuck helper, breathing and reset app, Sanctuary." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#040b0c" />
+    <meta name="format-detection" content="telephone=no" />
+    <script>
+      /* The right sky before the first paint. Same hours as skyAt in src/shell/Stage.tsx. */
+      (function () {
+        var d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+        document.documentElement.dataset.sky = h < 5 || h >= 20.5 ? "night" : h < 8 ? "dawn" : h < 17 ? "day" : "dusk";
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--first--></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

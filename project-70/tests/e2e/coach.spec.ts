@@ -19,7 +19,7 @@ test("the coach reads what was written, asks one thing, then offers one thing to
   });
   await at(page, 15);
   await page.goto("/settings");
-  await expect(page.getByText(/^On\. It's asked only when/)).toBeVisible();
+  await expect(page.getByRole("switch", { name: "Use the coach" })).toHaveAttribute("aria-checked", "true");
   await page.getByRole("link", { name: "Unblock", exact: true }).click();
   await page.getByRole("button", { name: "I just need help thinking" }).click();
   await page.getByRole("textbox").fill("I have two offers and keep going round and round");
@@ -40,7 +40,7 @@ test("the coach reads what was written, asks one thing, then offers one thing to
 test("a coach that fails is not something the person has to deal with", async ({ page }) => {
   await page.route("/api/coach", (route) => (route.request().method() === "GET" ? route.fulfill({ json: { ready: true } }) : route.fulfill({ status: 503, json: {} })));
   await page.goto("/settings");
-  await expect(page.getByText(/^On\. It's asked only when/)).toBeVisible();
+  await expect(page.getByRole("switch", { name: "Use the coach" })).toHaveAttribute("aria-checked", "true");
   await page.getByRole("link", { name: "Unblock", exact: true }).click();
   await page.getByRole("button", { name: "I just need help thinking" }).click();
   await page.getByRole("textbox").fill("It's all a bit much");
@@ -52,10 +52,24 @@ test("a coach that fails is not something the person has to deal with", async ({
 test("the coach noticing danger brings up people", async ({ page }) => {
   await page.route("/api/coach", (route) => route.fulfill({ json: route.request().method() === "GET" ? { ready: true } : turn({ kind: "action", reflection: "", say: "Breathe.", options: [] }, "crisis") }));
   await page.goto("/settings");
-  await expect(page.getByText(/^On\. It's asked only when/)).toBeVisible();
+  await expect(page.getByRole("switch", { name: "Use the coach" })).toHaveAttribute("aria-checked", "true");
   await page.getByRole("link", { name: "Unblock", exact: true }).click();
   await page.getByRole("button", { name: "I just need help thinking" }).click();
   await page.getByRole("textbox").fill("I've put my things in order and said my goodbyes");
   await page.getByRole("button", { name: "Go on" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("This needs a person, not an app. Please talk to someone now.");
+});
+
+test("the coach can be switched off, and stays off", async ({ page }) => {
+  let turns = 0;
+  await page.route("/api/coach", (route) => (route.request().method() === "GET" ? route.fulfill({ json: { ready: true } }) : (turns++, route.fulfill({ status: 500 }))));
+  await page.goto("/settings");
+  await page.getByRole("switch", { name: "Use the coach" }).click();
+  await page.reload();
+  await expect(page.getByRole("switch", { name: "Use the coach" })).toHaveAttribute("aria-checked", "false");
+  await page.goto("/unblock?with=think_with_me");
+  await page.getByRole("textbox").fill("Too many things at once");
+  await page.getByRole("button", { name: "Go on" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Is it more of a decision, a worry or a task?");
+  expect(turns).toBe(0);
 });

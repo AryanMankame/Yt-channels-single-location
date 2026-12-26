@@ -23,9 +23,11 @@
   --color-transparent: transparent;
   --font-voice: "Newsreader Variable", Georgia, "Times New Roman", serif;
   --font-ui: "Instrument Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --breakpoint-wide: 60rem;
   --ease-settle: cubic-bezier(0.22, 0.8, 0.28, 1);
 }
+
+/* Words beside the picture. An upright tablet is wide enough, but tall: it gets the phone's arrangement. */
+@custom-variant wide (@media (min-width: 60rem) and (min-aspect-ratio: 95/100));
 
 @layer base {
   html {
@@ -80,9 +82,12 @@
   inset: 0;
   background-color: #02080c;
   background-size: cover;
-  background-position: 50% 0;
+  /* Pinned just below the horizon, so that stays put on a screen of any shape. See src/world/still.ts. */
+  background-position: 50% 45%;
   transition: transform 1.4s var(--ease-settle);
 }
+/* At home it moves up just enough for the first stone to clear the words. */
+.still[data-place="sanctuary"] { transform: translateY(var(--lift, 0)); box-shadow: 0 20vh 0 #02070a; }
 /* The words move in from below, so the picture makes room. */
 .still[data-near="1"] {
   transform: translateY(-21%);
@@ -103,7 +108,6 @@
 :is([data-sky="day"], [data-sky="dawn"]) .still[data-place="archive"] { background-image: url("./stills/archive-day-tall.webp"); }
 
 @media (min-aspect-ratio: 95/100) {
-  .still { background-position: 50% 45%; }
   .still[data-near="1"] { transform: translateX(19%); box-shadow: -40vw 0 0 #02070a; }
   .still { background-image: url("./stills/sanctuary-night-wide.webp"); }
   [data-sky="dawn"] .still { background-image: url("./stills/sanctuary-dawn-wide.webp"); }
@@ -165,7 +169,7 @@
 .words::before {
   content: "";
   position: absolute;
-  inset: -6.5rem 0 0;
+  inset: -6.5rem calc(50% - 50vw) 0;
   z-index: -1;
   background: linear-gradient(to bottom, transparent, #040c0dcc 5.5rem, #040b0cf2 9rem);
   pointer-events: none;
@@ -178,7 +182,7 @@
 @media (min-width: 60rem) and (min-aspect-ratio: 95/100) {
   .words:not(.words-low)::before { display: none; }
   .scrim-home { background: linear-gradient(to bottom, #040c0de6, #040c0dad 7%, transparent 22%); }
-  .scrim-near, .scrim-list, .scrim-page { background: linear-gradient(to right, #040b0cf5 0, #040b0ceb 38%, #040b0c8c 54%, transparent 72%), linear-gradient(to bottom, #040c0de6, #040c0dad 7%, transparent 22%); }
+  .scrim-near, .scrim-list, .scrim-page { background: linear-gradient(to right, #040b0c 0, #040b0c 20%, #040b0ceb 38%, #040b0c8c 54%, transparent 72%), linear-gradient(to bottom, #040c0de6, #040c0dad 7%, transparent 22%); }
 }
 
 /* -------------------------------------------------------------- the pieces */
@@ -201,9 +205,7 @@
 .btn:active { transform: scale(0.982); }
 .btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 .btn-step { background: var(--color-lime); color: var(--color-lime-ink); }
-.btn-step:hover:not(:disabled) { background: #d9fc83; }
 .btn-ghost { border: 1px solid var(--color-edge); color: var(--color-text); background: #0b1b1a66; }
-.btn-ghost:hover:not(:disabled) { border-color: #e3f0ea70; background: #12282699; }
 .btn-text {
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
@@ -212,7 +214,6 @@
   font-size: 1rem;
   font-weight: 480;
 }
-.btn-text:hover { color: var(--color-text); }
 
 /* The one thing that is on every screen. It breathes, very slightly. */
 .beacon { position: relative; min-height: 3.75rem; border-radius: 2rem; font-size: 1.1875rem; font-weight: 600; letter-spacing: 0.005em; }
@@ -243,7 +244,6 @@
   text-align: left;
   transition: background-color 0.16s, border-color 0.16s, transform 0.18s var(--ease-settle);
 }
-.choice:hover { border-color: var(--color-edge); background: #102523d9; }
 .choice:active { transform: scale(0.988); border-color: #cdf76a80; }
 
 /* The nine ways in: a list the hand can learn, not a wall of cards. */
@@ -260,7 +260,17 @@
   text-decoration: none;
   transition: padding 0.25s var(--ease-settle), color 0.15s;
 }
-.way:hover, .way:active { color: var(--color-lime); padding-left: 0.55rem; }
+.way:active { color: var(--color-lime); padding-left: 0.55rem; }
+
+/* Only for a pointer that can hover. On a touch screen the last tapped spot would look chosen. */
+@media (hover: hover) {
+  .btn-step:hover:not(:disabled) { background: #d9fc83; }
+  .btn-ghost:hover:not(:disabled) { border-color: #e3f0ea70; background: #12282699; }
+  .btn-text:hover { color: var(--color-text); }
+  .choice:hover { border-color: var(--color-edge); background: #102523d9; }
+  .choice:active { border-color: #cdf76a80; }
+  .way:hover { color: var(--color-lime); padding-left: 0.55rem; }
+}
 
 .card { border: 1px solid var(--color-line); border-radius: 1.35rem; background: var(--color-panel); }
 .field {
@@ -307,7 +317,7 @@ dialog.sheet {
 dialog.sheet[open] { display: flex; flex-direction: column; animation: rise 0.42s var(--ease-settle) both; }
 dialog.sheet::backdrop { background: #02070ab3; animation: settle 0.3s both; }
 @keyframes rise { from { transform: translateY(2.5rem); opacity: 0; } }
-@media (min-width: 60rem) {
+@media (min-width: 45rem) {
   dialog.sheet { inset: 0; margin: auto; width: 34rem; height: fit-content; border: 1px solid var(--color-line); border-radius: 1.6rem; }
 }
 

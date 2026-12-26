@@ -1,6 +1,8 @@
 import "fake-indexeddb/auto";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { makeBackup } from "@/data/backup";
 import { memoryStore, openStore } from "@/data/local";
+import { readBackup } from "@/data/restore";
 import { Sync, type SyncState } from "@/data/sync";
 import { record, type Remote, type Store, type StoredRecord } from "@/data/types";
 import type { Session, SetDown } from "@/engine";
@@ -158,5 +160,48 @@ describe("sync", () => {
     a.sync.stop();
     await vi.advanceTimersByTimeAsync(60_000);
     expect(a.remote.pushes).toEqual([]);
+  });
+});
+
+describe("when the browser's storage is stuck", () => {
+  it("stops waiting and helps anyway", async () => {
+    vi.stubGlobal("indexedDB", { open: () => ({ addEventListener() {}, removeEventListener() {} }) });
+    const s = await openStore("stuck", 30);
+    vi.unstubAllGlobals();
+    expect(s.durable).toBe(false);
+    await s.put(thought("still here"));
+    expect(await s.all("set_down")).toHaveLength(1);
+  });
+});
+
+describe("a copy in a file", () => {
+  it("brings back exactly what was there, and adding it twice changes nothing", async () => {
+    const from = memoryStore();
+    await from.put(session({ id: crypto.randomUUID() }));
+    await from.put(thought("one", 1000, crypto.randomUUID()));
+    await from.put(record("profile", { id: "me", name: "Sam", activities: ["running"], shareAbout: false, updatedAt: 5 }));
+    await from.put({ kind: "set_down", id: crypto.randomUUID(), updatedAt: 7, deleted: true, body: null });
+    const text = JSON.stringify(await makeBackup(from));
+    const to = memoryStore();
+    expect(await readBackup(to, text, 9000)).toEqual({ ok: true, added: 3 });
+    for (const kind of ["session", "set_down", "profile"] as const) {
+      // Which screen it was on is not kept: a finished session has none.
+      const kept = (rows: StoredRecord[]) => rows.filter((r) => !r.deleted).map((r) => ({ ...r.body, tick: 0 }));
+      expect(kept(await to.all(kind))).toEqual(kept(await from.all(kind)));
+    }
+    expect(await readBackup(to, text, 9500)).toEqual({ ok: true, added: 0 });
+  });
+
+  it("takes a file with only a profile in it", async () => {
+    const to = memoryStore();
+    const text = JSON.stringify({ app: "project-70", version: 1, profile: { name: "Sam", activities: ["cricket"], about: "Be direct.", shareAbout: true } });
+    expect(await readBackup(to, text, 9000)).toEqual({ ok: true, added: 1 });
+    expect((await to.all("profile"))[0]!.body).toMatchObject({ name: "Sam", about: "Be direct.", updatedAt: 9000 });
+  });
+
+  it.each(["", "{", "[]", '{"app":"other"}', '{"app":"project-70","version":1,"sessions":[{"id":4}]}'])("refuses %j and changes nothing", async (text) => {
+    const to = memoryStore();
+    expect(await readBackup(to, text, 9000)).toEqual({ ok: false });
+    expect(await to.pending()).toEqual([]);
   });
 });

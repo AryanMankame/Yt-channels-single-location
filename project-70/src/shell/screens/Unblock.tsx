@@ -61,7 +61,7 @@ export function Unblock({ screen }: { screen: Screen | null }) {
 
 /** Words sit in the lower part of a phone, and on the left of a wide screen. */
 function Frame({ onClose, onPerson, foot, children }: { onClose: () => void; onPerson?: () => void; foot?: ReactNode; children: ReactNode }) {
-  const column = "pad-x w-full wide:max-w-[36rem] wide:pl-[max(2.5rem,6vw)] wide:pr-4";
+  const column = "pad-x mx-auto w-full max-w-[38rem] wide:mx-0 wide:max-w-[36rem] wide:pl-[max(2.5rem,6vw)] wide:pr-4";
   return (
     <main className="fixed inset-x-0 top-0 z-10 flex h-dvh flex-col">
       <Top onClose={onClose} onPerson={onPerson} />

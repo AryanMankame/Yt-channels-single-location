@@ -96,6 +96,16 @@ test("closing keeps the place, and a reload carries on at the same step", async 
   await expect(page.getByRole("heading", { level: 1 })).not.toHaveText("You were in the middle of something.");
 });
 
+test("words typed halfway are still there after the page was dropped, and gone once sent", async ({ page }) => {
+  await page.goto("/unblock?with=think_with_me");
+  await page.getByRole("textbox").fill("I keep opening the same");
+  await page.reload();
+  await expect(page.getByRole("textbox")).toHaveValue("I keep opening the same");
+  await page.getByRole("button", { name: "Go on" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Is it more of a decision, a worry or a task?");
+  expect(await page.evaluate(() => sessionStorage.length)).toBe(0);
+});
+
 test("the breath moves on by itself, so there is nothing to press", async ({ page }) => {
   await page.goto("/unblock?with=just_help");
   await page.getByRole("button", { name: "They're down" }).click();

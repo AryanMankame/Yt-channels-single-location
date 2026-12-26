@@ -1,6 +1,7 @@
 import { MathUtils } from "three";
 import { FAR_PLACES, FIRST_STONE, GATE, GATE_RADIUS, stoneAt } from "./layout";
 import type { WorldState } from "./state";
+import { isTall, liftFor, stillFor } from "./still";
 
 /**
  * The camera never tilts. It looks straight at the horizon and the lens is
@@ -22,7 +23,6 @@ export interface Pose {
 export type View = Pick<WorldState, "place" | "mode" | "stone" | "reach" | "floor"> & { breathing: boolean };
 
 const halfOf = (fov: number) => Math.tan(MathUtils.degToRad(fov / 2));
-const isTall = (width: number, height: number) => width / Math.max(1, height) < 0.95;
 
 export function poseFor(v: View, width: number, height: number): Pose {
   const aspect = width / Math.max(1, height);
@@ -70,24 +70,21 @@ export function poseFor(v: View, width: number, height: number): Pose {
   return { ...idle, x: next.x * 0.6, y: 1.34, z: next.z + gap, sx: tall ? 0.5 : 0.68, sy: tall ? 0.205 : 0.46 };
 }
 
-/** The frames the still pictures were taken in (tools/studio/stills.sh), and where styles.css pins them. */
-const STILL = { tall: { w: 540, h: 1170, pin: 0, near: [0, -0.21] }, wide: { w: 960, h: 600, pin: 0.45, near: [0.19, 0] } } as const;
-
 /**
  * The still picture exactly as it sits on this screen, as a camera pose.
  * Cropping a photograph is the same as shifting a longer lens. The world
  * begins here, so it seems to come alive instead of being swapped in.
  */
 export function stillPose(v: View, width: number, height: number): Pose {
-  const s = isTall(width, height) ? STILL.tall : STILL.wide;
-  const near = v.place === "sanctuary" && v.mode !== "idle" ? s.near : [0, 0];
+  const s = stillFor(width, height);
+  const [aside, up] = v.place !== "sanctuary" ? [0, 0] : v.mode !== "idle" ? s.near : [0, -liftFor(v.floor, width, height)];
   const shot = poseFor({ ...v, mode: "idle", floor: null }, s.w, s.h);
   const scale = Math.max(width / s.w, height / s.h);
   const half = (halfOf(shot.fov) * height) / (s.h * scale);
   return {
     ...shot,
     fov: MathUtils.radToDeg(2 * Math.atan(half)),
-    sx: 0.5 + ((shot.sx - 0.5) * s.w * scale) / width + near[0]!,
-    sy: ((height - s.h * scale) * s.pin + shot.sy * s.h * scale) / height + near[1]!,
+    sx: 0.5 + ((shot.sx - 0.5) * s.w * scale) / width + aside,
+    sy: ((height - s.h * scale) * s.pin + shot.sy * s.h * scale) / height + up,
   };
 }

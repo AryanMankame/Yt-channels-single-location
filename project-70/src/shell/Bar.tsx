@@ -20,18 +20,18 @@ export function Bar() {
   const ground = path === "/" ? "wide:[background:none]" : "wide:[background:linear-gradient(to_bottom,transparent,#040b0c_4rem)]";
   return (
     <nav aria-label="Main" className="contents">
-      <div className={`bar pad-x fixed inset-x-0 bottom-0 z-20 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-8 [background:linear-gradient(to_bottom,transparent,#040b0c_2.4rem)] wide:pointer-events-none wide:flex wide:justify-center wide:pb-8 wide:pt-16 ${ground}`}>
-        <Go to="/unblock" className="btn btn-step beacon w-full wide:pointer-events-auto wide:w-80">
+      <div className={`bar pad-x fixed inset-x-0 bottom-0 z-20 flex flex-col items-center pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-8 [background:linear-gradient(to_bottom,transparent,#040b0c_2.4rem)] wide:pointer-events-none wide:flex-row wide:justify-center wide:pb-8 wide:pt-16 ${ground}`}>
+        <Go to="/unblock" className="btn btn-step beacon w-full max-w-[36rem] wide:pointer-events-auto wide:w-80">
           Unblock
         </Go>
-        <ul className="mt-1.5 flex justify-between wide:pointer-events-auto wide:fixed wide:left-1/2 wide:top-6 wide:mt-0 wide:-translate-x-1/2 wide:gap-2">
+        <ul className="mt-1.5 flex w-full max-w-[36rem] justify-between wide:w-auto wide:pointer-events-auto wide:fixed wide:left-1/2 wide:top-6 wide:mt-0 wide:-translate-x-1/2 wide:gap-2">
           {TABS.map(({ to, label }) => (
             <li key={to} className="min-w-0 flex-1 wide:flex-none">
               <Go
                 to={to}
                 aria-current={path === to ? "page" : undefined}
                 aria-label={TITLES[to]}
-                className="flex min-h-[3.25rem] flex-col items-center justify-center gap-1 rounded-2xl text-[0.72rem] leading-none text-quiet transition-colors hover:text-text aria-[current=page]:text-text wide:min-h-11 wide:flex-row wide:px-4 wide:text-[0.95rem] wide:text-soft wide:aria-[current=page]:bg-panel wide:aria-[current=page]:text-text"
+                className="flex min-h-[3.25rem] flex-col items-center justify-center gap-1 rounded-2xl text-[0.72rem] leading-none text-quiet transition-colors hover:text-text aria-[current=page]:text-text wide:min-h-11 wide:flex-row wide:px-4 wide:text-[0.95rem] wide:text-soft wide:hover:text-text wide:aria-[current=page]:bg-panel wide:aria-[current=page]:text-text"
               >
                 <span className="wide:hidden">
                   <PlaceIcon place={to} />

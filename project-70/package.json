@@ -17,7 +17,7 @@
     "test:db": "bash tests/db/run.sh",
     "e2e": "playwright test --trace off",
     "check": "npm run typecheck && npm run lint && npm run test",
-    "hosted:build": "vite build --config hosted/vite.config.ts",
+    "hosted:build": "node --experimental-strip-types --no-warnings hosted/build.ts",
     "library:docs": "node --experimental-strip-types --no-warnings scripts/library-docs.ts"
   },
   "dependencies": {

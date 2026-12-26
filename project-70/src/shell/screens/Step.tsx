@@ -154,7 +154,7 @@ function Answers({ screen, session, send, finish }: AnswersProps) {
               {c.label}
             </button>
           ))}
-          {screen.speak && <Own open={choices!.length === 0} onSay={(text) => send({ type: "say", text })} />}
+          {screen.speak && <Own on={screen.id} open={choices!.length === 0} onSay={(text) => send({ type: "say", text })} />}
           {(unsure || other) && (
             <div className={`flex gap-2 ${unsure && other ? "justify-between" : "justify-center"}`}>
               {unsure && (
@@ -192,7 +192,7 @@ function Answers({ screen, session, send, finish }: AnswersProps) {
               Try one more thing
             </button>
           )}
-          <Own onSay={(text) => send({ type: "say", text })} />
+          <Own on={screen.id} onSay={(text) => send({ type: "say", text })} />
           <button type="button" className="btn btn-text" onClick={() => finish()}>
             Stop here for now
           </button>
@@ -200,7 +200,7 @@ function Answers({ screen, session, send, finish }: AnswersProps) {
       );
 
     case "close":
-      return <Ending more={screen.more_left} onMore={() => send({ type: "more" })} onDone={finish} />;
+      return <Ending on={screen.id} more={screen.more_left} onMore={() => send({ type: "more" })} onDone={finish} />;
 
     default:
       return null;
@@ -248,9 +248,16 @@ const Person = ({ send }: { send: (e: Event) => void }) => (
   </p>
 );
 
-function Own({ open = false, onSay }: { open?: boolean; onSay: (text: string) => void }) {
-  const [writing, setWriting] = useState(open);
-  const [text, setText] = useState("");
+/** What is being typed on this screen. It comes back if the phone drops the page halfway through. */
+function useUnsent(on: string) {
+  const text = useApp((s) => (s.unsent?.on === on ? s.unsent.text : ""));
+  const type = useApp((s) => s.type);
+  return [text, (text: string) => type(on, text)] as const;
+}
+
+function Own({ on, open = false, onSay }: { on: string; open?: boolean; onSay: (text: string) => void }) {
+  const [text, setText] = useUnsent(on);
+  const [writing, setWriting] = useState(open || text !== "");
   if (!writing) {
     return (
       <button type="button" className="choice text-soft" onClick={() => setWriting(true)}>
@@ -269,7 +276,7 @@ function Own({ open = false, onSay }: { open?: boolean; onSay: (text: string) =>
 }
 
 function Write({ screen, send }: { screen: Screen; send: (e: Event) => void }) {
-  const [text, setText] = useState("");
+  const [text, setText] = useUnsent(screen.id);
   const done = () => send({ type: "done", text });
   return (
     <div className="settle-2 mt-6 flex flex-col gap-2.5">
@@ -289,9 +296,9 @@ function Write({ screen, send }: { screen: Screen; send: (e: Event) => void }) {
   );
 }
 
-function Ending({ more, onMore, onDone }: { more?: boolean; onMore: () => void; onDone: (note?: string) => void }) {
-  const [writing, setWriting] = useState(false);
-  const [text, setText] = useState("");
+function Ending({ on, more, onMore, onDone }: { on: string; more?: boolean; onMore: () => void; onDone: (note?: string) => void }) {
+  const [text, setText] = useUnsent(on);
+  const [writing, setWriting] = useState(text !== "");
   return (
     <Buttons>
       {writing && <Words label="Something to tell yourself next time" placeholder="What would you tell yourself next time?" value={text} onChange={setText} onEnter={() => onDone(text)} rows={2} />}

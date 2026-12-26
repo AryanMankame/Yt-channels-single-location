@@ -119,17 +119,40 @@ function Fun() {
 }
 
 function Coach() {
-  const { coach, host, lastBrief, who } = useApp();
-  const status = !host?.coach
+  const { coach, coachHere, host, lastBrief, who, switchCoach } = useApp();
+  const [refused, setRefused] = useState(false);
+  const [asking, setAsking] = useState(false);
+  const provider = host?.coach;
+  const status = !provider
     ? "This version runs without the AI coach. Everything still works; the steps come from the built-in library."
-    : coach
-      ? "On. It's asked only when you write something, choose “I just need help thinking”, or the usual steps haven't landed."
-      : host.kind === "web" && host.account?.signIn && !who
+    : coachHere
+      ? `It's asked only when you write something, choose “I just need help thinking”, or the usual steps haven't landed. ${provider.note ?? ""}`
+      : host?.account?.signIn && !who
         ? "Off until you sign in below. Until then the steps come from the built-in library, and everything works."
         : "Not reachable right now. The steps come from the built-in library, and everything works.";
   return (
     <Part title="AI coach" note={status}>
-      {host?.coach && (
+      {provider && coachHere && (
+        <div className="mb-4">
+          <Switch
+            on={coach}
+            disabled={asking}
+            label="Use the coach"
+            note={asking ? "Waiting for your answer to Claude's question…" : coach ? "Without a connection, the built-in library carries on." : "Off. The steps come from the built-in library, and everything works."}
+            onChange={async (on) => {
+              setAsking(on && !!provider.ask);
+              setRefused(!(await switchCoach(on)));
+              setAsking(false);
+            }}
+          />
+          {refused && (
+            <p role="status" className="mt-2 text-soft">
+              Claude wasn&apos;t allowed for this page, so the coach stays off. You can change that in the page&apos;s permissions.
+            </p>
+          )}
+        </div>
+      )}
+      {provider && (
         <details className="card px-4 py-1">
           <summary className="flex min-h-12 cursor-pointer items-center font-medium">What gets sent</summary>
           <div className="pb-3.5 text-[0.97rem] leading-snug text-soft">
@@ -151,7 +174,7 @@ function Coach() {
 }
 
 function Look() {
-  const { prefs, savePrefs, durable } = useApp();
+  const { prefs, savePrefs, durable, who } = useApp();
   return (
     <Part title="On this device">
       <div className="flex flex-col gap-5">
@@ -160,19 +183,19 @@ function Look() {
         <Pick label="Movement" value={prefs.motion} options={{ auto: "Full", calm: "Calm" }} onPick={(motion) => savePrefs({ motion })} />
         {prefs.world === "auto" && <Pick label="Detail" value={prefs.quality} options={{ auto: "Automatic", low: "Lighter", high: "Finer" }} onPick={(quality) => savePrefs({ quality })} />}
         <Switch on={prefs.speak} onChange={(speak) => savePrefs({ speak })} label="Read each step aloud" />
-        {!durable && <p className="text-soft">This browser isn&apos;t keeping anything after you close it.</p>}
+        {!durable && !who && <p className="text-soft">This browser isn&apos;t keeping anything after you close it.</p>}
       </div>
     </Part>
   );
 }
 
 function Data() {
-  const { host, who, sync, exportAll, importAll, eraseAll } = useApp();
+  const { host, who, durable, sync, exportAll, importAll, eraseAll } = useApp();
   const [said, setSaid] = useState<string>();
   const [sure, setSure] = useState(false);
   const file = useRef<HTMLInputElement>(null);
   const account = host?.account ?? null;
-  const place = !who || !account ? "Everything is kept in this browser, on this device, and nowhere else. If you clear the browser's data, it's gone." : `Everything is kept on this device, with a private copy in ${account.place}.`;
+  const place = !who || !account ? "Everything is kept in this browser, on this device, and nowhere else. If you clear the browser's data, it's gone." : durable ? `Everything is kept on this device, with a private copy in ${account.place}.` : `Everything is kept in ${account.place}.`;
   const state = !who
     ? undefined
     : sync.status === "synced"
@@ -319,9 +342,9 @@ function Field({ label, note, children }: { label: string; note?: string; childr
   );
 }
 
-function Switch({ on, onChange, label, note }: { on: boolean; onChange: (on: boolean) => void; label: string; note?: string }) {
+function Switch({ on, onChange, label, note, disabled }: { on: boolean; onChange: (on: boolean) => void; label: string; note?: string; disabled?: boolean }) {
   return (
-    <button type="button" role="switch" aria-checked={on} className="flex min-h-12 w-full items-center justify-between gap-4 text-left" onClick={() => onChange(!on)}>
+    <button type="button" role="switch" aria-checked={on} disabled={disabled} className="flex min-h-12 w-full items-center justify-between gap-4 text-left" onClick={() => onChange(!on)}>
       <span>
         <span className="font-medium">{label}</span>
         {note && <span className="block text-[0.95rem] text-soft">{note}</span>}

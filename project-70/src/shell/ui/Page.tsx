@@ -18,7 +18,7 @@ export function Page({ path, say, plain, children }: { path: Path; say?: string;
     };
   }, [path]);
   return (
-    <main className={`pad-x relative z-10 ${plain ? "pt-[14svh]" : "pt-[36svh]"} wide:max-w-[42rem] wide:pl-[max(2.5rem,6vw)] wide:pt-[20svh] ${UNDER_BAR}`}>
+    <main className={`pad-x relative z-10 mx-auto max-w-[38rem] ${plain ? "pt-[14svh]" : "pt-[36svh]"} wide:mx-0 wide:max-w-[42rem] wide:pl-[max(2.5rem,6vw)] wide:pt-[20svh] ${UNDER_BAR}`}>
       <header className="settle">
         <h1 ref={heading} tabIndex={-1} className={say ? "text-[1.0625rem] font-medium text-soft" : "voice text-[1.95rem] leading-[1.16]"}>
           {TITLES[path]}

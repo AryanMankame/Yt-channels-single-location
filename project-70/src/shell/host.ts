@@ -12,7 +12,8 @@ export interface Host {
   coach: CoachProvider | null;
   /** null: nothing leaves this device. */
   account: Account | null;
-  dictation: Dictation | null;
+  /** A promise, because some hosts need a moment to say whether they have it. */
+  dictation: Promise<Dictation | null>;
   saveFile(name: string, text: string): Promise<void>;
 }
 

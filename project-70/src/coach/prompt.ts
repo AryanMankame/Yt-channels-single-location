@@ -74,6 +74,11 @@ The other fields help the app choose its own steps:
 - next.say: under 140 characters.
 - next.options: for a question, up to four, each under 28 characters. Otherwise empty.`;
 
+/** For hosts that can't enforce a schema: the same shape, in words. `guardTurn` checks the result either way. */
+export const SHAPE = `Reply with one JSON object and nothing else, in exactly this shape, with every field present:
+{"risk":"none","states":[{"state":"clarity","weight":0.6}],"domain":"general","task":"","next":{"kind":"question","reflection":"","say":"","options":[]}}
+risk: none, support or crisis. state: ${STATES.join(", ")}. domain: ${DOMAINS.join(", ")}. kind: question, action or enough.`;
+
 /** The changing part of the request. Plain and labelled, so it can be read by a person too. */
 export function message(b: Brief): string {
   const out: string[] = [`They tapped: "${b.entry}"`, `It is ${b.when}.`];
