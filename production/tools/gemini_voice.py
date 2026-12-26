@@ -46,8 +46,9 @@ def save(path, pcm):
 
 def main():
     a = argparse.ArgumentParser(); a.add_argument('folder'); a.add_argument('--voice'); a.add_argument('--try-voices')
-    a.add_argument('--only'); a.add_argument('--dry-run', action='store_true'); a = a.parse_args()
+    a.add_argument('--only'); a.add_argument('--style', help='delivery put before every part\'s own style'); a.add_argument('--tag', default='', help='added to test file names'); a.add_argument('--dry-run', action='store_true'); a = a.parse_args()
     P = parts(a.folder)
+    if a.style: P = [(n, f'{a.style} Mood of this part: {st}', t) for n, st, t in P]
     if not P or [n for n, _, _ in P] != list(range(1, len(P) + 1)): sys.exit('Could not read the parts from SCRIPT-gemini-tts.txt')
     if a.dry_run:
         for n, st, t in P: print(f'part{n}: {words(t)} words, about {words(t) / 2.6:.0f}s | {st}')
@@ -56,7 +57,7 @@ def main():
     out = os.path.join(a.folder, 'audio'); os.makedirs(out, exist_ok=True)
     if a.try_voices:
         for v in a.try_voices.split(','):
-            save(os.path.join(out, f'test_{v}.wav'), speak(P[0][2], P[0][1], v, key)); print('made', f'test_{v}.wav')
+            save(os.path.join(out, f'test_{v}{a.tag}.wav'), speak(P[0][2], P[0][1], v, key)); print('made', f'test_{v}{a.tag}.wav')
         return
     if not a.voice: sys.exit('Choose a voice with --voice')
     only = {int(x) for x in a.only.split(',')} if a.only else None
