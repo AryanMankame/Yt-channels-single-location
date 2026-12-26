@@ -3,7 +3,7 @@
 # first thing on screen while the 3D world loads, and the whole picture for
 # anyone who can't or doesn't want to run it. Run after changing how the world looks.
 #   npx vite --config tools/studio/vite.config.ts &   then   bash tools/studio/stills.sh [place]
-# The frame sizes are also in src/world/Rig.tsx (STILL): the live world starts from these pictures.
+# The frame sizes, and where things stand in them, are also in src/world/still.ts: the live world starts from these pictures.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 work=$(mktemp -d)

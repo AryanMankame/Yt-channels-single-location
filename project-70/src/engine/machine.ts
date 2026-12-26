@@ -88,10 +88,10 @@ function apply(s: Session, event: Event, ctx: Ctx, effects: Effect[]): Session |
     case "stuck":
       if (event.type === "more") return pickNext(s, ctx, "Okay. One more.");
       if (event.type === "say") return speak(s, event.text, ctx, effects);
-      return event.type === "enough" ? finish(s, ctx, false, event.note) : null;
+      return event.type === "enough" ? wrapUp(s, event.note, ctx, effects) : null;
     case "close":
       if (event.type === "more") return pickNext(s, ctx);
-      return event.type === "enough" ? finish(s, ctx, false, event.note) : null;
+      return event.type === "enough" ? wrapUp(s, event.note, ctx, effects) : null;
     default:
       return null;
   }
@@ -139,11 +139,12 @@ function onStep(s: Session, event: Event, ctx: Ctx, effects: Effect[]): Session 
       if (event.type !== "done" && event.type !== "skip") return null;
       const text = event.type === "done" ? tidy(event.text) : "";
       record(run, key, ctx, text ? "said" : "skip", text);
+      // Checked first: words like these are never held, quoted back or sent on.
+      if (risk(text) === "crisis") return crisis(s, ctx);
       if (step.hold) s.slots.held = text;
       if (step.hold === "morning" && text) effects.push({ type: "set_down", text, returnsAt: returnTime("morning", ctx) });
       if (step.slot && text) s.slots[step.slot] = text;
       const onward = text ? next(code, key) : (step.skipTo ?? next(code, key));
-      if (risk(text) === "crisis") return crisis(s, ctx);
       if (text && step.ask && ctx.coach) {
         effects.push({ type: "ask_coach" });
         return show(s, { kind: "listening" });
@@ -296,14 +297,23 @@ function rated(s: Session, rating: Rating, ctx: Ctx): Session {
   return pickNext(s, ctx, "Okay. A different way in.");
 }
 
+/**
+ * The last line gets read like every other one, because some things are only
+ * said on the way out. It is also quoted back next time, so words that need a
+ * person must never be kept as one.
+ */
+function wrapUp(s: Session, note: string | undefined, ctx: Ctx, effects: Effect[]): Session | null {
+  const text = tidy(note);
+  return risk(text) === "crisis" ? speak(s, text, ctx, effects) : finish(s, ctx, false, text);
+}
+
 function finish(s: Session, ctx: Ctx, left: boolean, note?: string): Session {
   const run = s.runs.at(-1);
   if (run && !run.outcome) close(run, run.kind === "ask" ? "passed" : "left", ctx);
   const helped = s.runs.some((r) => r.outcome === "helped" || r.outcome === "a_little");
   s.status = left && !helped ? "left" : "done";
   s.endedAt = ctx.now;
-  const words = tidy(note);
-  if (words) s.note = words;
+  if (note) s.note = note;
   return show(s, { kind: "gone" });
 }
 

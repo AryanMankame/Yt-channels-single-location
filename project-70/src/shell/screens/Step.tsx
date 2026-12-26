@@ -20,7 +20,8 @@ export function Step({ screen, session }: { screen: Screen; session: Session }) 
 
   const finish = (note?: string) => {
     send({ type: "enough", note });
-    go("/");
+    // Unless the last line was one that needs a person. Then there is still something to show.
+    if (!useApp.getState().open) go("/");
   };
 
   if (screen.kind === "support") {

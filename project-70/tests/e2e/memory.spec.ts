@@ -23,6 +23,16 @@ test("a finished session is remembered, can be opened, and can be deleted", asyn
   await expect(page.getByText("Nothing here yet. That's fine.")).toBeVisible();
 });
 
+test("a last line that needs a person brings up people instead of going home", async ({ page }) => {
+  await page.goto("/unblock?with=just_help");
+  await walkTo(page, ["close"]);
+  await page.getByRole("button", { name: "Leave a line for next time" }).click();
+  await page.getByRole("textbox").fill("I want to end it all");
+  await page.getByRole("button", { name: "Keep it" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("This needs a person, not an app. Please talk to someone now.");
+  await expect(page).toHaveURL(/\/unblock/);
+});
+
 test("everything can be saved, erased and brought back", async ({ page }) => {
   await keep(page, [past("cant_start", "shoes-on", "initiation", "helped", 3, "The door was the hard part."), past("eating", "after-eating", "guilt", "a_little", 2)]);
   await page.goto("/settings");

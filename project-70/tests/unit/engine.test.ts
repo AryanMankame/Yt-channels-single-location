@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { advance, begin, COACH_TURNS, type Ctx, ENTRIES, type EntryKey, type Event, type Help, present, type Session } from "@/engine";
+import { advance, begin, COACH_TURNS, type Ctx, echo, ENTRIES, type EntryKey, type Event, type Help, present, type Session, story } from "@/engine";
 import { priorFor } from "@/engine/beliefs";
 import { trackOf } from "@/engine/pick";
 import { SCRIPTS } from "@/library";
@@ -219,6 +219,30 @@ describe("safety", () => {
     expect((SCRIPTS.get(session.runs.at(-1)!.key) as Help).effort).toBe(0);
     expect(session.cap).toBe(0);
     expect(effects).toEqual([]);
+  });
+  it("reads the last line too, and never keeps such words to quote back", () => {
+    const c = ctx({ coach: true });
+    const end: Event = { type: "enough", note: "I want to end it all" };
+    const { session: open } = play("anxious", [done, choose("lower")], c);
+    for (const kind of ["close", "stuck"] as const) {
+      const { session, effects } = advance({ ...open, view: { kind } }, end, c);
+      expect(session.view, kind).toEqual({ kind: "support", reason: "crisis" });
+      expect(session.status).toBe("open");
+      expect(session.note).toBeUndefined();
+      expect(effects).toEqual([]);
+    }
+    const { session } = play("anxious", [done, choose("lower"), end, { type: "resume" }, { type: "leave" }], c);
+    expect(session.note).toBeUndefined();
+    // It is still in the record of that evening, where the person can find or delete it.
+    expect(story(session).some((x) => x.answered === "I want to end it all")).toBe(true);
+    expect(echo("anxious", [session])).toBeUndefined();
+  });
+  it("doesn't hold such a thought until morning", () => {
+    const c = ctx({ hour: 23 });
+    const { session } = begin("just_help", c, "run:close-the-day");
+    const said = advance(session, { type: "done", text: "I don't want to wake up" }, c);
+    expect(said.session.view.kind).toBe("support");
+    expect(said.effects).toEqual([]);
   });
   it("lets people be reached from anywhere, and returns to the same place", () => {
     const { session } = play("comparing", [{ type: "support" }]);
