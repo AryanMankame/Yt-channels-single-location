@@ -31,7 +31,8 @@ const server = http.createServer((req, res) => {
   if (opt('stills')) {
     for (const s of opt('stills').split(',').map(Number)) {
       await page.evaluate(t => window.seek(t), s);
-      await stage.screenshot({ path: path.join(outDir, `still_${String(s).padStart(5, '0')}.png`) });
+      const into = opt('into'); if (into) fs.mkdirSync(path.join(outDir, into), { recursive: true });
+      await stage.screenshot({ path: path.join(outDir, into ? `${into}/s_${s}.png` : `still_${String(s).padStart(5, '0')}.png`) });
     }
     console.log('stills written to', outDir); await browser.close(); server.close(); return;
   }

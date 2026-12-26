@@ -20,7 +20,9 @@ export const V = (x, y, z) => new THREE.Vector3(x, y, z);
 export const cam = (px, py, pz, lx = 0, ly = 0, lz = 0) => { camera.position.set(px, py, pz); camera.lookAt(lx, ly, lz); camera.updateMatrixWorld(); };
 export const toScreen = (v) => { const p = v.clone().project(camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
 
-export function glowTex(inner, outer) { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), r = g.createRadialGradient(128, 128, 0, 128, 128, 128); r.addColorStop(0, inner); r.addColorStop(.25, outer); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256); const q = new THREE.CanvasTexture(c); q.colorSpace = THREE.SRGBColorSpace; return q; }
+export function glowTex(inner, outer) { // smooth round glow, half-float so that big ones show no blocks
+  const N = 256, p = (c) => { const [r, g, b, a] = c.match(/[\d.]+/g).map(Number), q = new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace); return [q.r, q.g, q.b, a]; }, A = p(inner), B = p(outer), d = new Uint16Array(N * N * 4), h = THREE.DataUtils.toHalfFloat; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const r = Math.hypot(x - 127.5, y - 127.5) / 127.5, i = (y * N + x) * 4, k = r < .25 ? r / .25 : 1, f = r < .25 ? 1 : Math.max(0, (1 - r) / .75); for (let j = 0; j < 3; j++) d[i + j] = h(A[j] + (B[j] - A[j]) * k); d[i + 3] = h((A[3] + (B[3] - A[3]) * k) * f); }
+  const t = new THREE.DataTexture(d, N, N, THREE.RGBAFormat, THREE.HalfFloatType); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; }
 export const TEX = { dot: glowTex('rgba(255,255,255,1)', 'rgba(255,255,255,0.35)'), blue: glowTex('rgba(140,200,255,.55)', 'rgba(60,140,255,.22)'), gold: glowTex('rgba(255,248,215,1)', 'rgba(255,180,60,.5)'), fire: glowTex('rgba(255,190,110,.7)', 'rgba(255,90,20,.28)') };
 export const sprite = (tex, s, parent = scene) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); m.scale.setScalar(s); parent.add(m); return m; };
 export const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .4, metalness: .05, ...o });
@@ -70,11 +72,11 @@ export async function init(n) { const [w, p] = await Promise.all([fetch('../audi
 const plain = (x) => x.toLowerCase().replace(/’/g, "'").replace(/[^a-z0-9' -]/g, '');
 export function at(phrase, k = 0) { const p = plain(phrase).split(' '), i = WORDS.findIndex((_, i) => p.every((q, j) => WORDS[i + j] && plain(WORDS[i + j].w) === q)); if (i < 0) throw new Error('not in the script: ' + phrase); return WORDS[i + k].a - T0; }
 // boxes: one key word per caption, written as "word" or "word#2" (second time it is said). notes: shots show "Conceptual illustration" unless note:false
-export function part({ boxes, breaks = [], things, shots, cues }) {
+export function part({ tail = 0, boxes, breaks = [], things, shots, cues }) {
   const seen = {}; WORDS.forEach((q) => { const k = q.w.toLowerCase().replace(/[^a-z0-9'-]/g, ''); seen[k] = (seen[k] || 0) + 1; q.box = boxes.includes(seen[k] > 1 ? `${k}#${seen[k]}` : k); });
   let c = []; WORDS.forEach((q, i) => { c.push(i); const nx = WORDS[i + 1]; if (!nx || /[.?!]$/.test(q.w) || breaks.includes(nx.w.toLowerCase()) || c.length >= 8 || (/,$/.test(q.w) && c.length > 1)) { CH.push(c); c = []; } }); // no lonely last word
   for (let i = 1; i < CH.length; i++) if (CH[i].length === 1 && CH[i - 1].length >= 5 && !/[.?!,]$/.test(WORDS[CH[i - 1].at(-1)].w)) CH[i].unshift(CH[i - 1].pop());
-  ALL = things; SHOTS = shots; CUES = cues; }
+  END += tail; ALL = things; SHOTS = shots; CUES = cues; }
 const old = document.createElement('canvas'); old.width = W; old.height = H; const og = old.getContext('2d');
 function shot(s, t) { ui.clearRect(0, 0, W, H); ALL.forEach((o) => { o.visible = false; }); stars.visible = true; const ov = s.draw(t) || (() => {}); renderer.render(scene, camera); ov(); }
 function frame(t) { t = clamp(t, 0, END - 1e-4); let i = SHOTS.length - 1; while (i > 0 && t < SHOTS[i].at) i--; const s = SHOTS[i], f = s.fade ?? .7, k = i ? seg(t, s.at, s.at + f) : 1; // shots melt into each other

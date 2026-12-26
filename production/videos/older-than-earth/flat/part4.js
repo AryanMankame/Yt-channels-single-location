@@ -1,0 +1,37 @@
+// Part 4: your breath
+import * as K from './kit.js'; import * as P from './props.js';
+const { THREE, C, V, W, seg, win, lerp, clamp, back, rng, cam, toScreen, chip, cross, card, big, ui, at, group, mesh, std, sprite, pts, TEX } = K, { you, place, show, scatter, dots, paint, RGB, mix, planet, earth, rubble, ALL, own, DR, RX = 1370 } = P;
+const TAKE = at('take a breath'), PULLED = at('you just pulled'), GIANT = at('inside a giant star'), OXY = at("it's oxygen"), TWO = at("and it's about two"), DEEP = at('deep inside that star'), SQUEEZE = at('gravity squeezed'), BIGGER = at('they became bigger'), HOW = at("that's how your"), TRAP = at('but then it was trapped'), WAY = at('and there was only'), RUNS = at('when a giant star'), CORE = at('its core collapses'), REST = at('and the rest is'), BLAST = at('blasted into space'), GAVE = at('explosions like that'), QUART = at('almost three quarters'), MOST = at('so most of you'), HAS = at('has already exploded'), NOTALL = at('but not all of you');
+const st = P.star(), st2 = P.star(), ex = P.burst(8000, undefined, .24), lungs = [-1, 1].map((s) => { const m = own(sprite(TEX.blue, 1)); m.s = s; m.material.depthTest = false; return m; });
+const inn = own(pts(1200, .10, ['#38BDF8', '#7cc8ff', '#ffffff'])), IR = (() => { const R = rng(41); return [...Array(1200)].map(() => [R(), R() - .5, R() - .5, R()]); })();
+// four small atoms' centres (4 balls each) that end up as one oxygen centre (16 balls)
+const nuc = own(group()), big16 = P.clump(16, .34), NB = big16.map((p, i) => { const g = Math.floor(i / 4), a = g / 4 * 6.283 + .6, c = P.clump(4, .34)[i % 4], m = P.ball(i % 2 ? P.NM : P.PM, .34, nuc); m.from = V(3.1 * Math.cos(a), 1.75 * Math.sin(a), 0).add(c); m.to = p; return m; });
+// the star cut open: rings of different material, the core in the middle
+const cut = own(group()), RG = [[2.55, '#d9481c'], [2.05, '#ef7a26'], [1.62, '#f5a93a'], [1.22, '#38BDF8'], [.80, '#9fb4d6'], [.42, '#6b7280']].map(([r, c], i) => { const m = mesh(new THREE.CircleGeometry(1, 96), new THREE.MeshBasicMaterial({ color: c, toneMapped: false, transparent: true }), cut, 0, 0, i * .01); m.r = r; return m; });
+const RG0 = ['#d9481c', '#ef7a26', '#f5a93a', '#38BDF8', '#9fb4d6', '#6b7280'];
+const halo = own(sprite(TEX.fire, 1));
+const X = 2.4;
+K.part({
+  boxes: ['breath', 'giant', 'oxygen', 'two', 'gravity', 'bigger', 'oxygen#2', 'trapped', 'one', 'fuel', 'collapses', 'blasted', 'three', 'exploded', 'not'], breaks: ['until', 'in', 'made'],
+  things: ALL,
+  shots: [
+    { at: 0, draw(t) { // breathe in; it came from inside a giant star; it is most of you
+      const f = seg(t, TWO - .4, TWO + 1.0), fill = seg(t, TWO + .5, TWO + 3.0); place(-2.0, -3.35, 2.95, lerp(1.35, -.15, f) + .01 * t); show(.9, { dots: f > 0 }); dots.material.opacity = f; scatter(0, t * .5); paint((i, y, r) => r < .65 && y < fill * 1.1 ? RGB.cyan : RGB.dim);
+      const br = win(t, TAKE + .3, PULLED + 2.5, .7); inn.visible = br > 0; inn.material.opacity = br * .95; IR.forEach(([q, a, b, c], i) => { const u = (q + t * .30) % 1, e = 1 - u; inn.a.set([-1.50 + 4.6 * e * (.5 + .6 * c), 1.28 - .5 * e + (.06 + 1.5 * e) * a, (.06 + e) * b], i * 3); }); inn.up();
+      const L = seg(t, TAKE + 1, TAKE + 2.8) * (1 - .6 * seg(t, TWO, TWO + 1)); lungs.forEach((m) => { m.visible = L > 0; const ry = you.rotation.y; m.position.set(-2.0 + Math.cos(ry) * m.s * .24 + Math.sin(ry) * .1, .42, .3 - Math.sin(ry) * m.s * .24); m.scale.set(1.0, 1.7, 1).multiplyScalar(1 + .06 * Math.sin(t * 1.5)); m.material.opacity = L; });
+      const s = win(t, GIANT - .4, OXY + .1, .8); st.set(X, -.2, 1.7 * lerp(.85, 1, s), '#ff9a4a', 1, s); cam(0, lerp(.3, .1, f), lerp(7.4, 8.8, f), 0, lerp(.22, -.35, f), 0);
+      return () => { card('O', 8, 'Oxygen', RX, 540, win(t, OXY + .1, TWO - .1, .5), C.cyan); big('65%', RX, 500, win(t, TWO + 1.4, DEEP - .2, .5), 230, C.cyan); chip('of your weight is oxygen', RX, 680, win(t, TWO + 1.8, DEEP - .2, .5), { accent: C.cyan }); }; } },
+    { at: DEEP - .5, fade: .8, draw(t) { // inside the star: small ones squeezed into a bigger one
+      const k = seg(t, SQUEEZE - .2, BIGGER + 1.2), z = seg(t, DEEP - .5, DEEP + 1.6); st.set(0, -.3, lerp(2.0, 17, z), mixHexD(z), 1, 1, -20.5 * z); nuc.visible = z > .3; nuc.position.set(lerp(0, -1.3, seg(t, HOW - .4, HOW + .4)), -.45, 0); nuc.rotation.set(.3, t * .22, 0); const jig = .05 * (1 - .7 * k); NB.forEach((m, i) => { m.position.copy(m.from).lerp(m.to, k); m.position.x += jig * Math.sin(t * 5 + i * 3); m.position.y += jig * Math.cos(t * 4.3 + i * 5); m.scale.setScalar(.34 * seg(z, .3, .9)); }); const bang = win(t, BIGGER + .7, BIGGER + 2.2, .5); P.pow(0, -.45, 7, bang * .75); cam(0, .1, 9.2, 0, -.3, 0);
+      return () => { card('O', 8, 'Oxygen', RX, 560, win(t, HOW + .2, TRAP - .2, .5), C.cyan); }; } },
+    { at: TRAP - .5, fade: .8, draw(t) { // trapped in a layer; then the core falls in and the rest is blasted out
+      const c = seg(t, CORE + .3, CORE + 1.1), b = clamp((t - BLAST) / 3.6), o = seg(t, BLAST - .15, BLAST + .1), dim = seg(t, RUNS + .3, CORE); cut.visible = o < 1; cut.position.set(0, -.45, 0); RG.forEach((m, i) => { const w = 1 + .006 * Math.sin(t * 2 + i); m.scale.setScalar(m.r * w * (i > 3 ? 1 - .82 * c : 1 - .05 * c)); m.material.opacity = 1 - o; m.material.color.set(RG0[i]).multiplyScalar(i === 3 ? 1 : 1 - .35 * dim); }); halo.visible = o < 1; halo.position.set(0, -.45, -.5); halo.scale.setScalar(10.5); halo.material.opacity = (1 - o) * (1 - .4 * dim); ex.set(0, -.45, b, 5.0, 1 - .25 * seg(t, BLAST + 2, GAVE), t); P.pow(0, -.45, lerp(4, 12, b), seg(t, BLAST - .15, BLAST) * (1 - seg(t, BLAST + .1, BLAST + 1.3))); cam(0, .1, lerp(9.4, 9.9, seg(t, TRAP, GAVE)), 0, -.3, 0);
+      return () => { const q = toScreen(V(.72, .25, 0)); chip('Your oxygen, stuck inside', 1520, 380, win(t, TRAP + .3, RUNS - .1, .5), { accent: C.cyan, at: q }); chip('The core falls in: under 1 second', 1500, 820, win(t, CORE + .8, REST - .1, .5), { accent: C.red, at: toScreen(V(.05, -.5, 0)) }); }; } },
+    { at: GAVE - .5, fade: .8, draw(t) { // three quarters of you
+      const k = seg(t, QUART - .2, QUART + 2.2), h = seg(t, HAS, HAS + 1), n = seg(t, NOTALL, NOTALL + .8); place(-2.0, -3.35, 2.95, -.2 + .015 * (t - GAVE)); show(.22, { dots: 1 }); dots.material.opacity = 1; scatter(.05 * h, t * (.5 + h), .8); paint((i, y, r) => r < .73 ? (y < k * 1.1 ? [1, .42, .08].map((v) => v * 1.7 * (1 + .3 * h * Math.sin(t * 3 + i)) * (1 - .8 * n)) : RGB.dim) : mix(RGB.dim, RGB.blue, n).map((v) => v * (1 + .6 * n))); ex.set(2.6, -.3, .55 + .08 * (t - GAVE) / 3, 3.1, .8 * (1 - .8 * seg(t, QUART - .1, QUART + .5)), t); cam(0, .1, 8.8, 0, -.35, 0);
+      return () => { big('73%', RX, 500, win(t, QUART + .1, NOTALL - .1, .5), 250, C.amber); chip('of your weight came from exploding stars', RX, 690, win(t, QUART + .5, NOTALL - .1, .5), { accent: C.amber, size: 34 }); chip('Not all of you', RX, 540, seg(t, NOTALL + .1, NOTALL + .6), { accent: C.cyan, size: 48 }); }; } },
+  ],
+  cues: [{ t: TAKE + 2, s: 'air', db: -8, len: 2.2 }, { t: GIANT + 1.2, s: 'rumble', db: -17, len: 1 }, { t: TWO + 3.4, s: 'chime', db: -17 }, { t: BIGGER + 1.5, s: 'thud', db: -15 }, { t: HOW + 1.9, s: 'chime', db: -17 }, { t: TRAP + 1.8, s: 'clunk', db: -15 }, { t: CORE + 2.1, s: 'thud', db: -10, pitch: .6 }, { t: BLAST + 1.25, s: 'rumble', db: -4, len: 1.8 }, { t: QUART + 2.3, s: 'chime', db: -18 }, { t: HAS + 1.3, s: 'crackle', db: -15 }],
+});
+function mixHexD(z) { return P.mixHex('#ff9a4a', '#5a1d08', z); }
+

@@ -2,6 +2,7 @@
 set -e; cd "$(dirname "$0")"; N=$1; mkdir -p out build; P=$PWD/../../..
 [ -s ../audio/paced.wav ] || python3 ../pace.py
 read A L <<< "$(node -e "const p=require('../audio/paced.json').parts,a=p['part$N'][0],n=p['part$((N+1))'];console.log(a,((n?n[0]:p['part$N'][1]+1)-a).toFixed(3))")"
+[ "$N" = 9 ] && L=$(node -e "console.log(($L+6).toFixed(3))") # quiet tail for the end screen
 F=$(node -e "console.log(Math.round($L*30))"); C=$(( (F+2)/3 ))
 if [ -z "$SOUND" ]; then for k in 0 1 2; do e=$(( (k+1)*C<F ? (k+1)*C : F )); (cd $P && node tools/render.js videos/older-than-earth/flat --w 1920 --h 1080 --part $N --from $(node -e "console.log($k*$C/30)") --to $(node -e "console.log($e/30)") --name p${N}_$k.mp4 > videos/older-than-earth/flat/build/r$k.log 2>&1) & done; wait
 for k in 0 1 2; do echo "file '$PWD/out/p${N}_$k.mp4'"; done > build/l.txt; ffmpeg -loglevel error -y -f concat -safe 0 -i build/l.txt -c copy build/v$N.mp4; fi
