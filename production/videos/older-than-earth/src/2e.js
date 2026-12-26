@@ -5,4 +5,4 @@ film({ title: 'other living things', seconds: 5.8, stage: '3d', size: [1920, 108
   focus: [{ t: 0, on: 'stag' }],
   camera: [{ t: 0, look: [-.34, .96, -.6], from: [-.11, .055, 1], wide: 5.5 }, { t: 5.8, look: [.16, .88, -.6], from: [.06, .035, 1], wide: 4.6, ease: 'soft' }],
   sound: { cues: [{ t: 2.42, s: 'chime', db: -6, pitch: .8, for: 'the stag lights up from inside' }, { t: 3.5, s: 'chime', db: -8, pitch: 1.1, for: 'the tree lights up' }, { t: 3.95, s: 'flutter', db: -4, for: 'birds pass' }, { t: 4.98, s: 'drop', db: -4, for: 'the fish drops back' }] },
-  setup: LAKE, draw(t, m, D) { LAKE_AT(D, t, m); } });
+  async setup(D) { await LAKE(D); }, draw(t, m, D) { LAKE_AT(D, t, m); } });

@@ -1,7 +1,7 @@
 // uses: beast_data place beasts lake creta
 // 2F, 59.20 to 63.00: "Keep going back. Sixty-six million years." The same lake, time running backwards: the sun becomes a ribbon, ice comes and goes, mountains change.
 film({ title: 'keep going back', seconds: 3.8, stage: '3d', size: [1920, 1080], look: { ...SPACE, edge: 1, radius: 1.6, fill: '#1c2536' }, lens: { ...LENS, blur: .16, bloom: .62, exposure: 1.18, vignette: .32 },
-  moves: { back: [{ t: 0, v: 0 }, { t: .22, v: 0 }, { t: 1.35, v: 1, ease: 'in', sound: 'riser', db: -2, len: 1.0 }, { t: 2.75, v: 1 }, { t: 3.7, v: 0, ease: 'soft', sound: 'whoosh-big', db: -3, pitch: .8 }], era: [{ t: 0, v: 0 }, { t: .5, v: 0 }, { t: 3.35, v: 1, ease: 'soft', sound: 'rumble', db: -5, len: 1.6 }] },
+  moves: { back: [{ t: 0, v: 0 }, { t: .22, v: 0 }, { t: 1.35, v: 1, ease: 'in', sound: 'riser', db: -2, len: 1.0 }, { t: 2.75, v: 1 }, { t: 3.7, v: 0, ease: 'soft', sound: 'whoosh-big', db: -8, pitch: .8 }], era: [{ t: 0, v: 0 }, { t: .5, v: 0 }, { t: 3.35, v: 1, ease: 'soft', sound: 'rumble', db: -5, len: 1.6 }] },
   focus: [{ t: 0, on: 'stag' }],
   camera: [{ t: 0, look: [.16, .88, -.6], from: [.06, .035, 1], wide: 4.6 }, { t: 3.8, look: [.05, 1.22, -1.4], from: [.03, .03, 1], wide: 6.6, ease: 'soft' }],
   sound: { cues: [{ t: 1.25, s: 'whoosh', db: -5, pitch: 1.2, for: 'the first ice age passes' }, { t: 1.85, s: 'whoosh', db: -6, pitch: 1.1, for: 'the second ice age passes' }] },

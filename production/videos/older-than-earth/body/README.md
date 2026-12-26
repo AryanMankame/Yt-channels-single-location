@@ -14,3 +14,5 @@ python3 make_vessels.py LIB
 python3 pack.py LIB ../src/human.js
 python3 make_maps.py LIB <three-globe>/example ../assets
 ```
+
+**The newborn (part 2, `src/baby_data.js`):** only the sleeping head, eyes closed, from the same CC0 base mesh at its youngest age. The rest is a blanket, made in `src/2a.js`. `make_growth.py` builds the ages, `make_baby.py` cuts out the head and writes the data. The neck edge is ragged, so keep the blanket's rolled edge over it. We never show an unclothed child: when the body "grows up", the adult glass outline fills instead.
