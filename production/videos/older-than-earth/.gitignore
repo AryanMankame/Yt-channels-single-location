@@ -2,3 +2,4 @@ build/
 out/
 audio/part?.wav
 audio/narration.wav
+audio/paced.wav

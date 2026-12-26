@@ -6,7 +6,7 @@ export { THREE };
 export const W = 1920, H = 1080, FPS = 30;
 export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 export const seg = (t, a, b) => sm((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k, win = (t, a, b, f = 0.25) => seg(t, a, a + f) * (1 - seg(t, b - f, b));
-export const back = (t, a, d = .4) => { const x = clamp((t - a) / d); return x <= 0 ? 0 : 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2; }; // pop with a small overshoot
+export const back = (t, a, d = .6) => seg(t, a, a + d); // things ease in, no popping
 export function rng(seed) { return () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 export const C = { white: '#FFFFFF', dim: '#9AA0A6', box: '#3B82F6', chip: 'rgba(17,24,39,0.86)', cyan: '#38BDF8', amber: '#F59E0B', gold: '#F5C451', red: '#EF4444', green: '#22C55E', bone: '#F1E9D8' };
 export const FONT = '"Inter","Helvetica Neue",Arial,sans-serif', MONO = '"JetBrains Mono","DejaVu Sans Mono",monospace';
@@ -58,20 +58,26 @@ export function big(s, x, y, a, size = 110, col = C.gold, font = FONT) { if (a <
 export function card(sym, z, name, x, y, a, col, dim = 0) { if (a <= 0) return; ui.save(); ui.globalAlpha = Math.min(1, a) * (1 - .45 * dim); const w = 330, h = 374, s = lerp(.7, 1, a); ui.translate(x, y); ui.scale(s, s); ui.fillStyle = 'rgba(17,24,39,.92)'; ui.beginPath(); ui.roundRect(-w / 2, -h / 2, w, h, 26); ui.fill(); ui.strokeStyle = col; ui.lineWidth = 5; ui.stroke(); ui.fillStyle = '#fff'; ui.font = `600 44px ${MONO}`; ui.fillText(String(z), -w / 2 + 26, -h / 2 + 58); ui.font = `800 154px ${FONT}`; ui.textAlign = 'center'; ui.fillStyle = col; ui.fillText(sym, 0, 46); ui.font = `600 42px ${FONT}`; ui.fillStyle = '#fff'; ui.fillText(name, 0, h / 2 - 36); ui.restore(); }
 let WORDS = [], CH = [], T0 = 0, END = 1;
 function captions(t) {
-  const T = t + T0; let i = 0; CH.forEach((c, k) => { if (WORDS[c[0]].a - .06 <= T) i = k; }); const c = CH[i];
+  const T = t + T0; let i = 0; CH.forEach((c, k) => { if (WORDS[c[0]].a - .06 <= T) i = k; }); const c = CH[i], e = WORDS[c.at(-1)].b, gone = seg(T, e + .55, e + .85); if (gone >= 1) return;
   ui.save(); ui.font = `800 68px ${FONT}`; ui.textBaseline = 'middle'; const sp = 20, w = c.map((k) => ui.measureText(WORDS[k].w).width); let x = W / 2 - (w.reduce((a, b) => a + b, 0) + sp * (c.length - 1)) / 2; const y = 104;
-  c.forEach((k, j) => { const q = WORDS[k], on = T >= q.a, s = on ? lerp(1.12, 1, seg(T, q.a, q.a + .12)) : 1; ui.save(); ui.shadowColor = 'rgba(0,0,0,.8)'; ui.shadowBlur = 18; ui.fillStyle = on ? C.white : C.dim; ui.globalAlpha = on ? 1 : .8; ui.translate(x + w[j] / 2, y); ui.scale(s, s); ui.fillText(q.w, -w[j] / 2, 0); ui.restore();
-    if (q.box && on) { const a = seg(T, q.a, q.a + .15), bw = w[j] + 26, bx = x - 13, by = y - 46; ui.save(); ui.globalAlpha = a; ui.strokeStyle = C.box; ui.lineWidth = 3; ui.strokeRect(bx, by, bw, 90); ui.fillStyle = '#fff'; for (const [px, py] of [[bx, by], [bx + bw, by], [bx, by + 90], [bx + bw, by + 90]]) { ui.fillRect(px - 7, py - 7, 14, 14); ui.strokeRect(px - 7, py - 7, 14, 14); } ui.restore(); } x += w[j] + sp; }); ui.restore(); }
+  c.forEach((k, j) => { const q = WORDS[k], on = T >= q.a, s = 1; ui.save(); ui.shadowColor = 'rgba(0,0,0,.8)'; ui.shadowBlur = 18; ui.fillStyle = on ? C.white : C.dim; ui.globalAlpha = (on ? 1 : .8) * (1 - gone); ui.translate(x + w[j] / 2, y); ui.scale(s, s); ui.fillText(q.w, -w[j] / 2, 0); ui.restore();
+    if (q.box && on) { const a = seg(T, q.a, q.a + .15), bw = w[j] + 26, bx = x - 13, by = y - 46; ui.save(); ui.globalAlpha = a * (1 - gone); ui.strokeStyle = C.box; ui.lineWidth = 3; ui.strokeRect(bx, by, bw, 90); ui.fillStyle = '#fff'; for (const [px, py] of [[bx, by], [bx + bw, by], [bx, by + 90], [bx + bw, by + 90]]) { ui.fillRect(px - 7, py - 7, 14, 14); ui.strokeRect(px - 7, py - 7, 14, 14); } ui.restore(); } x += w[j] + sp; }); ui.restore(); }
 
 // ---------- parts ----------
 let SHOTS = [], ALL = [], CUES = [];
-export async function init(n) { const [w, p] = await Promise.all(['../audio/words.json', '../audio/parts.json'].map((u) => fetch(u).then((r) => r.json()))); T0 = p['part' + n][0]; END = (p['part' + (n + 1)] || [p['part' + n][1] + 1])[0] - T0; WORDS = w.filter((x) => x.part === n); await document.fonts.ready; }
+export async function init(n) { const [w, p] = await Promise.all([fetch('../audio/paced.json').then((r) => r.json())]).then(([q]) => [q.words, q.parts]); T0 = p['part' + n][0]; END = (p['part' + (n + 1)] || [p['part' + n][1] + 1])[0] - T0; WORDS = w.filter((x) => x.part === n); await document.fonts.ready; }
+// at('it isn’t the iron', 3): when the 4th word of that phrase starts, in seconds of this part. Use it for every cue, so a new voice only needs new word times.
+const plain = (x) => x.toLowerCase().replace(/’/g, "'").replace(/[^a-z0-9' -]/g, '');
+export function at(phrase, k = 0) { const p = plain(phrase).split(' '), i = WORDS.findIndex((_, i) => p.every((q, j) => WORDS[i + j] && plain(WORDS[i + j].w) === q)); if (i < 0) throw new Error('not in the script: ' + phrase); return WORDS[i + k].a - T0; }
 // boxes: one key word per caption, written as "word" or "word#2" (second time it is said). notes: shots show "Conceptual illustration" unless note:false
 export function part({ boxes, breaks = [], things, shots, cues }) {
   const seen = {}; WORDS.forEach((q) => { const k = q.w.toLowerCase().replace(/[^a-z0-9'-]/g, ''); seen[k] = (seen[k] || 0) + 1; q.box = boxes.includes(seen[k] > 1 ? `${k}#${seen[k]}` : k); });
   let c = []; WORDS.forEach((q, i) => { c.push(i); const nx = WORDS[i + 1]; if (!nx || /[.?!]$/.test(q.w) || breaks.includes(nx.w.toLowerCase()) || c.length >= 8 || (/,$/.test(q.w) && c.length > 1)) { CH.push(c); c = []; } }); // no lonely last word
   for (let i = 1; i < CH.length; i++) if (CH[i].length === 1 && CH[i - 1].length >= 5 && !/[.?!,]$/.test(WORDS[CH[i - 1].at(-1)].w)) CH[i].unshift(CH[i - 1].pop());
   ALL = things; SHOTS = shots; CUES = cues; }
-function frame(t) { t = clamp(t, 0, END - 1e-4); ui.clearRect(0, 0, W, H); ALL.forEach((o) => { o.visible = false; }); stars.visible = true; const s = [...SHOTS].reverse().find((q) => t >= q.at) || SHOTS[0], ov = s.draw(t) || (() => {}); renderer.render(scene, camera); ov(); captions(t);
+const old = document.createElement('canvas'); old.width = W; old.height = H; const og = old.getContext('2d');
+function shot(s, t) { ui.clearRect(0, 0, W, H); ALL.forEach((o) => { o.visible = false; }); stars.visible = true; const ov = s.draw(t) || (() => {}); renderer.render(scene, camera); ov(); }
+function frame(t) { t = clamp(t, 0, END - 1e-4); let i = SHOTS.length - 1; while (i > 0 && t < SHOTS[i].at) i--; const s = SHOTS[i], f = s.fade ?? .7, k = i ? seg(t, s.at, s.at + f) : 1; // shots melt into each other
+  if (k < 1) { shot(SHOTS[i - 1], t); og.globalAlpha = 1; og.drawImage(renderer.domElement, 0, 0); og.drawImage(ui.canvas, 0, 0); } shot(s, t); if (k < 1) { ui.save(); ui.globalAlpha = 1 - k; ui.drawImage(old, 0, 0); ui.restore(); } captions(t);
   if (s.note !== false) { ui.save(); ui.font = `500 26px ${FONT}`; ui.fillStyle = 'rgba(255,255,255,.5)'; ui.textAlign = 'left'; ui.fillText('Conceptual illustration · not to scale', 48, 1048); ui.restore(); } }
 export function start() { window.DURATION = END; window.FPS = FPS; window.CUES = CUES; window.seek = (t) => { frame(t); return true; }; frame(+(new URLSearchParams(location.search).get('t') || 0)); window.READY = true; }
