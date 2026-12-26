@@ -17,6 +17,7 @@ for k, w in enumerate(W):
     new.append({**w, 'a': round(w['a'] + add, 2), 'b': round(w['b'] + add, 2)})
     if k + 1 == len(W): break
     n = W[k + 1]; end = w['part'] != n['part']; want = 1.7 if end else 1.35 if k in last else .80 if re.search(r'[?!]$|\.\.\.$|(?<!\.)\.$', w['w']) else 0
+    if w['part'] == 1 and not end: want = {'out.': 1.0, 'you?': 1.0}.get(w['w'], want and .62)  # the opening moves faster
     if not want: continue
     a, b = int((w['a'] + w['b']) / 2 * R), int((n['a'] + n['b']) / 2 * R); e = np.sqrt(np.convolve(x[a:b] ** 2, np.ones(1920) / 1920, 'same')); quiet = e < max(e.min() * 3, 60)
     m = a + int(e.argmin()); lo = hi = m - a

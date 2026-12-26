@@ -1,22 +1,24 @@
-# Script: Your Body Is Older Than the Earth (version 2, after story-loop, 2026-12-25)
+# Script: Your Body Is Older Than the Earth (version 3, new opening, 2026-12-27)
 
 The voice is made as 9 clips, part1 to part9. The part titles are not spoken. Voice version: `SCRIPT-gemini-tts.txt`.
 
 
 [1] OPENING
 
-Your body is older than the Earth. So what's the oldest thing inside you?
+Breathe out. Something just left your body that's older than the Earth.
 
-It isn't the calcium in your bones. It isn't the iron in your blood. And you're losing a little of it with every breath you take.
+And there's a lot more of it still inside you.
 
-You have a birthday. But the pieces you're made of were here long before it. Before people... before the oceans... before there was any ground to stand on.
+You'd think it came from the Earth, like everything you eat. But the Earth wasn't even here yet.
 
-To find the oldest piece, we have to run time backwards. And every stop along the way had to happen, or you wouldn't be here.
+So what's the oldest thing inside you?
+
+To find it, we have to run time backwards, past stars that had to die to make you.
 
 
 [2] YOUR LUNCH
 
-Start with the day you were born. You weighed about three kilos. Everything you've added since then, you ate, you drank, or you breathed in.
+Start with the day you were born. Everything you've added since then, you ate, you drank, or you breathed in.
 
 So your body is built from borrowed parts. Before they were yours, they were bread, and rain, and air. And some of them were almost certainly inside other living things.
 
