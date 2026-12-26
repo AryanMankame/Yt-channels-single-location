@@ -2,14 +2,14 @@
 
 The living summary of where Learn Things Fast stands: what's made, what's posted, what's next. **Update it at the end of every session** (and whenever something is made, posted or decided), then commit and push. Details live in the files linked here.
 
-_Last updated: 2026-12-25_
+_Last updated: 2026-12-26_
 
 ## CURRENT DIRECTION (2026-12-23; replaces every older roadmap and series plan below)
 **Read `coach/vision.md` first.** The user wants Max to think like a CEO: vision, brand and image before view counts.
 - **Vision:** no idea is too hard for anyone, it just hasn't been shown properly yet. We make hard ideas clear.
 - **Series:** Movie Science and Impossible Machines (start now), Space Mysteries (home base), Everyday Physics (on hold). The themes are the user's; the names are proposed by Max.
 - **Posted:** everything through quantum (user confirmed 2026-12-25).
-- **Next (the user's decision, 2026-12-25):** long-form pilot first, **"Your Body Is Older Than the Earth"** (`production/videos/older-than-earth/BRIEF.md` and `SCRIPT.md`), then three Shorts from it, then the series. Order in `vision.md`. **Voice:** Sadaltager, approved by the user for now on 2026-12-25 ("I may later change but keep this for now"). **Part 1 of 9 (0:00 to 0:34) is built**: eight new 3D scenes, word-timed captions, effects only. Source in the project's `src/`, how to build it in `BRIEF.md`. **Waiting for:** the user's OK on the look of part 1. Then parts 2 to 9, one at a time (render time about 25 minutes per half minute of film). The universe-crash and night sky scripts are also ready to record.
+- **Next (the user's decision, 2026-12-25):** long-form pilot first, **"Your Body Is Older Than the Earth"** (`production/videos/older-than-earth/BRIEF.md` and `SCRIPT.md`), then three Shorts from it, then the series. Order in `vision.md`. **Voice:** Sadaltager, approved by the user for now on 2026-12-25 ("I may later change but keep this for now"). **Part 1 of 9 (0:00 to 0:34) is built and was sent to the user on 2026-12-26**: eight new 3D scenes, word-timed captions, effects only. Source in the project's `src/`, how to build it in `BRIEF.md`. **Waiting for:** the user's OK on the look of part 1. Then parts 2 to 9, one at a time (about 15 minutes of rendering per half minute of film). The universe-crash and night sky scripts are also ready to record.
 - **CTA test** runs on the next five Shorts: see `vision.md`.
 - **Dec 25 review done** (`channel.md`, last section): hooks decide the first gate, flat stretches after 0:08 lose people. Universe-crash script is in `coach/scripts-movie-science.md`, waiting for the user's approval and audio. Recheck quantum after 48 hours.
 - **Channel trailer** (the user on camera): draft in `coach/script-channel-trailer.md`, waiting for his edits.

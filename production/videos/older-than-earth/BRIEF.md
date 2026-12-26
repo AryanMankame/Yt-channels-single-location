@@ -12,7 +12,10 @@ The channel's first real long-form test. Read `SCRIPT.md` here first, then this 
 - `src/common.js`: glowing glass body (`HUMAN`), bones, blood vessels and heart, the body in pieces, real Earth that can melt (`PLANET`), rocks (`RUBBLE`), sky, specks, flares. **Blue = you, orange = the young hot Earth, white-gold = the oldest thing** (never named before part 8).
 - `scenes.json` lists the scenes of each part and when they start. `captions.txt` holds the caption lines, typed by hand, checked against the voice.
 - One scene: `stills.sh 1a 0,2.4,5` (look at `build/check_1a.jpg`), then `render.sh "1a:5 1b:5"` (three at once), then `assemble.sh 1` gives `out/part1.mp4`.
-- Measured: about 1.5 to 2.5 seconds per frame, so about 25 minutes for a 34-second part.
+- Measured: about 1.5 to 2.5 seconds per frame, so about 15 minutes of rendering for a 34-second part with three at once. Give a scene `burst` (see the director's `reference/film.md`) wherever specks fly fast.
+- Before sending a part: `check.sh N`, and look at a frame strip (`sheet.sh`). `mix_check.py` finds every word again in the finished mix (93 of 93 in part 1), a good test when nobody can listen.
+- The user got a lighter copy to watch on a phone: `ffmpeg -i out/part1.mp4 -c:v libx264 -crf 22 -maxrate 9M -bufsize 18M -c:a copy out/part1_preview.mp4`.
+- `words.json` was corrected by hand once: "Before" at 19.92 (the tool starts it 0.16 s early).
 
 ## The device that holds it together
 A small **time clock** at the top left, always moving backwards: TODAY > 66 MILLION YEARS AGO > 4.5 BILLION > 4.6 BILLION > BEFORE THE SUN (parts 4 to 7: no exact date, nobody knows it) > 13.8 BILLION. In part 9 it returns to TODAY.
