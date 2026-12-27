@@ -1,19 +1,12 @@
-Please make 2 cover images for me in Gemini. I am logged in.
+Please make 1 cover image for me in Gemini. I am logged in.
 
 1. Open https://gemini.google.com in a new tab.
-2. For each of the 2 prompts below, start a new chat, paste the prompt exactly, and wait for the image.
-3. Check the image: the shape must be right (image 1 wide 16:9, image 2 tall 9:16), and the big text must be spelled exactly as written. If not, ask Gemini once to fix that one thing.
-4. Download the image in full size. Then go to the next one.
-5. At the end, tell me the 2 file names and if there was a problem.
+2. Start a new chat, paste the prompt below exactly, and wait for the image.
+3. Check the image: it must be tall (9:16), and the big text must be spelled exactly as written. If not, ask Gemini once to fix that one thing.
+4. Download the image in full size.
+5. At the end, tell me the file name and if there was a problem.
 
 Do nothing else on the page. If a login page, a CAPTCHA or a limit message appears, stop and tell me.
 
-=== IMAGE 1: the film, 16:9 ===
-Create a YouTube thumbnail, 16:9, 1920x1080, clean stylised 3D illustration, very high contrast, pure black space background.
-LEFT HALF: a large glowing human figure from the waist up, smooth and faceless like a glass mannequin, filled with thousands of tiny shining golden dots, with a soft golden glow from the chest.
-RIGHT HALF: planet Earth, clearly smaller than the figure, blue and crisp, with a thin rim of light.
-TEXT: two labels in thick white rounded sans-serif letters. Next to the figure, very big, in gold: "13.8 BILLION". Under the Earth, smaller, in white: "4.5 BILLION". One line at the top right in white: "YOU'RE OLDER".
-Keep the bottom right corner empty (the video length sits there). Text must be readable on a phone at a very small size. No logos, no watermark, no other text.
-
-=== IMAGE 2: the Short, 9:16 ===
+=== IMAGE: the Short, 9:16 ===
 Create a stylised 3D illustration for a science video cover, vertical 9:16. Pure black background with a few faint stars. A smooth, glowing blue, see-through mannequin figure with no face details, shown in side view from the chest up on the left, breathing out. From its mouth flows a bright stream of tiny glowing golden particles that sweeps to the right and curls around a small planet Earth. The golden stream is the brightest thing in the picture. Large bold white text at the top, two lines: "OLDER THAN" and "THE EARTH?", with "EARTH?" in gold. Clean, high contrast, easy to read on a small phone screen. Keep all text and the figure away from the edges. No logos, no watermarks, no other text.
