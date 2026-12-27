@@ -21,7 +21,7 @@ But the oldest part of you didn't come from any star at all. That story's in the
 So tell me, which part of you feels the oldest today?
 
 ## short3: Where did the iodine in your neck come from?
-Put a finger on the front of your neck. The thing under there can't work without a star crash. Maybe.
+Put a finger on the front of your neck. The thing under there may need a star crash to work.
 It's your thyroid, and it runs on iodine. You have so little, it wouldn't fill a thousandth of a teaspoon. But without it, you couldn't have grown up properly.
 So where did it come from?
 Two dead stars. Each one heavier than our Sun, but only about as wide as a city. They circle closer... and closer... for millions of years. Then they hit. And space itself shakes.
