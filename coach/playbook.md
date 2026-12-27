@@ -136,3 +136,9 @@ The merged rulebook for Learn Things Fast. Every rule carries a source tag (see 
 - **Ask which voice tool the user is using; the tags differ.** Google AI Studio (Gemini 3.8 TTS): the text box is read word for word, tone goes in the separate style box (one short line), and only angle-bracket tags work inside the text (<short pause>, <long pause>, <breath>, <sigh>, <laugh>). Square brackets may be read aloud. Use 3.8 Flash, not Lite, and make clips under about 1,300 characters, because users report voice changes on long text and Lite stopping early at long pauses.
 - Test the opening alone before spending credits on the full script.
 - The user says tone rules were agreed earlier for a finance video. Those notes aren't here: ask for them and add them.
+
+## Thumbnails for long films (the user, 2026-12-27: "the most important thing of a video, it decides whether we click")
+- Decide the thumbnail BEFORE building the film, and never schedule a film with one the user isn't happy with.
+- One picture, one idea, at most 3 words, and something about the viewer (a hand, a face, an everyday object). The title and the picture must not say the same thing.
+- Rejected: golden statue + Earth + "13.8 BILLION / 4.5 BILLION / YOU'RE OLDER" (two numbers to compare, cold, no question). Next tries: A, own hand turning to stardust holding a tiny Earth, "OLDER THAN THIS"; B, birthday cake with 13.8 BILLION candles, "YOUR REAL AGE?".
+- Check at phone size, about 160 px wide. Upload 2 or 3 good ones with YouTube's "Test & compare".
