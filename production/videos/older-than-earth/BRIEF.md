@@ -87,3 +87,5 @@ Music map (parts): 1 tension · 2 calm · 3 tension · 4 calm, then tension up t
 
 **Music (done 2026-12-27):** `python3 -I flat/music.py out/..._FULL.mp4 MUSICDIR OUT`. Tracks from the YouTube Audio Library, no attribution needed, not in git: A Swans In Flight, B There's nowhere to run, C The Infinity of Space, D Hopeful Freedom. The film times, track seconds and fades are in `CUE`. B hits at 30.5 s after a short silence: put that on an explosion. Words sit about 16 dB above the music.
 **Bug fixed:** `join.sh` lost a little sound at every seam (0.4 s by the end), so the voice ran ahead of the picture. After every join, compare the voice of each part with the joined film.
+
+**New voice without new pictures (2026-12-27):** `python3 refit.py LIB MAP OUTDIR` finds the words in the new clips and lays each phrase on its old caption at natural speed; then `python3 -I flat/music.py out/..._FULL.mp4 MUSICDIR OUT OUTDIR` mixes voice, effects and music from scratch (never on top of the old voice) with a true-peak limiter. ffmpeg's `alimiter` let peaks through; don't use it as the last step.
