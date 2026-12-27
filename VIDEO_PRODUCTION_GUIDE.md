@@ -190,3 +190,9 @@ A video is done only when the rendered MP4 passes QC and has been watched, not w
 - Never use the director skill's per-scene `film.wav` under narration. It normalises each scene to full loudness, so in quiet scenes the music bed is lifted over the voice (the background was up to 5 dB louder than the voice).
 - Use `bash production/tools/remix.sh <absolute video folder> <name>.mp4 <seconds> "s1:0 s2:6.4 ..."` after `assemble.sh`: all effects on one timeline, no music, ducked under the voice. `SFX=-8` (dB) sets the effects level. It takes seconds, with no re-render.
 - Target: the voice at least 15 dB above the effects in 95% of the spoken moments.
+
+## Long films: lessons from "Older Than the Earth" (2026-12-27)
+- **Opening:** make the viewer do or feel something in the first second ("Breathe out"). Watch the finished first 30 seconds as a stranger before building the rest.
+- **Music:** the user finds long films empty without it. Pick one track per mood (calm, tension, awe, warm) from as few artists as possible, start tracks so that their own hits land on the explosions, leave real silence before big moments, and dip under every word (`flat/music.py`).
+- **Pace:** pictures of 5 seconds or more, soft melts, one label at a time.
+- **Joining parts:** check sync of every part in the joined file, not only in the parts.

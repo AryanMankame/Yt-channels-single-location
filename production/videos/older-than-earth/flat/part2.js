@@ -50,6 +50,6 @@ K.part({
   ],
   cues: [
     { t: KILO + .3, s: 'tap', db: -14 }, { t: ATE + 1.5, s: 'pop', db: -20 }, { t: DRANK + 1.4, s: 'drop', db: -18 }, { t: AIRIN + .9, s: 'air', db: -14, len: 1.4 }, { t: BUILT + 2.3, s: 'shimmer', db: -18 }, { t: RAIN + .5, s: 'splash', db: -26 }, { t: AIR + .7, s: 'air', db: -12, len: 1.6 },
-    { t: LIVING + 1.3, s: 'shimmer', db: -15 }, { t: SIXTY - .4, s: 'whoosh', db: -14, pitch: .6 }, { t: DINO + 2.5, s: 'rumble', db: -18, len: 1 }, { t: FOUR + 2.6, s: 'rumble', db: -13, len: 1.2 }, { t: NO + .6, s: 'thud', db: -11 }, { t: COLLECT + 1.9, s: 'thud', db: -24 }, { t: OLDER + .9, s: 'chime', db: -12, pitch: .7 },
+    { t: LIVING + 1.3, s: 'shimmer', db: -15 }, { t: SIXTY - .4, s: 'whoosh', db: -14, pitch: .6 }, { t: DINO + 2.6, s: 'rumble', db: -28, len: 1 }, { t: FOUR + 2.6, s: 'rumble', db: -13, len: 1.2 }, { t: NO + .6, s: 'thud', db: -11 }, { t: COLLECT + 1.9, s: 'thud', db: -24 }, { t: OLDER + .9, s: 'chime', db: -12, pitch: .7 },
   ],
 });

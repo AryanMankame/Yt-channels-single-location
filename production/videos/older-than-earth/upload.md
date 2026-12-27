@@ -1,4 +1,4 @@
-# Upload pack: long film "Your Body Is Older Than the Earth" (7:42, 16:9)
+# Upload pack: long film "Your Body Is Older Than the Earth" (7:26, 16:9)
 
 ## 1. Title
 ```
@@ -7,8 +7,8 @@ How Old Are the Atoms in Your Body? (Older Than Earth)
 
 ## 2. Description
 ```
-Your body is older than the Earth. Not your birthday: the atoms you are made of.
-The oldest ones began almost 14 billion years ago, before there was a single star.
+Breathe out. Something just left your body that's older than the Earth.
+The oldest atoms in you began almost 14 billion years ago, before there was a single star.
 
 In this video we follow your atoms backwards in time. The oxygen in your breath was made inside giant stars that exploded. Much of the carbon in your skin drifted out of smaller, quieter stars. Much of the iron in your blood came from dead stars that died a second time. The iodine in your neck may come from two neutron stars crashing, or from a rare kind of exploding star. Nobody knows for sure yet. And the oldest thing in you wasn't made by any star at all.
 
@@ -19,15 +19,15 @@ KEY FACTS
 • Earth: 4.5 billion years. Sun: 4.6. Your hydrogen: 13.8
 
 CHAPTERS
-0:00 Your body is older than the Earth
-0:38 Your atoms before you were born
-1:39 Before the Earth and the Sun
-2:24 Your breath came from exploding stars
-3:14 The quiet stars that made your carbon
-3:50 The star that died twice
-4:31 The mystery in your neck
-5:45 The oldest thing inside you
-6:55 You only get to borrow it
+0:00 Breathe out
+0:25 Your atoms before you were born
+1:23 Before the Earth and the Sun
+2:08 Your breath came from exploding stars
+2:57 The quiet stars that made your carbon
+3:34 The star that died twice
+4:14 The mystery in your neck
+5:29 The oldest thing inside you
+6:39 You only get to borrow it
 
 RELATED QUESTIONS
 Are we really made of stardust? What is the oldest thing in the human body? Where do the elements come from?
@@ -40,6 +40,7 @@ Johnson, "Populating the periodic table", Science (2019)
 LIGO and Virgo, GW170817 neutron star merger (2017)
 NASA (age of the universe, Earth images)
 3D models: Quaternius and Kenney (CC0).
+Music: Asher Fulero, Peaceful Journey Path (YouTube Audio Library).
 
 #space #science #stardust
 ```
@@ -78,5 +79,5 @@ Then make a second version in 9:16 (1080x1920): the golden figure large in the t
 ```
 What's one thing about space you always wanted to ask, but felt silly asking? 👇 I read all of them, and the best one becomes a video.
 ```
-- **End screen:** the right side is kept empty from 7:21 to the end. Put one video ("Best for viewer") on the right and Subscribe under it. Start both at 7:34, just after the last word, so nothing covers the question.
+- **End screen:** the right side is kept empty from 7:06 to the end. Put one video ("Best for viewer") on the right and Subscribe under it. Start both at 7:19, just after the last word, so nothing covers the question.
 - **Settings:** not made for kids · category Education · language English · altered content: no (it's an obvious illustration; the voice is synthetic but no real person).
