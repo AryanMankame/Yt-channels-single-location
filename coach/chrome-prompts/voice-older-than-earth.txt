@@ -5,13 +5,13 @@ SETUP
 2. Paste this into the style instructions box. Never paste it into the text box:
 A real person telling a close friend something amazing they just learned. Relaxed, warm and natural, sitting at a table, not reading a script and not announcing. Uneven rhythm: some words quick, some slow, small natural breaths, a slight smile. Quiet wonder on the surprising parts. Never polished, never like a trailer or an advert.
 
-STEP 1: VOICE TEST
-Make PART 1 three times, once with each voice: Rasalgethi, Charon, Iapetus. Download each file. Tell me which file is which voice. Then STOP and wait. I will listen and tell you which voice to use.
+VOICE
+Use only the voice "Zeno" for everything. If Zeno is not in the voice list, don't choose another voice. Look in the ElevenLabs voice library too (https://elevenlabs.io/app/voice-library), only look, don't generate anything there. Then stop and tell me where you found it.
 
-STEP 2: ALL PARTS, after I name the voice
-With that voice and the same style text, make PART 2 to PART 9 and SHORT 1 to SHORT 3. PART 1 is already done in the test. For each one:
+ALL PARTS
+Make PART 1 to PART 9 and SHORT 1 to SHORT 3. Do them all without waiting for me. For each one:
 - Clear the text box and paste only the script, exactly as written, with its empty lines. Don't paste the "=== ... ===" line.
-- Check that the voice and the style text are still the same.
+- Check that the voice is still Zeno and the style text is still the same.
 - Run it ONE time, wait until it is finished, and download the audio before you start the next one.
 
 RULES
