@@ -1,0 +1,23 @@
+Please make 2 YouTube thumbnails for me in Gemini. I am logged in.
+
+1. Open https://gemini.google.com in a new tab.
+2. For each prompt below, start a new chat, paste the prompt exactly, and wait for the image.
+3. Check the image: it must be wide (16:9), and the text must be spelled exactly as written, with no other text. If something is wrong, ask Gemini once to fix that one thing.
+4. Download the image in full size. Then do the next one.
+5. At the end, tell me the 2 file names. If Gemini refuses a prompt, tell me and go on.
+
+Do nothing else on the page. If a login page, a CAPTCHA or a limit message appears, stop and tell me.
+
+=== IMAGE 1: BABY ===
+Create a YouTube thumbnail, 16:9, 1920x1080, high-quality 3D animated film style, soft warm light, very high contrast.
+SCENE: a cute newborn baby, fully wrapped in a cosy white blanket with only the face showing, fills the left half of the picture. The baby looks straight at the viewer with big, wise, slightly bored eyes and one raised eyebrow, as if it has seen everything. Tiny golden sparkles glow softly around the blanket.
+On the right, large and close to the camera, hangs a white paper name tag on a string, tied to the blanket and tilted a little. The tag has only two lines of text in thick black capital letters: a small line "AGE:" and below it a huge line "13.8 BILLION". "13.8 BILLION" is bright red and fills the tag.
+BACKGROUND: plain, dark blue, softly blurred, with nothing else in it.
+Keep the bottom right corner completely plain. The tag must be readable on a phone at a very small size. No logos, no other text.
+
+=== IMAGE 2: DINOSAUR ===
+Create a YouTube thumbnail, 16:9, 1920x1080, high-quality 3D animated film style, dramatic light, very high contrast.
+SCENE: on the right, the huge head of a Tyrannosaurus rex leans down, very close, with a surprised, embarrassed look and wide eyes. On the left, a small ordinary young person in a yellow hoodie stands calmly with crossed arms and looks up at it, not afraid at all. They are nose to nose. The dinosaur's head is at least four times bigger than the person's.
+BACKGROUND: a simple dark teal jungle at night, softly blurred, with nothing distracting.
+TEXT: only three words, in huge, thick, white sans-serif capital letters at the top left, on two lines: "YOUNGER" and "THAN YOU". The word "YOUNGER" is bright yellow. One simple, thick, curved yellow arrow goes from "YOUNGER" to the dinosaur.
+Keep the bottom right corner free of text. Readable on a phone at a very small size. No logos, no other text.
