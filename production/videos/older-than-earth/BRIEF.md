@@ -89,3 +89,5 @@ Music map (parts): 1 tension · 2 calm · 3 tension · 4 calm, then tension up t
 **Bug fixed:** `join.sh` lost a little sound at every seam (0.4 s by the end), so the voice ran ahead of the picture. After every join, compare the voice of each part with the joined film.
 
 **New voice without new pictures (2026-12-27):** `python3 refit.py LIB MAP OUTDIR` finds the words in the new clips and lays each phrase on its old caption at natural speed; then `python3 -I flat/music.py out/..._FULL.mp4 MUSICDIR OUT OUTDIR` mixes voice, effects and music from scratch (never on top of the old voice) with a true-peak limiter. ffmpeg's `alimiter` let peaks through; don't use it as the last step.
+
+**Shorts from the film (2026-12-27):** same kit, vertical (`index.html?part=s1`, `kit.VERT`). `python3 short_voice.py LIB CLIP s1 TEXT` (word times, cuts the breath at the start and pauses over 0.4 s), scenes in `flat/parts1.js`, test with `flat/test_short.sh s1 "0.5,3"`, build with `flat/make_short.sh s1` (2 minutes; SOUND=1 = sound only). Captions sit at y 400, so heads must start below y 480.

@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 export { THREE };
-export const W = 1920, H = 1080, FPS = 30;
+export const VERT = !!window.VERT, W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080, FPS = 30; // VERT = a Short (index.html?part=s1)
 export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 export const seg = (t, a, b) => sm((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k, win = (t, a, b, f = 0.25) => seg(t, a, a + f) * (1 - seg(t, b - f, b));
 export const back = (t, a, d = .6) => seg(t, a, a + d); // things ease in, no popping
@@ -61,25 +61,26 @@ export function card(sym, z, name, x, y, a, col, dim = 0) { if (a <= 0) return; 
 let WORDS = [], CH = [], T0 = 0, END = 1;
 function captions(t) {
   const T = t + T0; let i = 0; CH.forEach((c, k) => { if (WORDS[c[0]].a - .06 <= T) i = k; }); const c = CH[i], e = WORDS[c.at(-1)].b, gone = seg(T, e + .55, e + .85); if (gone >= 1) return;
-  ui.save(); ui.font = `800 68px ${FONT}`; ui.textBaseline = 'middle'; const sp = 20, w = c.map((k) => ui.measureText(WORDS[k].w).width); let x = W / 2 - (w.reduce((a, b) => a + b, 0) + sp * (c.length - 1)) / 2; const y = 104;
+  ui.save(); ui.font = `800 ${VERT ? 78 : 68}px ${FONT}`; ui.textBaseline = 'middle'; const sp = 20, w = c.map((k) => ui.measureText(WORDS[k].w).width); let x = W / 2 - (w.reduce((a, b) => a + b, 0) + sp * (c.length - 1)) / 2; const y = VERT ? 400 : 104;
   c.forEach((k, j) => { const q = WORDS[k], on = T >= q.a, s = 1; ui.save(); ui.shadowColor = 'rgba(0,0,0,.8)'; ui.shadowBlur = 18; ui.fillStyle = on ? C.white : C.dim; ui.globalAlpha = (on ? 1 : .8) * (1 - gone); ui.translate(x + w[j] / 2, y); ui.scale(s, s); ui.fillText(q.w, -w[j] / 2, 0); ui.restore();
     if (q.box && on) { const a = seg(T, q.a, q.a + .15), bw = w[j] + 26, bx = x - 13, by = y - 46; ui.save(); ui.globalAlpha = a * (1 - gone); ui.strokeStyle = C.box; ui.lineWidth = 3; ui.strokeRect(bx, by, bw, 90); ui.fillStyle = '#fff'; for (const [px, py] of [[bx, by], [bx + bw, by], [bx, by + 90], [bx + bw, by + 90]]) { ui.fillRect(px - 7, py - 7, 14, 14); ui.strokeRect(px - 7, py - 7, 14, 14); } ui.restore(); } x += w[j] + sp; }); ui.restore(); }
 
 // ---------- parts ----------
 let SHOTS = [], ALL = [], CUES = [];
-export async function init(n) { const [w, p] = await Promise.all([fetch('../audio/paced.json').then((r) => r.json())]).then(([q]) => [q.words, q.parts]); T0 = p['part' + n][0]; END = (p['part' + (n + 1)] || [p['part' + n][1] + 1])[0] - T0; WORDS = w.filter((x) => x.part === n); await document.fonts.ready; }
+export async function init(n) { const [w, p] = await Promise.all([fetch(VERT ? `../audio/${n}.json` : '../audio/paced.json').then((r) => r.json())]).then(([q]) => [q.words, q.parts]); T0 = p['part' + n][0]; END = (p['part' + (n + 1)] || [p['part' + n][1] + 1])[0] - T0; WORDS = w.filter((x) => x.part === n); await document.fonts.ready; }
 // at('it isn’t the iron', 3): when the 4th word of that phrase starts, in seconds of this part. Use it for every cue, so a new voice only needs new word times.
 const plain = (x) => x.toLowerCase().replace(/’/g, "'").replace(/[^a-z0-9' -]/g, '');
 export function at(phrase, k = 0) { const p = plain(phrase).split(' '), i = WORDS.findIndex((_, i) => p.every((q, j) => WORDS[i + j] && plain(WORDS[i + j].w) === q)); if (i < 0) throw new Error('not in the script: ' + phrase); return WORDS[i + k].a - T0; }
 // boxes: one key word per caption, written as "word" or "word#2" (second time it is said). notes: shots show "Conceptual illustration" unless note:false
 export function part({ tail = 0, boxes, breaks = [], things, shots, cues }) {
   const seen = {}; WORDS.forEach((q) => { const k = q.w.toLowerCase().replace(/[^a-z0-9'-]/g, ''); seen[k] = (seen[k] || 0) + 1; q.box = boxes.includes(seen[k] > 1 ? `${k}#${seen[k]}` : k); });
-  let c = []; WORDS.forEach((q, i) => { c.push(i); const nx = WORDS[i + 1]; if (!nx || /[.?!]$/.test(q.w) || breaks.includes(nx.w.toLowerCase()) || c.length >= 8 || (/,$/.test(q.w) && c.length > 1)) { CH.push(c); c = []; } }); // no lonely last word
-  for (let i = 1; i < CH.length; i++) if (CH[i].length === 1 && CH[i - 1].length >= 5 && !/[.?!,]$/.test(WORDS[CH[i - 1].at(-1)].w)) CH[i].unshift(CH[i - 1].pop());
+  let c = []; WORDS.forEach((q, i) => { c.push(i); const nx = WORDS[i + 1]; if (!nx || /[.?!]$/.test(q.w) || breaks.includes(nx.w.toLowerCase()) || c.length >= (VERT ? 4 : 8) || (/,$/.test(q.w) && c.length > 1)) { CH.push(c); c = []; } }); // no lonely last word
+  for (let i = 1; i < CH.length; i++) if (CH[i].length === 1 && CH[i - 1].length >= (VERT ? 3 : 5) && !/[.?!,]$/.test(WORDS[CH[i - 1].at(-1)].w)) CH[i].unshift(CH[i - 1].pop());
   END += tail; ALL = things; SHOTS = shots; CUES = cues; }
 const old = document.createElement('canvas'); old.width = W; old.height = H; const og = old.getContext('2d');
+const tag = () => { ui.save(); ui.font = `700 30px ${FONT}`; ui.textAlign = 'center'; ui.textBaseline = 'middle'; ui.letterSpacing = '4px'; ui.fillStyle = 'rgba(255,255,255,.62)'; ui.fillText('SPACE MYSTERIES', W / 2, 270); ui.restore(); };
 function shot(s, t) { ui.clearRect(0, 0, W, H); ALL.forEach((o) => { o.visible = false; }); stars.visible = true; const ov = s.draw(t) || (() => {}); renderer.render(scene, camera); ov(); }
 function frame(t) { t = clamp(t, 0, END - 1e-4); let i = SHOTS.length - 1; while (i > 0 && t < SHOTS[i].at) i--; const s = SHOTS[i], f = s.fade ?? .7, k = i ? seg(t, s.at, s.at + f) : 1; // shots melt into each other
-  if (k < 1) { shot(SHOTS[i - 1], t); og.globalAlpha = 1; og.drawImage(renderer.domElement, 0, 0); og.drawImage(ui.canvas, 0, 0); } shot(s, t); if (k < 1) { ui.save(); ui.globalAlpha = 1 - k; ui.drawImage(old, 0, 0); ui.restore(); } captions(t);
-  if (s.note !== false) { ui.save(); ui.font = `500 26px ${FONT}`; ui.fillStyle = 'rgba(255,255,255,.5)'; ui.textAlign = 'left'; ui.fillText('Conceptual illustration · not to scale', 48, 1048); ui.restore(); } }
+  if (k < 1) { shot(SHOTS[i - 1], t); og.globalAlpha = 1; og.drawImage(renderer.domElement, 0, 0); og.drawImage(ui.canvas, 0, 0); } shot(s, t); if (k < 1) { ui.save(); ui.globalAlpha = 1 - k; ui.drawImage(old, 0, 0); ui.restore(); } captions(t); if (VERT) tag();
+  if (s.note !== false) { ui.save(); ui.font = `500 26px ${FONT}`; ui.fillStyle = 'rgba(255,255,255,.5)'; ui.textAlign = 'left'; ui.fillText('Conceptual illustration · not to scale', 48, H - 32); ui.restore(); } }
 export function start() { window.DURATION = END; window.FPS = FPS; window.CUES = CUES; window.seek = (t) => { frame(t); return true; }; frame(+(new URLSearchParams(location.search).get('t') || 0)); window.READY = true; }
