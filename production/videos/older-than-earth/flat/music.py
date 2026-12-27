@@ -28,7 +28,8 @@ BOOST = [(22.7, 26, 4), (163.3, 166.2, 5), (227.2, 229.8, 6), (296.05, 299, 5), 
 def pcm(f, ss=0, t=None, af='anull', ch=2):
     r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-ss', str(ss)] + (['-t', str(t)] if t else []) + ['-i', f, '-vn', '-af', af, '-ar', str(R), '-ac', str(ch), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(r, 'f4').reshape(-1, ch).copy()
-v = pcm(film); n = len(v); T = n / R; mus = np.zeros_like(v); K = 480; m = n // K + 1  # control rate: 100 per second
+v = pcm(film) * 10 ** (3 / 20); n = len(v)  # +3 dB: the user wanted the narration louder
+n = len(v); T = n / R; mus = np.zeros_like(v); K = 480; m = n // K + 1  # control rate: 100 per second
 EQ = 'highpass=f=36,lowshelf=g=-5:f=110,equalizer=f=2600:t=q:w=.8:g=-3.5'
 smooth = lambda x, w: np.convolve(np.pad(x, (w, w), 'edge'), np.hanning(w * 2 + 1) / np.hanning(w * 2 + 1).sum(), 'same')[w:-w]
 for a, b, tr, s, fi, fo, db in CUE:
@@ -49,4 +50,4 @@ hp = subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ar', str(R
 c = sorted((round(lv(v[int(a * R):int(b * R)]) - lv(hp[int(a * R):int(b * R)]), 1), round(a, 1)) for a, b in q if b - a > .15 and lv(v[int(a * R):int(b * R)]) > -40)
 print('voice above music, per word: middle %.0f dB, quietest 5%% %.0f dB; tightest' % (c[len(c) // 2][0], c[len(c) // 20][0]), c[:8])
 print('music level every 10 s', [round(lv(hp[i:i + R * 10])) for i in range(0, n - R, R * 10)])
-subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(R), '-ac', '2', '-i', '-', '-i', film, '-map', '1:v', '-map', '0:a', '-af', 'alimiter=limit=0.85:level=false', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out], input=(v + mus).tobytes(), check=True)
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(R), '-ac', '2', '-i', '-', '-i', film, '-map', '1:v', '-map', '0:a', '-af', 'alimiter=limit=0.84:attack=4:release=60:level=false', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out], input=(v + mus).tobytes(), check=True)

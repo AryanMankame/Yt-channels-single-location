@@ -2,7 +2,7 @@ Please fill in and schedule 1 long YouTube video for me in YouTube Studio. I am 
 
 BEFORE YOU START
 1. Open https://studio.youtube.com. The channel name must be "Learn Things Fast". If it is any other channel, stop and tell me. Never switch accounts or type a password.
-2. I have already dropped the video file into Studio, so it is waiting as a draft under Content, Videos. Its name is "older-than-earth_FINAL" and it is 7:26 long. If the draft is missing, stop and tell me.
+2. I have already dropped the video file into Studio, so it is waiting as a draft under Content, Videos. Its name is "older-than-earth_FINAL_v2" and it is 7:26 long. If the draft is missing, stop and tell me.
 3. I attached the 16:9 thumbnail to this chat. If it is missing, skip it and tell me at the end.
 
 STEPS
