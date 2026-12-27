@@ -1,0 +1,59 @@
+Please fill in and schedule 1 YouTube Short for me in YouTube Studio. I am logged in.
+
+BEFORE YOU START
+1. Open https://studio.youtube.com. The channel name must be "Learn Things Fast". If it is any other channel, stop and tell me. Never switch accounts or type a password.
+2. I have already dropped the file into Studio, so it is waiting as a draft under Content, Shorts: "short1_oldest-thing" (0:28). If it is missing, stop and tell me.
+3. I attached the cover image to this chat. If it is missing, stop and tell me.
+4. Under Content, Videos, find my film "How Old Are the Atoms in Your Body? (Older Than Earth)" that is scheduled or public (not the unlisted one) and copy its link. If there is no such film, stop and tell me.
+
+STEPS
+1. Open the draft. Delete what is in the title field and paste the TITLE. Paste the DESCRIPTION. Copy my texts exactly, change nothing, and keep the line breaks.
+2. Thumbnail: upload the image I attached.
+3. Playlist: "Space Mysteries". Create it as public if it doesn't exist.
+4. Audience: "No, it's not made for kids".
+5. Show more: Altered content "No". Paste the TAGS. Video language English. Category "Education". Comments on.
+6. In the description, replace [FILM LINK] with the film's link.
+7. Related video: choose the film. If Studio doesn't offer it because the film isn't public yet, skip it and tell me at the end.
+8. Checks: wait for them. If there is a warning, stop and tell me.
+9. Visibility: Schedule, Wednesday 30 December 2026, 7:30 PM India time.
+
+ASK ME ONCE
+Stop before the last Schedule click. Show me the title, the thumbnail, the audience setting, the date and the time. Click Schedule only after I say OK.
+
+NEVER: publish now, delete anything, edit older videos, or write comments. If the same step fails three times, stop and tell me.
+
+AT THE END: give me the Short's link, the date and time, and whether the cover and the related video are set.
+
+=== THE SHORT: draft "short1_oldest-thing" ===
+TITLE:
+What's the Oldest Thing Inside Your Body?
+
+DESCRIPTION:
+Breathe out. Something just left your body that's older than the Earth.
+It's older than the Sun too, and more than half of your atoms are this one thing.
+
+It isn't the calcium in your bones, and it isn't the iron in your blood. Those were made by stars. The oldest thing inside you was already here before the first star ever lit up, and no star made it. You carry it everywhere, you breathe a little of it out, and there's some in every glass of water you drink.
+
+So what is it? Comment your guess first. Then watch the full film, where we follow the atoms in your body backwards in time: past the day you were born, past the birth of the Earth and the Sun, and all the way back to the first few minutes of the universe.
+
+KEY FACTS
+• The Earth is about 4.5 billion years old, the Sun about 4.6 billion
+• About 62% of the atoms in your body are this one thing
+• The calcium in your bones and the iron in your blood were made by stars
+
+Full film: How Old Are the Atoms in Your Body? [FILM LINK]
+Part of the series "Space Mysteries" · Playlist: Space Mysteries
+
+RELATED QUESTIONS
+How old are the atoms in your body? Are we made of stardust? What was there before the first stars?
+
+SOURCES
+NASA (ages of the Earth, the Sun and the universe)
+Johnson, "Populating the periodic table", Science (2019)
+
+Follow for more: @learn-things-fast
+
+#space #science #shorts
+
+TAGS:
+oldest thing in your body, what is the oldest thing inside you, atoms in your body, how old are your atoms, older than the earth, older than the sun, made of stardust, before the first stars, first star, human body facts, space mysteries, space facts, science facts, what are we made of, calcium in bones, iron in blood, universe facts, science shorts, learn things fast

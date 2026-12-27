@@ -2,11 +2,14 @@ Please make 1 cover image for me in Gemini. I am logged in.
 
 1. Open https://gemini.google.com in a new tab.
 2. Start a new chat, paste the prompt below exactly, and wait for the image.
-3. Check the image: it must be tall (9:16), and the big text must be spelled exactly as written. If not, ask Gemini once to fix that one thing.
-4. Download the image in full size.
-5. At the end, tell me the file name and if there was a problem.
+3. Check the image: it must be tall (9:16), and the text must be spelled exactly "OLDER THAN EARTH", with no other text. If something is wrong, ask Gemini once to fix that one thing.
+4. Download the image in full size and tell me the file name.
 
 Do nothing else on the page. If a login page, a CAPTCHA or a limit message appears, stop and tell me.
 
 === IMAGE: the Short, 9:16 ===
-Create a stylised 3D illustration for a science video cover, vertical 9:16. Pure black background with a few faint stars. A smooth, glowing blue, see-through mannequin figure with no face details, shown in side view from the chest up on the left, breathing out. From its mouth flows a bright stream of tiny glowing golden particles that sweeps to the right and curls around a small planet Earth. The golden stream is the brightest thing in the picture. Large bold white text at the top, two lines: "OLDER THAN" and "THE EARTH?", with "EARTH?" in gold. Clean, high contrast, easy to read on a small phone screen. Keep all text and the figure away from the edges. No logos, no watermarks, no other text.
+Create a vertical 9:16 cover image, 1080x1920, high-quality 3D animated film style, dramatic light, very high contrast.
+SCENE: in the lower left, large and close, a young person with messy brown hair and a yellow hoodie, seen from the side from the chest up, breathes out with round cheeks. A thick, bright stream of glowing golden sparkles flows from the mouth across the middle of the picture. On the right, face to face with the person, floats a cartoon planet Earth with big wide eyes and an open mouth, completely shocked by the golden breath.
+BACKGROUND: plain, very dark blue night sky, softly blurred, with nothing distracting.
+TEXT: only three words, in huge, thick sans-serif capital letters with a black outline, on two lines in the upper third: "OLDER THAN" in white and "EARTH" in bright yellow, bigger. One simple, thick, curved yellow arrow goes from the text to the golden breath, not to the planet.
+Keep the text and both faces away from the edges, and keep the bottom quarter plain. Readable on a phone at a very small size. No logos, no other text.
