@@ -1,31 +1,40 @@
-Please fill in and schedule 1 long YouTube video for me in YouTube Studio. I am logged in.
+Please fill in and schedule 2 YouTube videos for me in YouTube Studio: 1 long film and 1 Short. I am logged in.
 
 BEFORE YOU START
 1. Open https://studio.youtube.com. The channel name must be "Learn Things Fast". If it is any other channel, stop and tell me. Never switch accounts or type a password.
-2. I have already dropped the video file into Studio, so it is waiting as a draft under Content, Videos. Its name is "older-than-earth_FINAL_v3" and it is 7:26 long. If the draft is missing, stop and tell me.
-3. I attached the 16:9 thumbnail to this chat. If it is missing, skip it and tell me at the end.
+2. I have already dropped both files into Studio, so they are waiting as drafts under Content. The film is "older-than-earth_FINAL_v3" (7:26). The Short is "short1_oldest-thing" (0:28). If one is missing, stop and tell me. There is also an older, unlisted upload of the film: don't touch it.
+3. I attached 2 images to this chat: the wide one is for the film, the tall one is for the Short. If one is missing, skip it and tell me at the end.
 
-STEPS
-1. Open the draft. Delete what is in the title field and paste the TITLE. Paste the DESCRIPTION. Copy my texts exactly, change nothing, and keep the line breaks (the chapter times need their own lines).
-2. Thumbnail: upload the image I attached.
+FOR EACH DRAFT, THE FILM FIRST
+1. Open the draft. Delete what is in the title field and paste the TITLE. Paste the DESCRIPTION. Copy my texts exactly, change nothing, and keep the line breaks.
+2. Thumbnail: upload the matching image.
 3. Playlist: "Space Mysteries". Create it as public if it doesn't exist.
 4. Audience: "No, it's not made for kids".
 5. Show more: Altered content "No". Paste the TAGS. Video language English. Category "Education". Comments on.
-6. Next, Video elements, Add an end screen. Add a Video element set to "Best for viewer" on the right half of the picture, and a Subscribe element under it, also on the right. Nothing may cover the speech bubble on the left. Both start at 7:19 and run to the end. Save. If the end screen isn't available yet because the video is still processing, go on and tell me at the end.
-7. Checks: wait for them. If there is a warning, stop and tell me.
-8. Visibility: Schedule, [DATE], 7:30 PM India time.
+6. Checks: wait for them. If there is a warning, stop and tell me.
 
-ASK ME ONCE
-Stop before the last Schedule click. Show me the title, the thumbnail, the audience setting, the end screen, the date and the time. Click Schedule only after I say OK.
+ONLY FOR THE FILM
+- Copy its video link from the draft page. You need it for the Short.
+- Video elements, Add an end screen: a Video element set to "Best for viewer" on the right half of the picture, and a Subscribe element under it, also on the right. Nothing may cover the speech bubble on the left. Both start at 7:19 and run to the end. Save. If the end screen isn't available yet, go on and tell me at the end.
+- Schedule: Tuesday 29 December 2026, 7:30 PM India time.
+
+ONLY FOR THE SHORT
+- In the description, replace [FILM LINK] with the film's link.
+- Related video: choose the film. If Studio doesn't offer it because the film isn't public yet, skip it and tell me at the end.
+- Schedule: Wednesday 30 December 2026, 7:30 PM India time.
+
+ASK ME BEFORE EACH SCHEDULE CLICK
+Stop before the last Schedule click of each video. Show me the title, the thumbnail, the audience setting, the date and the time. Click Schedule only after I say OK.
 
 NEVER: publish now, delete anything, edit older videos, or write comments. If the same step fails three times, stop and tell me.
 
-AT THE END: give me the video link, the date and time, and whether the thumbnail and the end screen are set.
+AT THE END: give me a table with video, link, date, time, thumbnail set, end screen set and related video set.
 
-=== TITLE ===
+=== THE FILM: draft "older-than-earth_FINAL_v3" ===
+TITLE:
 How Old Are the Atoms in Your Body? (Older Than Earth)
 
-=== DESCRIPTION ===
+DESCRIPTION:
 Breathe out. Something just left your body that's older than the Earth.
 The oldest atoms in you began almost 14 billion years ago, before there was a single star.
 
@@ -63,5 +72,39 @@ Music: Asher Fulero, Peaceful Journey Path (YouTube Audio Library).
 
 #space #science #stardust
 
-=== TAGS ===
+TAGS:
 how old are the atoms in your body, atoms in your body, older than the earth, made of stardust, we are made of stars, oldest thing in your body, where do elements come from, origin of elements, big bang hydrogen, neutron star collision, white dwarf explosion, supernova, human body facts, space explained, science explained, space facts, age of the universe, learn things fast
+
+=== THE SHORT: draft "short1_oldest-thing" ===
+TITLE:
+What's the Oldest Thing Inside Your Body?
+
+DESCRIPTION:
+Breathe out. Something just left your body that's older than the Earth.
+It's older than the Sun too, and more than half of your atoms are this one thing.
+
+It isn't the calcium in your bones, and it isn't the iron in your blood. Those were made by stars. The oldest thing inside you was already here before the first star ever lit up, and no star made it. You carry it everywhere, you breathe a little of it out, and there's some in every glass of water you drink.
+
+So what is it? Comment your guess first. Then watch the full film, where we follow the atoms in your body backwards in time: past the day you were born, past the birth of the Earth and the Sun, and all the way back to the first few minutes of the universe.
+
+KEY FACTS
+• The Earth is about 4.5 billion years old, the Sun about 4.6 billion
+• About 62% of the atoms in your body are this one thing
+• The calcium in your bones and the iron in your blood were made by stars
+
+Full film: How Old Are the Atoms in Your Body? [FILM LINK]
+Part of the series "Space Mysteries" · Playlist: Space Mysteries
+
+RELATED QUESTIONS
+How old are the atoms in your body? Are we made of stardust? What was there before the first stars?
+
+SOURCES
+NASA (ages of the Earth, the Sun and the universe)
+Johnson, "Populating the periodic table", Science (2019)
+
+Follow for more: @learn-things-fast
+
+#space #science #shorts
+
+TAGS:
+oldest thing in your body, what is the oldest thing inside you, atoms in your body, how old are your atoms, older than the earth, older than the sun, made of stardust, before the first stars, first star, human body facts, space mysteries, space facts, science facts, what are we made of, calcium in bones, iron in blood, universe facts, science shorts, learn things fast
