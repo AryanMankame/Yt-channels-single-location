@@ -1,152 +1,96 @@
-# Script: Where Does the Light Go When You Switch It Off? (version 3, 2026-12-28)
+# Script: Where Does the Light Go When You Switch It Off? (version 4, 2026-12-28)
 
-Made by three specialist passes the user asked for (screenwriter, director, scriptwriter), then edited by Max. WAITING for the user's OK. Voice: Sadaltager, Google AI Studio. PICTURE lines are not spoken. About 645 spoken words, about 6 minutes with the silences.
-Style box: Telling a friend a true mystery, late at night in a dark room. Quiet, curious, unhurried. Uneven rhythm and real pauses. Never announcing, never like a teacher or a trailer.
+Written with the `pro-script` skill after reading 18 professional scripts. WAITING for the user's OK. Voice: Sadaltager, Google AI Studio. PICTURE lines are not spoken.
+Style box: A calm, warm documentary narrator telling one person something fascinating. Unhurried and precise, with full, flowing sentences and natural emphasis on the important word. Quiet curiosity, never dramatic, never like a trailer or an advert.
 
 ## BLOCK 1
-PICTURE: Lit bedroom, lamp hum. Click, black, two seconds of silence. The room returns; the same click, hugely slowed.
+PICTURE: A lit bedroom at night. A hand on the switch. Click. Black for two seconds, before the question.
 
-When you switch off the light...
+Every night, you do something strange without thinking about it. You press a switch, and a room that was full of light goes completely dark.
 
-<long pause>
+Have you ever wondered where all that light goes?
 
-where does it go?
+It can't simply disappear. Light is a form of energy, and energy always has to go somewhere. So in the instant after you press that switch, the light in your bedroom ends up in other places, and it gets there far too quickly for your eyes to follow.
 
-<long pause>
-
-Here is that click again, much slower.
-
-<short pause>
-
-The bulb is already dead. But the room is still bright, because the last light to leave the bulb is still in here, crossing the air.
-
-The door is shut. In less than a millionth of a second, all of it will be gone.
-
-<short pause>
-
-So who took it?
+We're going to slow that instant down, eight hundred million times, and follow the light to every place it ends. Most of it never leaves the room. Some of it is already on its way to the stars. And some of it ends in the last place you would think to look.
 
 ## BLOCK 2
-PICTURE: Same frame. Darkness opens outward from the lamp, across pillow and wardrobe, to the far wall.
+PICTURE: The same bedroom, almost frozen. The bulb is off, the room is bright. Darkness opens outwards from the lamp.
 
-We talk about the dark as if it was always there, waiting. But it has to arrive.
+This is an ordinary bedroom, at the exact moment the lamp goes off.
 
-It starts at the lamp and moves out as fast as light can travel, because it's only the empty space behind the last of the light.
+The bulb has stopped giving out light, and yet the room is as bright as it was before. Light needs time to travel. It covers about thirty centimetres every billionth of a second, so the light that left the bulb just before the click is still crossing the room.
 
-<short pause>
+Behind it, there is no new light coming. The darkness you can see isn't something that pours out of the lamp. It's the gap behind the last of the light, and it grows at the speed of light itself. After about ten billionths of a second, it has reached the farthest wall.
 
-The pillow loses the lamp first. The far wall loses it last, about ten billionths of a second later.
+In 2011, a team at MIT built a camera fast enough to film a pulse of light moving through a plastic bottle. What you're watching here is a calculation of the same effect, in a bedroom.
 
-<short pause>
-
-And there's still enough light in here to read by.
+By now, the lamp's last direct light has reached every surface, and the bedroom should be black. It's still bright enough to read in.
 
 ## BLOCK 3
-PICTURE: Same frame, no music. The room gets dimmer after every hit.
+PICTURE: Same frame. The whole room fades in soft steps. A small counter shows the light that is left.
 
-Light doesn't stop at a wall. It hits the paint, scatters back into the room, and a few billionths of a second later it hits something else.
+That's because light doesn't stop when it reaches a wall. Most of it scatters off the paint and sets out again in a new direction, until it meets the floor, or the ceiling, or the bed, and scatters once more. In a room this size, that happens about once every eight billionths of a second.
 
-It can't rest in a corner. As long as it exists, it has to move, and in a closed room, moving means hitting things.
+Every one of those collisions has a cost. White paint sends back most of the light that hits it, and keeps the rest. A dark blanket keeps nearly all of it. After ten collisions, only a small part of the light is left. After fifty, there is almost nothing.
 
-<short pause>
+In real time, all of this is over in less than a millionth of a second. A single blink takes at least a hundred thousand times longer.
 
-After ten hits, most of it is missing.
-
-After thirty, you could hardly see the bed.
-
-<short pause>
-
-And the door still hasn't opened.
+So the light in your room was never really switched off. It was absorbed. And whatever absorbs light also has to take in its energy.
 
 ## BLOCK 4
-PICTURE: Close on wall paint, faint warmth where light lands. A grain of sand falls. Then full black.
+PICTURE: Close on the paint. Where light lands, a faint warm stain. The last glow fades until only the window is left.
 
-It was the walls.
+Inside the wall, that energy is passed to the molecules of the paint, and they begin to vibrate very slightly faster. We have an everyday word for that kind of motion. We call it heat.
 
-<short pause>
+So the first answer to our question is a simple one. Most of the light in your bedroom turns into warmth, in the walls, the floor and the furniture.
 
-A white wall looks as if it gives back all the light, but it always keeps a little. The blanket keeps much more.
+You would never feel it. At any one moment, all the light in a bedroom carries less energy than a grain of sand falling from the height of your knee. Even so, by the end of an evening, almost all the electricity your lamp has used is in the room as heat.
 
-What they keep turns into heat. That light is over. Only its energy is left, as a tiny shaking in the paint.
-
-And I do mean tiny. All the light in a bedroom, at any one moment, has less energy than a grain of sand falling from your knee.
-
-<breath>
-
-Now the room is black.
-
-<short pause>
-
-At least, it's black to you.
+And that leads to something odd, because warm objects don't keep their energy to themselves.
 
 ## BLOCK 5
-PICTURE: Pure black, then the same frame in infrared. The person in the bed shines.
+PICTURE: A prism throws a band of colours on a table; a thermometer lies just past the red. Then the dark bedroom in infrared.
 
-This is what a thermal camera sees, with the lamp still off.
+In the year 1800, the astronomer William Herschel used a prism to split sunlight into its colours, and measured how much each colour warmed a thermometer. Then he moved the thermometer just past the red, where there was no light to be seen. It became warmer than it had in any of the colours.
 
-<short pause>
+He had discovered a kind of light that human eyes can't see. Today we call it infrared, and every warm object gives it off.
 
-None of this is the lamp's light coming back. It's new light, called infrared, and everything warm is making it, all the time.
+This is the same bedroom, with the lamp still off, as a thermal camera would show it. The walls are glowing, the bed is glowing, and one of the brightest things in the room is the person lying in it.
 
-The person lying there, who thinks they're in the dark, is one of the brightest things in the room. You were shining like that before you could talk.
+Your skin is giving off light at this moment, and it has done so for every second of your life. A dark room is only dark in the colours that we happen to see.
 
-<short pause>
-
-But some of the lamp's own light is still missing. The walls and the furniture didn't get everything.
+But not all of the lamp's own light was absorbed in here. Some of it found a way out.
 
 ## BLOCK 6
-PICTURE: The window. The camera moves for the first time: through the glass, past the Moon, Neptune, towards Vega.
+PICTURE: The camera moves for the first time, out through the window, past the Moon and Neptune, towards Vega.
 
-In this room, roughly four parts in every hundred went out through the window.
+In a room like this one, about four percent of the light leaves through the window. Much of that lands on the street or the trees, but on a clear night, some of it goes up and leaves the atmosphere behind in less than a thousandth of a second.
 
-One second later, that light is most of the way to the Moon. In about four hours, it's as far away as Neptune.
+A little over one second later, it's as far away as the Moon. After four hours, it's as far as Neptune. Beyond that, space is so empty that most of this light will probably never touch anything again. It spreads out until no instrument could detect it, but it doesn't slow down, and it doesn't stop.
 
-<short pause>
+So think of the first night you spent at home. If somebody left a lamp on near a window, a little of that light got out. And if you're twenty-five years old, it is now about twenty-five light-years away. That's roughly as far as Vega, one of the brightest stars in the night sky.
 
-There was a first night that you slept at home, and maybe somebody left a lamp on for you.
-
-If that was twenty-five years ago, the light that got out is now about as far away as Vega, a bright star in our sky.
-
-<short pause>
-
-It can go on like that for billions of years. All it has to do is miss everything.
+Some of the light from your own life is already out among the stars, and some of their light is on its way here.
 
 ## BLOCK 7
-PICTURE: The camera turns around. Starlight falls through space, air and window, into an open eye.
+PICTURE: The camera turns round. Starlight falls towards Earth, through the window, into an open eye.
 
-Light is coming the other way, too.
+When you look at Vega tonight, you're seeing light that set out about twenty-five years ago. It crossed more than two hundred trillion kilometres of space without being stopped by anything. Then it passed through your pupil, and was absorbed by a molecule at the back of your eye.
 
-Years ago, it left a star. It crossed all that space without hitting anything, came in through a bedroom window, and met an eye that happened to be open.
+That is where its journey ended, and the tiny change that it made in that molecule is the only reason you know that the star is there.
 
-<short pause>
+The same is true of everything you have ever seen. Light that passes by you is invisible. To see anything at all, some of the light has to be absorbed, and it has to be absorbed by you.
 
-And there it ended.
-
-The back of the eye took it in, just as a wall would. But this time, somebody saw a star.
-
-<breath>
-
-That's what seeing is. For you to see anything at all, some light has to end in you.
-
-<short pause>
-
-And that star wasn't the only thing you looked at tonight.
+Which brings us back to the bedroom, just before the click.
 
 ## BLOCK 8
-PICTURE: Shot one again: lamp on, hum, someone looking at it. After the last line: click, black, silence.
+PICTURE: The first shot again. Lamp on, a person looking at the room, a hand on the switch. Click. Black. Silence.
 
-This is the bedroom again, just before the click. The lamp is on, and someone is looking at it.
+The lamp is on, the room is full of light, and now we know where all of it is going.
 
-<short pause>
+Most of it will warm the walls, by an amount too small to notice. A little of it will leave through the window, and may still be travelling when the house is gone. And a very small part of it is crossing the room, entering your eyes, and ending there.
 
-Most of this light will end in the walls and the blanket, and leave them warmer, by far too little to feel.
+That small part is the only light in the room that you ever see.
 
-A little will go out through the window, and may still be travelling when this house is gone.
-
-<short pause>
-
-And a very small part will cross the room, go in through your eyes, and stop there.
-
-<long pause>
-
-That's the part you saw.
+So tonight, before you press the switch, look around for a moment. Everything you can see is light that has just reached the end of its journey. And the place where it ended is you.

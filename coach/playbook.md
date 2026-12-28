@@ -128,6 +128,7 @@ The merged rulebook for Learn Things Fast. Every rule carries a source tag (see 
 
 
 ## Story-loop is required [User, 2026-12-25]
+- **Long scripts: write with the `pro-script` skill first (2026-12-28), then story-loop.**
 - **Run the `story-loop` skill on every script BEFORE sending it to the user to record**, long or short. Max skipped it on the long-form script and the user caught it.
 
 ## Voice tone (the user asked, 2026-12-25)
