@@ -4,7 +4,6 @@ BEFORE YOU START
 1. Open https://studio.youtube.com. The channel name must be "Learn Things Fast". If it is any other channel, stop and tell me. Never switch accounts or type a password.
 2. I have already dropped the file into Studio, so it is waiting as a draft under Content, Shorts: "short2_iodine-neck" (0:45). If it is missing, stop and tell me.
 3. I attached the cover image to this chat. If it is missing, stop and tell me.
-4. Under Content, Videos, find my film "How Old Are the Atoms in Your Body? (Older Than Earth)" that is scheduled or public (not the unlisted one) and copy its link. If there is no such film, stop and tell me.
 
 STEPS
 1. Open the draft. Delete what is in the title field and paste the TITLE. Paste the DESCRIPTION. Copy my texts exactly, change nothing, and keep the line breaks.
@@ -12,10 +11,9 @@ STEPS
 3. Playlist: "Space Mysteries". Create it as public if it doesn't exist.
 4. Audience: "No, it's not made for kids".
 5. Show more: Altered content "No". Paste the TAGS. Video language English. Category "Education". Comments on.
-6. In the description, replace [FILM LINK] with the film's link.
-7. Related video: choose the film. If Studio doesn't offer it because the film isn't public yet, skip it and tell me at the end.
-8. Checks: wait for them. If there is a warning, stop and tell me.
-9. Visibility: Schedule, [DATE], 7:30 PM India time.
+6. Related video: choose my film "Your Body Is Older Than the Earth".
+7. Checks: wait for them. If there is a warning, stop and tell me.
+8. Visibility: Schedule, [DATE], 7:30 PM India time.
 
 ASK ME ONCE
 Stop before the last Schedule click. Show me the title, the thumbnail, the audience setting, the date and the time. Click Schedule only after I say OK.
@@ -41,7 +39,7 @@ KEY FACTS
 • A neutron star is only about 20 km wide
 • In 2017, scientists detected two neutron stars crashing and saw signs of new heavy atoms
 
-Full film: How Old Are the Atoms in Your Body? [FILM LINK]
+Full film: Your Body Is Older Than the Earth https://youtu.be/oDpj5mmENDY
 Part of the series "Space Mysteries" · Playlist: Space Mysteries
 
 RELATED QUESTIONS

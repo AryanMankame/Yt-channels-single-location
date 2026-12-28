@@ -112,3 +112,41 @@ The user can't commit to a fixed schedule, so this is an order, not dates.
 2. Confirm the series names.
 3. New channel description (the earlier drafts don't match the final vision; write a new one).
 4. Fix one look, voice, opening and ending for every video.
+
+## Channel strategy: films are the product, Shorts are the test (PROPOSED by Max, 2026-12-28; waiting for the user's OK)
+**What the user said (2026-12-28):** the channel is positioned as a Shorts channel; Shorts alone won't reach monetization; Shorts stall around 1K; subscribers are hard to get from Shorts; long videos get no reach. He asked for a strategy, not a day-wise roadmap, and honest reasoning rather than agreement.
+
+**Why:**
+- From Feb 1, 2027 ad revenue needs 1,000 subscribers plus 8,000 long-form watch hours (365 days) or 20M Shorts views (90 days). Double the old numbers.
+- 8,000 hours is about 160,000 views at 3 minutes watched each. 20M Shorts views is about 13,000 Shorts at 1,500 views.
+- Our Shorts give about 1.1 subscribers per 1,000 views.
+- YouTube Help (answer/16559651): interests carry across formats, but viewers moving between formats is "not common". So a Short proves interest in a topic, not that people will click a film.
+
+**"Make a film on any Short over 1K": half right. A topic becomes a film only if it passes all three:**
+1. Short: 70%+ stayed to watch (not just 1K views).
+2. Demand: long videos on the question already do well, ideally from small channels, or people search for it.
+3. Click: a clear title and thumbnail exist BEFORE scripting, and the question needs 6+ minutes.
+
+**Order of reach for a small channel:** search first, then suggested, then Home.
+**Trial:** six films, three search-led ("How X works") and three curiosity-led. Each gets 2 to 3 Shorts linked with Related Video. Judge click rate, average time watched, 30-second retention and subscribers per 1,000 views, not total views. Decide after six.
+
+## How we treat the black box (2026-12-28)
+**The user's stance:** YouTube won't reveal how it works, so creators' experience is our starting point. Don't be conservative; he accepts risk. Max: don't dismiss a creator tactic only because YouTube denies it. If it's cheap, test it.
+**Tests (PROPOSED):**
+1. Rename the current film now to "Your Body Is Older Than the Earth"; compare impressions and click rate after 48 hours.
+2. One viewer only: unlist the four System Design videos.
+3. Warm-up (Barrera, Wang): 20 minutes a day for 14 days from the channel account, real watching and real comments on small space and physics channels; doubles as research.
+4. Film 2: a big puzzle question, title and thumbnail first. Upload unlisted 24 hours early (Ivy). No link sharing (Kallaway).
+5. Film 3: same style, but share links everywhere (Ivy). Compare with film 2.
+6. One "How I..." film (Alexander) with a true story, e.g. learning quantum physics from zero in 7 days.
+Small samples: read results as clues, not proof.
+**Hard line:** no fake engagement (second accounts), no copied footage. They can cost the channel and spoil our data.
+
+## DECISION by the user, 2026-12-28: "What if" videos only
+Every new video is a "What if" (he also says "how if"). No other formats. Fridge magnet dropped. This replaces the mixed six-film trial and pauses the older series plan.
+**Trap found the same day:** 139 "What if" long videos from channels under 10K subs (from 22 searches, past year): median 50 views, 14 passed 10K, 8 passed 100K. Exact copies die: "Time Moves 100x Slower" got 407K, its copies 250, 1K and 23.
+**Rules (PROPOSED):** 1. "You" is the main character. 2. Each step is worse than the last. 3. Never reuse a title that exists; add a twist nobody has made. 4. Real science (our difference from the cartoon channels). 5. Move fast: the "What If You Grew Up in..." wave started about two weeks ago.
+
+## CENTRAL IDEA (the user, 2026-12-28, newest; replaces "What if videos only")
+**Learn Things Fast is a science explainer. Each video explains one particular topic in a cinematic way. Nothing random.** "What if" and stories are tools, not rules. He called the what-if-only rule a trap.
+**Film 2 topic (PROPOSED by Max): where does the light go when you switch it off?** Passed curiosity, audience (Max's view) and science steps. Evidence so far: "Where Do Photons Actually Go When You Turn Off The Light?" 1.2M views, 25x, on 47.5K subs in a month (21 min); a similar one 33K, 10x, on 3.6K subs (36 min). Failures not checked yet: that is step 4. Backup: the fridge magnet, which was dropped only for not being a what-if.

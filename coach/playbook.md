@@ -128,6 +128,7 @@ The merged rulebook for Learn Things Fast. Every rule carries a source tag (see 
 
 
 ## Story-loop is required [User, 2026-12-25]
+- **Long scripts: write with the `pro-script` skill first (2026-12-28), then story-loop.**
 - **Run the `story-loop` skill on every script BEFORE sending it to the user to record**, long or short. Max skipped it on the long-form script and the user caught it.
 
 ## Voice tone (the user asked, 2026-12-25)
@@ -143,3 +144,12 @@ The merged rulebook for Learn Things Fast. Every rule carries a source tag (see 
 - Rejected: golden statue + Earth + "13.8 BILLION / 4.5 BILLION / YOU'RE OLDER" (two numbers to compare, cold, no question). Next tries: A, own hand turning to stardust holding a tiny Earth, "OLDER THAN THIS"; B, birthday cake with 13.8 BILLION candles, "YOUR REAL AGE?".
 - Check at phone size, about 160 px wide. Upload 2 or 3 good ones with YouTube's "Test & compare".
 - Better ideas after the user asked again (2026-12-27): baby with the name tag "AGE: 13.8 BILLION" (Max's pick) and a T. rex "YOUNGER THAN YOU"; prompt in `chrome-prompts/thumbnail-older-than-earth.txt`. Lesson: look for a contradiction you can see (the youngest person, the oldest age), not a pretty space picture.
+
+## Idea process (the user, 2026-12-28): one step at a time, never jump to the result
+Why: Max pitched five finished films in one afternoon (title, story and thumbnail together) and all were rejected as made up or hard to understand.
+1. **Curiosity:** start from something ordinary people already wonder about, in plain words. No title, story or thumbnail yet.
+2. **Audience test:** does a stranger understand it in 3 seconds? Would they click it tonight on the phone? Do they ask "so what happens?" The user answers as the viewer. Any no kills it.
+3. **Science test:** is there a real answer with at least one surprise?
+4. **Demand check:** Studio Research and YouTube search, only for ideas that survived.
+5. **Title and thumbnail,** tested the same way.
+6. **Script,** cinematic, last.

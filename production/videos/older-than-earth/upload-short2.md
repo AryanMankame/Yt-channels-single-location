@@ -16,7 +16,7 @@ KEY FACTS
 • A neutron star is only about 20 km wide
 • In 2017, scientists detected two neutron stars crashing and saw signs of new heavy atoms
 
-Full film: How Old Are the Atoms in Your Body? [FILM LINK]
+Full film: Your Body Is Older Than the Earth https://youtu.be/oDpj5mmENDY
 Part of the series "Space Mysteries" · Playlist: Space Mysteries
 
 RELATED QUESTIONS
