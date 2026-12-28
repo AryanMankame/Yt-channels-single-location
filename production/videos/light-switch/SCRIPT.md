@@ -1,133 +1,126 @@
-# Script: Where Does the Light Go When You Switch It Off? (version 1, 2026-12-28)
+# Script: Where Does the Light Go When You Switch It Off? (version 2, story loop, 2026-12-28)
 
-Working title only. Voice: Zeno, Google AI Studio, same style box as the last film. 8 clips, about 6 minutes. Part titles are not spoken.
+Voice: **Sadaltager** (the user's pick), Google AI Studio. 8 clips. Paste only the text under each heading.
+Style box: Telling a friend a true mystery, late at night in a dark room. Quiet, curious, leaning in. Uneven rhythm and real pauses. Tense when time is running out, soft wonder at the end. Never announcing, never like a teacher or a trailer.
 
+## BLOCK 1
+When you switch off the light... where does it go?
 
-[1] THE CLICK
+It can't just vanish. Light is energy. And energy never disappears. Not once, in the whole history of the universe.
 
-Tonight, you'll reach for a switch. Click.
+So every night, in your own bedroom, something happens to it. And it's over before you can blink.
 
-And a whole room full of light will be gone.
+<short pause>
 
-But light isn't nothing. It carries energy. And energy can't just disappear.
+Tonight, we're going to catch it. We'll follow the very last bit of light to leave your lamp.
 
-So where did it go?
+It has less than a millionth of a second to get out of this room. And almost everything in here will try to swallow it.
 
-To find out, we have to do that click again. Only this time... eight hundred million times slower.
+Ready?
 
+## BLOCK 2
+The lamp is dead. So the room should be black.
 
-[2] THE DARKNESS ARRIVES
+<short pause>
 
-Same room. Same switch. Click.
+It isn't. Everything is still bright.
 
-The bulb is off. And the room... is still bright.
+We've slowed time down, eight hundred million times. And the light that already left the lamp... is still flying.
 
-That's because the last of the light is still on its way. It moves about thirty centimetres every billionth of a second.
+But behind it, there's nothing. See that circle on the ceiling? That's the darkness. And it's spreading at the speed of light.
 
-Now watch the ceiling. That dark circle is the darkness arriving. It's just the place where no new light is coming.
+It takes the wall. The wardrobe. The bed.
 
-Then the wall. The wardrobe. The bed. One by one, they find out the lamp is dead.
+Ten billionths of a second, and it has crossed the whole room. Our last bit of light hits the wall.
 
-And nobody drew this. We calculated it, with the real speed of light.
+So that's the end of it. Right?
 
-Ten billionths of a second. The darkness has crossed the whole room.
+## BLOCK 3
+No. It bounces.
 
-So it should be black by now. Right?
+Wall. Floor. Ceiling. Wall again.
 
+And here's its problem. It can never stop. Light can't hide in a corner. It can't wait in the air. As long as it exists, it has to move.
 
-[3] THE BOUNCE
+Ten bounces. Twenty.
 
-It isn't. Nothing is feeding this room any more, and you can still see all of it.
+But look at the room. With every bounce... it's getting darker.
 
-Because light doesn't stop when it hits a wall. It bounces. Wall to floor, floor to ceiling, and back again.
+The door is closed. Nothing is carrying the light away. So what's taking it?
 
-And it has no choice. Light can't rest in a corner. It can't hang in the air and wait. As long as it exists, it moves.
+## BLOCK 4
+The walls.
 
-So it keeps bouncing. Ten times. Twenty. Fifty.
+A white wall looks like it gives all the light back. It doesn't. It keeps a little for itself. Every single time.
 
-But every time, the room gets a little darker.
+And whatever it keeps, it turns into heat. The atoms in the wall shake a tiny bit faster. That's all that's left of your light.
 
-Which means something in here is eating it.
+It isn't much. All the light in your bedroom, at any one moment, has less energy than a grain of sand falling from your knee.
 
+But nothing disappeared. It just changed. So... mystery solved.
 
-[4] THE WALLS
+<short pause>
 
-It's the walls.
+Except for one thing. This room isn't dark.
 
-A white wall looks like it sends all the light back. It doesn't. Even a good one keeps a bit for itself, every single time.
+## BLOCK 5
+You only think it's dark, because that's what your eyes are telling you.
 
-That light goes in, and gives its energy to the atoms inside. They shake a tiny bit more. And there's a word for shaking atoms.
+But everything warm gives off light. The wall. The bed. The cup beside it. It's called infrared. You can't see it, but a thermal camera can. And to that camera, your pitch-black bedroom... is shining.
 
-Heat.
+And one of the brightest things in it?
 
-So your light turned into warmth. Not much. All the light in your bedroom, at any one moment, carries less energy than a grain of sand falling from your knee.
+<short pause>
 
-And it's over in less than a millionth of a second. A real bulb takes longer than that to fade. The light doesn't.
+It's you. You've been glowing your whole life. You just never saw it.
 
-So now the room is dark. Case closed.
+But hold on. We lost someone. That last bit of light, still bouncing around in here. Did the walls get it too?
 
-Except... it isn't dark.
+## BLOCK 6
+They get almost all of it. In a room like this, out of every hundred bits of light, the walls and the furniture swallow more than ninety.
 
+But there's one place in here that lets light go.
 
-[5] THE GLOW
+<short pause>
 
-Everything warm gives off light. Your walls. Your bed. The cup beside it.
+The window.
 
-It's called infrared. Your eyes can't see it, but a thermal camera can. And to that camera, this black room is full of light.
+And ours hits the glass... and goes straight through.
 
-And one of the brightest things in it... is you.
+One second later, it's most of the way to the Moon. Four hours later, it's as far as Neptune.
 
-You're glowing right now. All day, and all night, you're a lamp that nobody can see.
+And now everything changes. Because out here, there are no walls. It had less than a millionth of a second to live. Now... it could last for billions of years.
 
-So the light never really went out. It just became a kind you can't see.
+So how far has your light already gone?
 
-Well. Most of it.
+## BLOCK 7
+Think about the first night of your life. Somebody carried you into a room, and there was a light on.
 
-Because one thing in this room isn't a wall.
+Most of it ended in the walls. But a little of it may have found the window.
 
-
-[6] THE WINDOW
-
-While the lamp was on, some of its light hit the glass, and went straight through. And some of that went up.
-
-A little over a second later, it was as far away as the Moon.
-
-Four hours later, as far as Neptune.
-
-And out there, there are no walls. There's almost nothing to hit. So it doesn't turn into heat. It doesn't slow down. It doesn't get tired.
-
-It spreads out, thinner and thinner, until no telescope could ever find it.
-
-But it's still going.
-
-
-[7] YOUR FIRST NIGHT
-
-So think about the first night of your life. Somebody carried you into a room, and there was a light on.
-
-Most of that light ended in the walls. But a little of it may have slipped out of a window.
-
-If you're twenty-five, it's now about as far away as Vega, one of the brightest stars in the sky.
-
-And it hasn't stopped. Every bright window you've ever sat beside is still on its way somewhere.
+If you're twenty-five, that light is now about as far away as Vega, one of the brightest stars in the sky. And it's still going.
 
 Tell me your age in the comments, and I'll tell you which star your first light has reached.
 
+<short pause>
 
-[8] THE STAR
+But no journey goes on forever. Sooner or later, light can hit something. So where does a journey like that end?
 
-And it works the other way, too.
+## BLOCK 8
+Go to your window. Pick a star.
 
-Go to that window. Find a star.
+Its light left a long time ago. Maybe before you were born. It crossed all that empty space... and it missed everything. Every rock. Every planet. Every speck of dust.
 
-Its light has been travelling for years. Maybe since before you were born. Through all that empty space, and it hit almost nothing.
+Until tonight.
 
-Until tonight. It comes through your window, and into your eye. And that's where it ends. Not in a wall. In you.
+It comes through your window. It goes into your eye. And it stops.
+
+After all that way, the wall it finally hit... was you.
+
+<long pause>
 
 So where does the light go when you switch it off?
 
-Some of it warms your walls. Some of it crosses the stars. And every now and then... a little of someone else's light ends in you.
+Most of it stays, and warms your walls. But a little of it gets away. And it keeps going, until it finds something. Or someone.
 
 Good night.
-
-[sound: click]
