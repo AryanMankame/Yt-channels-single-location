@@ -7,3 +7,4 @@ The last leg to the camera is left out on purpose: we show where the light is, n
 **Checked with our own sums:** darkness crosses the room in about 10 ns; gone well under 1 microsecond; light in the room about 0.1 microjoule (3 W for about 37 ns), a 0.5 mm grain of sand falling 50 cm about 0.8 microjoule; Moon 1.3 s; Neptune about 4 h; Vega 25 light-years.
 **Demand (98 results, 2026-12-28):** same-question hits: 1.27M (47.9K subs), 471K, 86K, 45K, 34K, 12K. Most copies under 5K; half of all results under about 150. Nearly all are 15 minutes to 2 hours of talking.
 **Comment hook:** "Tell me your age, I'll tell you which star your first light has reached." Only keep it if we really answer.
+**Voice (2026-12-28, evening):** the user finds Zeno still a bit robotic and is testing Sadaltager and Algieba himself in Google AI Studio. Test text and a night-time style line sent. Don't record the film until he picks.
