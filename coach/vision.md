@@ -129,3 +129,15 @@ The user can't commit to a fixed schedule, so this is an order, not dates.
 
 **Order of reach for a small channel:** search first, then suggested, then Home.
 **Trial:** six films, three search-led ("How X works") and three curiosity-led. Each gets 2 to 3 Shorts linked with Related Video. Judge click rate, average time watched, 30-second retention and subscribers per 1,000 views, not total views. Decide after six.
+
+## How we treat the black box (2026-12-28)
+**The user's stance:** YouTube won't reveal how it works, so creators' experience is our starting point. Don't be conservative; he accepts risk. Max: don't dismiss a creator tactic only because YouTube denies it. If it's cheap, test it.
+**Tests (PROPOSED):**
+1. Rename the current film now to "Your Body Is Older Than the Earth"; compare impressions and click rate after 48 hours.
+2. One viewer only: unlist the four System Design videos.
+3. Warm-up (Barrera, Wang): 20 minutes a day for 14 days from the channel account, real watching and real comments on small space and physics channels; doubles as research.
+4. Film 2: a big puzzle question, title and thumbnail first. Upload unlisted 24 hours early (Ivy). No link sharing (Kallaway).
+5. Film 3: same style, but share links everywhere (Ivy). Compare with film 2.
+6. One "How I..." film (Alexander) with a true story, e.g. learning quantum physics from zero in 7 days.
+Small samples: read results as clues, not proof.
+**Hard line:** no fake engagement (second accounts), no copied footage. They can cost the channel and spoil our data.
