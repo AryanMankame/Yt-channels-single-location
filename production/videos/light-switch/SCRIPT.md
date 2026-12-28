@@ -6,7 +6,7 @@ Style box: Telling a friend a true mystery, late at night in a dark room. Quiet,
 ## BLOCK 1
 When you switch off the light... where does it go?
 
-It can't just vanish. Light is energy. And energy never disappears. Not once, in the whole history of the universe.
+It can't just vanish. Light is energy. And energy doesn't disappear. It always goes somewhere.
 
 So every night, in your own bedroom, something happens to it. And it's over before you can blink.
 
