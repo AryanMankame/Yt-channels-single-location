@@ -49,6 +49,7 @@ static V hemi(V N,unsigned long long*s){float a=6.2831853f*rnd(s),r=rnd(s),q=sqr
 int main(int c,char**g){
   int W=atoi(g[1]),H=atoi(g[2]),S=atoi(g[3]),B=atoi(g[4]);float NS=atof(g[5]);const char*out=g[6]; // B bins over NS nanoseconds
   float cx=atof(g[7]),cy=atof(g[8]),cz=atof(g[9]),lx=atof(g[10]),ly=atof(g[11]),lz=atof(g[12]),fov=atof(g[13]);
+  if(B<51){puts("use more than 50 time steps");return 1;}
   V sheet=v(.80f,.78f,.76f),blanket=v(.16f,.30f,.47f),wood=v(.42f,.26f,.15f),dark=v(.10f,.10f,.11f);
   box(2.35f,.16f,.35f,4.25f,.40f,2.75f,wood,0); box(2.40f,.40f,.40f,4.20f,.60f,2.70f,sheet,0); box(2.34f,.42f,1.15f,4.26f,.66f,2.74f,blanket,0);
   box(2.30f,.0f,.22f,4.30f,1.0f,.32f,wood,0);
@@ -60,7 +61,28 @@ int main(int c,char**g){
   box(wx0-.07f,wy0-.07f,0,wx1+.07f,wy0,.06f,sheet,0);box(wx0-.07f,wy1,0,wx1+.07f,wy1+.07f,.06f,sheet,0);box(wx0-.07f,wy0,0,wx0,wy1,.06f,sheet,0);box(wx1,wy0,0,wx1+.07f,wy1,.06f,sheet,0);
   box((wx0+wx1)/2-.02f,wy0,.0f,(wx0+wx1)/2+.02f,wy1,.04f,sheet,0);box(wx0,(wy0+wy1)/2-.02f,.0f,wx1,(wy0+wy1)/2+.02f,.04f,sheet,0);
   box(.95f,.0f,1.35f,2.15f,.018f,3.15f,v(.70f,.62f,.50f),0); box(1.03f,.018f,1.43f,2.07f,.02f,3.07f,v(.62f,.27f,.20f),0);
+  { // someone lying awake in the bed: planted from shot one, first mentioned in block 5
+    V skin=v(.62f,.43f,.33f),hair=v(.07f,.05f,.04f),shirt=v(.52f,.50f,.46f),body=v(.17f,.30f,.47f);
+    ell(2.86f,.845f,.70f,.082f,.095f,.118f,skin); ell(2.86f,.825f,.645f,.096f,.095f,.105f,hair); ell(2.86f,.935f,.735f,.013f,.022f,.020f,skin);
+    ell(2.86f,.76f,.86f,.055f,.055f,.09f,skin); ell(2.86f,.68f,1.05f,.23f,.13f,.20f,shirt);
+    ell(2.86f,.60f,1.80f,.29f,.235f,.85f,body);
+    ell(2.655f,.725f,1.16f,.055f,.05f,.19f,skin); ell(2.76f,.795f,1.34f,.060f,.030f,.075f,skin);
+    ell(3.065f,.725f,1.16f,.055f,.05f,.19f,skin); ell(2.95f,.80f,1.36f,.060f,.030f,.075f,skin); }
   box(1.94f,2.05f,1.74f,1.96f,2.70f,1.76f,dark,0); // the cord
+  if(getenv("IR")){ // writes W*H floats: apparent temperature in C (typical values, not measured)
+    float*Q=calloc((size_t)W*H,4);V E=v(cx,cy,cz),F=norm(sub(v(lx,ly,lz),E)),R=norm(cross(F,v(0,1,0))),U=cross(R,F);float k=tanf(fov*.00872665f);
+    #pragma omp parallel for schedule(dynamic,4)
+    for(int y=0;y<H;y++)for(int x=0;x<W;x++){unsigned long long s=88172645463325252ULL^((unsigned long long)(y*W+x+1)*0x9E3779B97F4A7C15ULL);for(int q=0;q<6;q++)rnd(&s);float acc=0;
+      for(int a=0;a<S;a++){float sx=((x+rnd(&s))/W*2-1)*k*W/H,sy=(1-(y+rnd(&s))/H*2)*k;V p=E,d=norm(add(add(F,mul(R,sx)),mul(U,sy)));float w=1,sum=0;
+        {V e=sub(LIGHT,p);float b=dot(e,d),q=dot(e,e)-b*b;if(q<.075f*.075f&&b>0){acc+=36;continue;}}
+        for(int m=0;m<2;m++){float T;V nn,cc;int h=hit(p,d,&T,&nn,&cc,0,1e9f);V P=add(p,mul(d,T));float t=20.f+.7f*(P.y-1.3f);
+          if(h==2)t=14.5f; else if(cc.x==.62f&&cc.y==.43f)t=33.5f; else if(cc.x==.07f)t=28.f; else if(cc.x==.52f&&cc.y==.50f)t=30.f; else if(cc.x==.17f)t=22.f+5.2f*fmaxf(nn.y,0)*(P.z<2.1f?1.f:fmaxf(.45f,1-(P.z-2.1f)*.9f));
+          else {float gx=(P.x-2.86f)/.30f,gz=(P.z-1.4f)/1.0f;if(P.y>.3f&&P.y<.85f&&P.z>.3f)t+=4.5f*expf(-gx*gx-gz*gz);
+            float lx2=P.x-LIGHT.x,lz2=P.z-LIGHT.z;if(P.y>2.6f)t+=4.f*expf(-(lx2*lx2+lz2*lz2)/.12f);}
+          float c0=fabsf(dot(nn,d)),em=m?1.f:.94f-.22f*powf(1-c0,4);sum+=w*em*t;w*=1-em;if(m||w<=0)break;p=add(P,mul(nn,2e-4f));d=hemi(nn,&s);}
+        acc+=sum;}
+      Q[y*W+x]=acc/S;}
+    FILE*f=fopen(out,"wb");fwrite(Q,4,(size_t)W*H,f);fclose(f);return 0;}
   int nb=B+1; size_t N=(size_t)W*H*3*(nb+1); float*I=calloc(N,4); if(!I){puts("no memory");return 1;}
   V E=v(cx,cy,cz),F=norm(sub(v(lx,ly,lz),E)),R=norm(cross(F,v(0,1,0))),U=cross(R,F); float k=tanf(fov*.00872665f);
   const float LC=0.299792458f; // metres per nanosecond
