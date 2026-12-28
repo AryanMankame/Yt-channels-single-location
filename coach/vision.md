@@ -146,3 +146,7 @@ Small samples: read results as clues, not proof.
 Every new video is a "What if" (he also says "how if"). No other formats. Fridge magnet dropped. This replaces the mixed six-film trial and pauses the older series plan.
 **Trap found the same day:** 139 "What if" long videos from channels under 10K subs (from 22 searches, past year): median 50 views, 14 passed 10K, 8 passed 100K. Exact copies die: "Time Moves 100x Slower" got 407K, its copies 250, 1K and 23.
 **Rules (PROPOSED):** 1. "You" is the main character. 2. Each step is worse than the last. 3. Never reuse a title that exists; add a twist nobody has made. 4. Real science (our difference from the cartoon channels). 5. Move fast: the "What If You Grew Up in..." wave started about two weeks ago.
+
+## CENTRAL IDEA (the user, 2026-12-28, newest; replaces "What if videos only")
+**Learn Things Fast is a science explainer. Each video explains one particular topic in a cinematic way. Nothing random.** "What if" and stories are tools, not rules. He called the what-if-only rule a trap.
+**Film 2 topic (PROPOSED by Max): where does the light go when you switch it off?** Passed curiosity, audience (Max's view) and science steps. Evidence so far: "Where Do Photons Actually Go When You Turn Off The Light?" 1.2M views, 25x, on 47.5K subs in a month (21 min); a similar one 33K, 10x, on 3.6K subs (36 min). Failures not checked yet: that is step 4. Backup: the fridge magnet, which was dropped only for not being a what-if.
