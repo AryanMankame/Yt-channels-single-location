@@ -141,3 +141,8 @@ The user can't commit to a fixed schedule, so this is an order, not dates.
 6. One "How I..." film (Alexander) with a true story, e.g. learning quantum physics from zero in 7 days.
 Small samples: read results as clues, not proof.
 **Hard line:** no fake engagement (second accounts), no copied footage. They can cost the channel and spoil our data.
+
+## DECISION by the user, 2026-12-28: "What if" videos only
+Every new video is a "What if" (he also says "how if"). No other formats. Fridge magnet dropped. This replaces the mixed six-film trial and pauses the older series plan.
+**Trap found the same day:** 139 "What if" long videos from channels under 10K subs (from 22 searches, past year): median 50 views, 14 passed 10K, 8 passed 100K. Exact copies die: "Time Moves 100x Slower" got 407K, its copies 250, 1K and 23.
+**Rules (PROPOSED):** 1. "You" is the main character. 2. Each step is worse than the last. 3. Never reuse a title that exists; add a twist nobody has made. 4. Real science (our difference from the cartoon channels). 5. Move fast: the "What If You Grew Up in..." wave started about two weeks ago.
