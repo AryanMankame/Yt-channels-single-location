@@ -50,3 +50,17 @@ Answers proven by `production/videos/puzzle-kit/solvers/batch2.py`; never shown 
 3. **choco** (Short 9, Imagine, answer 12 pieces; common wrong answer: 8 (forgets the dry bottom)). Hidden skill: seeing the inside of a solid. Picture: marshmallow cube, glossy chocolate pour, grid lines cut it; pieces must not separate enough to show clean ones. / Script: This looks too easy. / Take a big marshmallow, shaped like a cube. / Pour chocolate over it. It covers the top, and all four sides. / But the bottom stays clean. / Now cut it into sixty four equal cubes. Four by four by four. / How many pieces have no chocolate at all? / The obvious answer is eight. It isn't eight. / Comment your number. I'll like every correct one. / Like, follow, and share this with someone who'd steal the middle piece. (`production/videos/chocolate-cube/`)
 4. **tunnel** (Short 10, Reason, answer 16 minutes; common wrong answer: 20 (Ava walks everyone through)). Hidden skill: pairing the slow ones. Picture: dark tunnel, warm torch light, four friends with minute badges; show the rule once, never a full plan. / Script: Four friends. One dark tunnel. One torch. / At most two can walk together, and never without the torch. / Ava takes one minute. Ben takes two. / Cleo takes seven. And Dan takes nine. / Two people walk at the slower one's speed. / How fast can all four get through? / The obvious answer is twenty minutes. You can beat it. / Comment your time. I'll like every correct one. / Like, follow, and share this with your slowest friend. (`production/videos/dark-tunnel/`)
 5. **bus** (Short 11, Remember, answer 5 stops; common wrong answer: people report the passengers (1)). Hidden skill: noticing what nobody told you to notice. Picture: toy bus passes named places; NEVER number the stops on screen; passengers hop on and off on their word. / Script: Count the passengers. Don't lose track. / An empty bus leaves the station. / At the bakery, five get on. / At the market, two get off, and four get on. / At the school, the doors open, but nobody moves. / At the park, three get off, and one gets on. / At the beach, four get off. / Got your number? Forget it. / How many stops did the bus make, after the station? / Comment your answer. I'll like every correct one. / Like, follow, and share this with someone who always misses their stop. (`production/videos/lost-count/`)
+
+## Results of Shorts 1 to 5 (read 2026-12-28, 9:10 PM IST)
+| Puzzle | YouTube views | Stayed | Avg viewed | Instagram views | IG likes / comments / shares / saves / follows |
+|---|---|---|---|---|---|
+| 1 Stairs | 48 | 78.6% (tiny sample) | 71.5% | 1,991 | 23 / 13 / 2 / 7 / 0 |
+| 2 River | 1,247 | 49.5% | 68.8% | 1,618 | 23 / 6 / 0 / 4 / 0 |
+| 3 Gold | 1,317 | 57.4% | 90.0% | 2,333 | 20 / 8 / 8 / 2 / 1 |
+| 4 Oven | 1,213 | 43.6% | 72.9% | 33,376 | 444 / 79 / 21 / 43 / 12 |
+| 5 Memory | 20 (22 h) | 73.3% (tiny sample) | 101.2% | 1,819 | 26 / 14 / 0 / 2 / 0 |
+
+- YouTube: 2, 3 and 4 each got about 1,000 to 1,150 views in 4 to 7 hours, then stopped. 1 and 5 barely entered the Shorts feed.
+- Instagram: Oven is the one outlier. Its like and comment rates are not higher than the others, so the cause is unknown; watch time and skip rate are only in the phone app.
+- Idea to test, not proven: everyday "what's the fastest time" puzzles. `dark-tunnel` is the closest match in batch 2.
+- Batch 2 keeps its order (numbers and teasers are in the picture).
