@@ -41,3 +41,14 @@ Winning thumbnails: dark background, one big glowing object, 2 to 3 words. Most 
 1. **If the Sun Vanished, You Wouldn't Know for 8 Minutes** (Max's pick: a countdown holds viewers, and watch time is our weak spot). Thumbnail: sunny street, "8 MINUTES LEFT".
 2. **Why the Universe Won't Let You Go Faster Than Light.** Thumbnail: glowing phone, "REPLY CAME FIRST".
 3. **A Magnet Never Runs Out of Energy. How?** Thumbnail: glowing magnet, "NO BATTERY".
+
+## Studio Research tab and Ask Studio (2026-12-28; replaces the shortlist order above)
+**How to use it:** Studio > Insights > Research. Filters: Videos, last 365 days, outlier score over 10x, subscribers under 100K, then search a topic. Outlier score = how far a video beat its own channel's usual views. The filter shows only winners, so it proves demand, not odds.
+- **"What if" lane is the hottest found:** What If the Human Population Never Stopped Growing? 4M, over 100x, 14K subs, 12 days. Fifth-Dimensional Being 1.2M, 58x. Dropped Mount Everest From Space 914K, 75x. TON 618 Closer to Earth 916K, over 100x, 4.3K subs, 8 minutes.
+- **Sun:** strong but very crowded, and "The Sun Is Already Gone. You Have 8 Minutes." (957K) already uses our angle.
+- **Faster than light:** strong (warp drive 829K, 14x; Speed of Light 920K, over 100x), crowded, many 20+ minutes.
+- **Magnet:** at least five small-channel hits, not one: 276K (34x, 3.6K subs), 258K (10x), 134K (12x, 5 days), 75K, 48K. All five run 15 to 47 minutes; the rest of the results are mostly "free energy" clickbait. Gap: a short, clear, honest film.
+- **Ask Studio's pick:** magnet, then light, then Sun. It has no data yet on what our viewers watch elsewhere, and its CTR evidence is a video with 21 views.
+- **Our audience (28 days):** 93% male, US and India 23% each, 99.2% new viewers. Gold, telescope, heaviest atom and neutron stars brought viewers back most.
+
+**Film 2 (PROPOSED, Max changed his pick): "Your Fridge Magnet Has No Battery. So What's Holding It Up?"** Thumbnail: big glowing fridge magnet, "NO BATTERY?". Film 3: a "What if" space film.
