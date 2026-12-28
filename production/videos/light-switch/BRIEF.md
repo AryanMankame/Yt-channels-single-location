@@ -1,6 +1,6 @@
 # Film 2: where does the light go when you switch it off? (started 2026-12-28)
 **The user said: start building; don't spend too long; same voice (Zeno) and same music as the last film.**
-**Status:** script v4 (written with the new `pro-script` skill) with the user for the OK. The locked-room idea, still camera, window image and the "light ends in your eye" ending stay from v3. No recording before the OK.
+**Status:** script v4 LOCKED (2026-12-28). Recording with Sadaltager in Google AI Studio, block 1 first as a test. Then the shots, then the last film's music. Title and thumbnail still open.
 **The look:** `sim/room.c` follows light through a bedroom with real travel times (path tracing). One run (3 min at 960x540, 420 samples) gives every moment of one camera angle. Build: `gcc -O3 -march=native -ffast-math -fopenmp room.c -o ../build/room -lm`, run `../build/room 960 540 420 200 12 ../build/a.f32 1.75 1.45 4.45 2.25 1.0 0.6 62` (last seven: camera, target, view angle). `sim/clip.py` makes the clip (40 s).
 The last leg to the camera is left out on purpose: we show where the light is, not when an eye would get it.
 **Plan to stay fast:** one room, about 6 camera angles, plus an infrared version of the same room, and the old film's star scenes for parts 6 to 8.

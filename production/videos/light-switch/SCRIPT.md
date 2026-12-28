@@ -1,6 +1,6 @@
 # Script: Where Does the Light Go When You Switch It Off? (version 4, 2026-12-28)
 
-Written with the `pro-script` skill after reading 18 professional scripts. WAITING for the user's OK. Voice: Sadaltager, Google AI Studio. PICTURE lines are not spoken.
+Written with the `pro-script` skill after reading 18 professional scripts. LOCKED: the user said yes, 2026-12-28. Voice: Sadaltager, Google AI Studio. PICTURE lines are not spoken.
 Style box: A calm, warm documentary narrator telling one person something fascinating. Unhurried and precise, with full, flowing sentences and natural emphasis on the important word. Quiet curiosity, never dramatic, never like a trailer or an advert.
 
 ## BLOCK 1
