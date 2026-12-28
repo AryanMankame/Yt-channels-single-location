@@ -13,9 +13,10 @@ static inline V mul(V a,float k){return v(a.x*k,a.y*k,a.z*k);} static inline V h
 static inline float dot(V a,V b){return a.x*b.x+a.y*b.y+a.z*b.z;} static inline V norm(V a){return mul(a,1/sqrtf(dot(a,a)));}
 static inline V cross(V a,V b){return v(a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x);}
 typedef struct {int type; V a,b; V col; float c,s;} O; // 0 box(min,max, turned round y by c,s about its centre) 1 ellipsoid(centre,radii)
-static O o[64]; static int n=0;
+static O o[96]; static int n=0;
 static void box(float x0,float y0,float z0,float x1,float y1,float z1,V c,float deg){O q={0,v(x0,y0,z0),v(x1,y1,z1),c,cosf(deg*.0174533f),sinf(deg*.0174533f)};o[n++]=q;}
 static void ell(float x,float y,float z,float rx,float ry,float rz,V c){O q={1,v(x,y,z),v(rx,ry,rz),c,1,0};o[n++]=q;}
+static void cap(float x,float y,float z,float X,float Y,float Z,float r,V c){O q={2,v(x,y,z),v(X,Y,Z),c,r,0};o[n++]=q;}
 #define RX 4.4f
 #define RY 2.7f
 #define RZ 4.6f
@@ -31,6 +32,10 @@ static int hit(V p,V d,float *T,V *N,V *C,int shadow,float far){ // returns 0 no
       if(t0<t1&&t0>1e-4f&&t0<best){if(shadow)return 1;best=t0;r=1;cc=q->col;V m=v(0,0,0);
         if(t0==ax-kx)m.x=D.x>0?-1:1;else if(t0==ay-ky)m.y=D.y>0?-1:1;else m.z=D.z>0?-1:1;
         nn=v(m.x*q->c+m.z*q->s,m.y,-m.x*q->s+m.z*q->c);}
+    }else if(q->type==2){V ba=sub(q->b,q->a),oa=sub(p,q->a);float r2=q->c,bb=dot(ba,ba),bd=dot(ba,d),bo=dot(ba,oa),rd=dot(d,oa),oo=dot(oa,oa);
+      float a=bb-bd*bd,b=bb*rd-bo*bd,c=bb*oo-bo*bo-r2*r2*bb,h=b*b-a*c,t=-1;
+      if(h>=0){t=(-b-sqrtf(h))/a;float y=bo+t*bd;if(!(y>0&&y<bb)){V oc=y<=0?oa:sub(p,q->b);b=dot(d,oc);c=dot(oc,oc)-r2*r2;h=b*b-c;t=h>0?-b-sqrtf(h):-1;}}
+      if(t>1e-4f&&t<best){if(shadow)return 1;best=t;r=1;cc=q->col;V P=add(p,mul(d,t));float y=fminf(1,fmaxf(0,dot(sub(P,q->a),ba)/bb));nn=mul(sub(P,add(q->a,mul(ba,y))),1/r2);}
     }else{V e=sub(p,q->a),R=q->b; V P=v(e.x/R.x,e.y/R.y,e.z/R.z),D=v(d.x/R.x,d.y/R.y,d.z/R.z);
       float a=dot(D,D),b=dot(P,D),c=dot(P,P)-1,k=b*b-a*c; if(k<0)continue; k=sqrtf(k); float t=(-b-k)/a;
       if(t>1e-4f&&t<best){if(shadow)return 1;best=t;r=1;cc=q->col;V m=add(P,mul(D,t));nn=norm(v(m.x/R.x,m.y/R.y,m.z/R.z));}}
@@ -66,8 +71,11 @@ int main(int c,char**g){
     ell(2.86f,.845f,.70f,.082f,.095f,.118f,skin); ell(2.86f,.825f,.645f,.096f,.095f,.105f,hair); ell(2.86f,.935f,.735f,.013f,.022f,.020f,skin);
     ell(2.86f,.76f,.86f,.055f,.055f,.09f,skin); ell(2.86f,.68f,1.05f,.23f,.13f,.20f,shirt);
     ell(2.86f,.60f,1.80f,.29f,.235f,.85f,body);
-    ell(2.655f,.725f,1.16f,.055f,.05f,.19f,skin); ell(2.76f,.795f,1.34f,.060f,.030f,.075f,skin);
-    ell(3.065f,.725f,1.16f,.055f,.05f,.19f,skin); ell(2.95f,.80f,1.36f,.060f,.030f,.075f,skin); }
+    for(int k=-1;k<2;k+=2){float X=2.86f; // arms, hands, eyes
+      cap(X+k*.20f,.735f,.98f,X+k*.265f,.735f,1.24f,.050f,shirt); cap(X+k*.265f,.735f,1.24f,X+k*.215f,.79f,1.38f,.040f,skin); cap(X+k*.215f,.79f,1.38f,X+k*.115f,.835f,1.47f,.031f,skin);
+      cap(X+k*.100f,.842f,1.485f,X+k*.070f,.846f,1.51f,.029f,skin); for(int f=0;f<4;f++)cap(X+k*(.080f-.012f*f),.846f,1.525f-.016f*f,X+k*(.030f-.010f*f)+.004f,.846f,1.56f-.020f*f,.0095f,skin);
+      ell(X+k*.033f,.931f,.700f,.0135f,.0075f,.0085f,v(.93f,.92f,.90f)); ell(X+k*.033f,.936f,.701f,.0062f,.0045f,.0062f,v(.05f,.04f,.04f)); cap(X+k*.018f,.937f,.678f,X+k*.047f,.931f,.681f,.0035f,hair);}
+    cap(2.842f,.922f,.772f,2.878f,.922f,.772f,.0045f,v(.55f,.25f,.22f)); }
   box(1.94f,2.05f,1.74f,1.96f,2.70f,1.76f,dark,0); // the cord
   if(getenv("IR")){ // writes W*H floats: apparent temperature in C (typical values, not measured)
     float*Q=calloc((size_t)W*H,4);V E=v(cx,cy,cz),F=norm(sub(v(lx,ly,lz),E)),R=norm(cross(F,v(0,1,0))),U=cross(R,F);float k=tanf(fov*.00872665f);
@@ -90,6 +98,10 @@ int main(int c,char**g){
   for(int y=0;y<H;y++)for(int x=0;x<W;x++){unsigned long long s=88172645463325252ULL^((unsigned long long)(y*W+x+1)*0x9E3779B97F4A7C15ULL);for(int q=0;q<6;q++)rnd(&s);
     float*px=I+(size_t)(y*W+x)*3*(nb+1);
     for(int a=0;a<S;a++){float sx=((x+rnd(&s))/W*2-1)*k*W/H,sy=(1-(y+rnd(&s))/H*2)*k;V p=E,d=norm(add(add(F,mul(R,sx)),mul(U,sy))),th=v(1,1,1);float len=0;
+      if(E.z<0){float t=-(E.z+2e-3f)/d.z,X=E.x+d.x*t,Y=E.y+d.y*t;int gl=X>wx0&&X<wx1&&Y>wy0&&Y<wy1;
+        if(!gl){int fr=X>wx0-.09f&&X<wx1+.09f&&Y>wy0-.12f&&Y<wy1+.09f;float row=floorf(Y/.075f),u=X/.23f+(((int)row)&1)*.5f,g=(Y/.075f-row<.13f||u-floorf(u)<.05f)?.6f:.8f+.35f*((((int)(floorf(u)*37+row*91))&15)/15.f);if(fr)g=2.0f;
+          px[3*nb]+=.0085f*g;px[3*nb+1]+=.0105f*g;px[3*nb+2]+=.0165f*g;continue;}
+        p=add(E,mul(d,t));}
       {V e=sub(LIGHT,p);float b=dot(e,d),q=dot(e,e)-b*b;float rr=.075f*.075f; if(q<rr&&b>0){float T;V N2,C2;int h=hit(p,d,&T,&N2,&C2,0,1e9f);if(!h||T>b){px[0]+=14;px[1]+=12;px[2]+=8.5f;continue;}}} // the bulb itself, bin 0
       for(int m=0;m<14;m++){float T;V nn,cc;int h=hit(p,d,&T,&nn,&cc,0,1e9f);if(!h)break;
         if(m)len+=T;

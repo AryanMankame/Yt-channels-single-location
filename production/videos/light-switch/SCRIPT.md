@@ -1,7 +1,7 @@
 # Script: Where Does the Light Go When You Switch It Off? (version 4, 2026-12-28)
 
 Written with the `pro-script` skill after reading 18 professional scripts. LOCKED: the user said yes, 2026-12-28. Voice: Sadaltager, Google AI Studio. PICTURE lines are not spoken.
-VOICE (2026-12-28): blocks 1 to 7 recorded and approved style, about 160 words a minute. Files are in the user's Downloads as 'Generated Audio December 28, 2026 - ': 1 = 9_40PM, 2 = 9_42PM, 3 = 9_42PM (1), 4 = 9_43PM, 5 = 9_45PM, 6 = 9_46PM, 7 = 9_47PM. Block 8 is still to record: AI Studio's free limit ran out. Never turn on billing.
+VOICE (2026-12-28): blocks 1 to 7 recorded and approved style, about 160 words a minute. Files are in the user's Downloads as 'Generated Audio December 28, 2026 - ': 1 = 9_40PM, 2 = 9_42PM, 3 = 9_42PM (1), 4 = 9_43PM, 5 = 9_45PM, 6 = 9_46PM, 7 = 9_47PM. 8 = 'Generated Audio December 29, 2026 - 12_36AM'. All 8 parts done.
 Style box: A calm, warm documentary narrator telling one person something fascinating. Unhurried and precise, with full, flowing sentences and natural emphasis on the important word. Quiet curiosity, never dramatic, never like a trailer or an advert.
 
 ## BLOCK 1
