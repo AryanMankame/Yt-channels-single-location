@@ -112,3 +112,20 @@ The user can't commit to a fixed schedule, so this is an order, not dates.
 2. Confirm the series names.
 3. New channel description (the earlier drafts don't match the final vision; write a new one).
 4. Fix one look, voice, opening and ending for every video.
+
+## Channel strategy: films are the product, Shorts are the test (PROPOSED by Max, 2026-12-28; waiting for the user's OK)
+**What the user said (2026-12-28):** the channel is positioned as a Shorts channel; Shorts alone won't reach monetization; Shorts stall around 1K; subscribers are hard to get from Shorts; long videos get no reach. He asked for a strategy, not a day-wise roadmap, and honest reasoning rather than agreement.
+
+**Why:**
+- From Feb 1, 2027 ad revenue needs 1,000 subscribers plus 8,000 long-form watch hours (365 days) or 20M Shorts views (90 days). Double the old numbers.
+- 8,000 hours is about 160,000 views at 3 minutes watched each. 20M Shorts views is about 13,000 Shorts at 1,500 views.
+- Our Shorts give about 1.1 subscribers per 1,000 views.
+- YouTube Help (answer/16559651): interests carry across formats, but viewers moving between formats is "not common". So a Short proves interest in a topic, not that people will click a film.
+
+**"Make a film on any Short over 1K": half right. A topic becomes a film only if it passes all three:**
+1. Short: 70%+ stayed to watch (not just 1K views).
+2. Demand: long videos on the question already do well, ideally from small channels, or people search for it.
+3. Click: a clear title and thumbnail exist BEFORE scripting, and the question needs 6+ minutes.
+
+**Order of reach for a small channel:** search first, then suggested, then Home.
+**Trial:** six films, three search-led ("How X works") and three curiosity-led. Each gets 2 to 3 Shorts linked with Related Video. Judge click rate, average time watched, 30-second retention and subscribers per 1,000 views, not total views. Decide after six.
