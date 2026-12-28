@@ -5,7 +5,7 @@ description: Write or fix the voice-over of an explainer video to a professional
 
 # Professional explainer scripts
 
-Built on 2026-12-28 from the transcripts of 18 videos (about 360 million views together): Kurzgesagt x5, Vsauce x2, Epic Spaceman x2, and one each from Veritasium, LEMMiNO, Be Smart, Primal Space, Aperture, Astrum, melodysheep, Real Engineering and fern. Short ones were read in full; long ones at the opening, middle and end. Learn the craft. Never copy their sentences.
+Built on 2026-12-28 from the transcripts of 18 videos (about 315 million views together): Kurzgesagt x5, Vsauce x2, Epic Spaceman x2, and one each from Veritasium, LEMMiNO, Be Smart, Primal Space, Aperture, Astrum, melodysheep, Real Engineering and fern. Short ones were read in full; long ones at the opening, middle and end. Learn the craft. Never copy their sentences.
 
 ## What amateurs do, and what professionals do
 

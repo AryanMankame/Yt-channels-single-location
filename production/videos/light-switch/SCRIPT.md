@@ -76,7 +76,7 @@ Some of the light from your own life is already out among the stars, and some of
 ## BLOCK 7
 PICTURE: The camera turns round. Starlight falls towards Earth, through the window, into an open eye.
 
-When you look at Vega tonight, you're seeing light that set out about twenty-five years ago. It crossed more than two hundred trillion kilometres of space without being stopped by anything. Then it passed through your pupil, and was absorbed by a molecule at the back of your eye.
+When you look at Vega, you're seeing light that set out about twenty-five years ago. It crossed more than two hundred trillion kilometres of space without being stopped by anything. Then it passed through your pupil, and was absorbed by a molecule at the back of your eye.
 
 That is where its journey ended, and the tiny change that it made in that molecule is the only reason you know that the star is there.
 
