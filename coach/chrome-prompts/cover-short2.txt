@@ -1,0 +1,15 @@
+Please make 1 cover image for me in Gemini. I am logged in.
+
+1. Open https://gemini.google.com in a new tab.
+2. Start a new chat, paste the prompt below exactly, and wait for the image.
+3. Check the image: it must be tall (9:16), and the text must be spelled exactly "A STAR CRASH IN HERE?", with no other text. If something is wrong, ask Gemini once to fix that one thing.
+4. Download the image in full size and tell me the file name.
+
+Do nothing else on the page. If a login page, a CAPTCHA or a limit message appears, stop and tell me.
+
+=== IMAGE: the Short, 9:16 ===
+Create a vertical 9:16 cover image, 1080x1920, high-quality 3D animated film style, dramatic light, very high contrast.
+SCENE: a young person with messy brown hair and a yellow hoodie, seen from the front from the chest up, large in the middle of the picture. The person touches the front of the neck with one finger and looks down at it with huge, amazed eyes and an open mouth. On the front of the neck, right at the fingertip, two tiny bright blue-white stars bump into each other and make a small, beautiful burst of purple and gold light that shines up on the face.
+BACKGROUND: plain, very dark blue night sky, softly blurred, with nothing distracting.
+TEXT: in huge, thick sans-serif capital letters with a black outline, on two lines in the upper third, above the head: "A STAR CRASH" in bright yellow and "IN HERE?" in white. One simple, thick, curved yellow arrow goes from "IN HERE?" down to the light on the neck.
+The hand has exactly five natural fingers. Keep the text and the face away from the edges, and keep the bottom quarter plain. Readable on a phone at a very small size. No logos, no other text.

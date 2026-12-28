@@ -1,0 +1,59 @@
+Please fill in and schedule 1 YouTube Short for me in YouTube Studio. I am logged in.
+
+BEFORE YOU START
+1. Open https://studio.youtube.com. The channel name must be "Learn Things Fast". If it is any other channel, stop and tell me. Never switch accounts or type a password.
+2. I have already dropped the file into Studio, so it is waiting as a draft under Content, Shorts: "short2_iodine-neck" (0:45). If it is missing, stop and tell me.
+3. I attached the cover image to this chat. If it is missing, stop and tell me.
+4. Under Content, Videos, find my film "How Old Are the Atoms in Your Body? (Older Than Earth)" that is scheduled or public (not the unlisted one) and copy its link. If there is no such film, stop and tell me.
+
+STEPS
+1. Open the draft. Delete what is in the title field and paste the TITLE. Paste the DESCRIPTION. Copy my texts exactly, change nothing, and keep the line breaks.
+2. Thumbnail: upload the image I attached.
+3. Playlist: "Space Mysteries". Create it as public if it doesn't exist.
+4. Audience: "No, it's not made for kids".
+5. Show more: Altered content "No". Paste the TAGS. Video language English. Category "Education". Comments on.
+6. In the description, replace [FILM LINK] with the film's link.
+7. Related video: choose the film. If Studio doesn't offer it because the film isn't public yet, skip it and tell me at the end.
+8. Checks: wait for them. If there is a warning, stop and tell me.
+9. Visibility: Schedule, [DATE], 7:30 PM India time.
+
+ASK ME ONCE
+Stop before the last Schedule click. Show me the title, the thumbnail, the audience setting, the date and the time. Click Schedule only after I say OK.
+
+NEVER: publish now, delete anything, edit older videos, or write comments. If the same step fails three times, stop and tell me.
+
+AT THE END: give me the Short's link, the date and time, and whether the cover and the related video are set.
+
+=== THE SHORT: draft "short2_iodine-neck" ===
+TITLE:
+Where Did the Iodine in Your Neck Come From?
+
+DESCRIPTION:
+Put a finger on the front of your neck. The thing under there may need a star crash to work.
+It's your thyroid, it runs on iodine, and nobody knows for sure where that iodine was made.
+
+You have so little iodine that it wouldn't fill a thousandth of a teaspoon. But without it, you couldn't have grown up properly. So where did it come from? One answer is two neutron stars. Each one is heavier than our Sun, but only about as wide as a city. They circle each other for millions of years, and then they crash so hard that space itself shakes. A crash like that makes heavy atoms, and your iodine may be some of them. The other answer is a rare kind of exploding star. Scientists are still working it out.
+
+So which would you rather have in your neck, the crash or the explosion? Tell me in the comments.
+
+KEY FACTS
+• Your body holds only about 15 to 20 milligrams of iodine, most of it in the thyroid
+• A neutron star is only about 20 km wide
+• In 2017, scientists detected two neutron stars crashing and saw signs of new heavy atoms
+
+Full film: How Old Are the Atoms in Your Body? [FILM LINK]
+Part of the series "Space Mysteries" · Playlist: Space Mysteries
+
+RELATED QUESTIONS
+What does the thyroid do? What happens when neutron stars collide? Where do heavy elements come from?
+
+SOURCES
+LIGO and Virgo, GW170817 (2017)
+Johnson, "Populating the periodic table", Science (2019)
+
+Follow for more: @learn-things-fast
+
+#space #science #shorts
+
+TAGS:
+iodine in your body, where does iodine come from, thyroid gland, what does the thyroid do, neutron star collision, neutron stars, star crash, gravitational waves, exploding star, supernova, heavy elements, origin of elements, made of stardust, human body facts, space mysteries, space facts, science facts, science shorts, learn things fast
