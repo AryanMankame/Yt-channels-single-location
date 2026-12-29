@@ -12,6 +12,7 @@ for i,p in enumerate(f.P):
     for a,b,at in p['seg']:
         y=x[int(a*R):int(b*R)].copy(); m=int(.02*R); y[:m]*=np.linspace(0,1,m); y[-m:]*=np.linspace(1,0,m); k=int(at*R); v[k:k+len(y)]+=y[:n-k]
 v=run(v,'highpass=f=75,equalizer=f=280:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=0.09:ratio=2.5:attack=6:release=140:knee=4,deesser=i=0.25')[:n]; v=np.pad(v,(0,n-len(v))); v*=10**((-14.5-lufs(v))/20)
+MUSIC_DB=-21.5  # music very low (the user, 2026-12-29); was about -8.5 under the voice before
 K=480; m=n//K+1; sm=lambda x,w:np.convolve(np.pad(x,(w,w),'edge'),np.hanning(w*2+1)/np.hanning(w*2+1).sum(),'same')[w:-w]
 e=np.array([np.abs(v[i*K:(i+1)*K]).max(initial=0) for i in range(m)])>.02; talk=np.convolve(e,np.ones(91),'same')>0; talk=sm(talk.astype(float),25)
 # music
@@ -23,7 +24,7 @@ mus=np.zeros((n,2),'f4')
 for tr,s,a,b,fi,fo,db in CUE:
     s=max(0,s); EQ='highpass=f=36,lowshelf=g=-4:f=110,equalizer=f=2600:t=q:w=.8:g=-3.5'; x=pcm(f'{O}music/{tr}.mp3',s,b-a,EQ); L=min(len(x),n-int(a*R)); x=x[:L]; q=max(1,L//K); d=(x[:q*K].reshape(q,-1)**2).mean(1); lv=10*np.log10(sm(d,min(150,q//2-1))+1e-7)
     env=10**(np.interp(np.arange(L),np.arange(q)*K,np.clip((-27-lv)*.62,-16,13)+db)/20); A,Z=int(fi*R),int(fo*R); env[:A]*=np.sin(np.linspace(0,np.pi/2,A)); env[-Z:]*=np.cos(np.linspace(0,np.pi/2,Z)); i=int(a*R); mus[i:i+L]+=(x*env[:,None]).astype('f4')
-mus*=(10**((np.interp(np.arange(n),np.arange(m)*K,-9.5*talk)+1)/20))[:,None].astype('f4')
+mus*=(10**((np.interp(np.arange(n),np.arange(m)*K,-5.*talk)+MUSIC_DB)/20))[:,None].astype('f4')
 # effects
 fx=np.zeros((n,2),'f4'); tt=lambda d:np.arange(int(d*R))/R; lp=lambda x,k:np.convolve(x,np.ones(k)/k,'same')
 def put(at,y,g=1,pan=0): i=int(at*R); y=y[:max(0,n-i)]; fx[i:i+len(y),0]+=y*g*(1-max(0,pan)); fx[i:i+len(y),1]+=y*g*(1+min(0,pan))
