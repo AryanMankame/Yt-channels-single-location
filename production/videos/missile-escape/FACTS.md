@@ -7,3 +7,6 @@
 - Air density: https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html
 - Flares and imaging seekers: https://en.wikipedia.org/wiki/Flare_(countermeasure)
 - Weakest: motor burn "a few seconds" (trade source only; keep no number on screen). Missile g is a peak figure.
+## Physics terms (2026-12-29, for draft 3)
+Black-body radiation, Infrared_homing, Constant_bearing, Centripetal_force, G-LOC, Lift-induced_drag, Potential_energy, Air-to-air_missile (all en.wikipedia.org/wiki/); induced drag grows with lift squared: https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/induced-drag-coefficient/
+Not verified from a textbook source yet: the wording of "line of sight" and proportional navigation (only the general Missile_guidance page).

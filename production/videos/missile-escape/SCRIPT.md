@@ -1,8 +1,8 @@
-# Script: How Do You Escape Something That's Built Not to Miss? (draft 2, 2026-12-29)
+# Script: How Do You Escape Something That's Built Not to Miss? (draft 3, 2026-12-29)
 
 Working title only. Written with pro-script and story-loop. PICTURE and TONE lines are not spoken. Not yet approved.
 
-Voice: VoiceStudio on the user's server, designed voice (instruct 'male, middle-aged, low pitch, american accent', seed 42), NOT the cloned profiles (no real person's voice). All 8 parts generated 2026-12-29, 4:34 total, history ids d4c7db61 4b945351 3c7b86ab 43e37384 5b81cf2b f474fc8d 75f8debf 86c3cd92. Not yet heard or approved. Draft 2 added the physics in blocks 3, 4 and 5: regenerate those three.
+Voice: VoiceStudio on the user's server, designed voice (instruct 'male, middle-aged, low pitch, american accent', seed 42), NOT the cloned profiles (no real person's voice). All 8 parts generated 2026-12-29, 4:34 total, history ids d4c7db61 4b945351 3c7b86ab 43e37384 5b81cf2b f474fc8d 75f8debf 86c3cd92. Not yet heard or approved. Draft 3 names the physics terms; all voice parts except 1 and 2 need regenerating. TERM lines are on-screen words.
 
 ## BLOCK 1
 PICTURE: Night sky from above. A jet. Far behind it a small hot point appears and grows.
@@ -25,46 +25,50 @@ A good missile heads for the place where you are going to be. It cuts the corner
 But the missile has no map of your future. It doesn't know where you are going, or even how far away you are. So how can it aim for a meeting point it has never been told about?
 
 ## BLOCK 3
-PICTURE: Two cars approaching a crossroads, seen through one window; the other car stays in the same spot. Then two ships. Then the missile's view.
+PICTURE: The missile's view: a jet engine glowing against a cold sky. Then two cars at a crossroads. A line drawn from nose to target. TERM: infrared, line of sight, constant bearing, proportional navigation.
 TONE: clear and patient. Lean on the word "same".
 
-Think about driving towards a crossroads while another car approaches from the side. If that car stays in exactly the same spot in your window, while growing bigger and bigger, you are going to hit each other. Sailors are taught to watch for this, because two ships can follow that rule straight into a collision.
+First, it has to see you. Every warm object gives off a kind of light that our eyes can't see, called infrared, and the hotter the object, the more it gives off. Against a cold sky, the exhaust of a jet engine shines like a lamp in a dark room.
 
-The missile uses the same idea, and simply wants the collision. It finds you because every warm object gives off infrared, a kind of light our eyes can't see, and a jet engine pours out far more of it than the cold sky around it. A sensor in the nose watches the direction of that glow. If that direction starts to drift, it turns until the drifting stops. That is all the steering it needs, and engineers call it proportional navigation.
+Now imagine a straight line running from the missile's nose to that glow. This is called the line of sight, and the missile cares about only one thing, which is whether that line is turning.
 
-In 1953, an American missile called the Sidewinder, built by a small team under the physicist William McLean, flew past a target drone about sixty centimetres away. That was close enough to count, and five years later it was destroying real aircraft.
+Think about driving towards a crossroads while another car approaches from the side. If that car stays in exactly the same spot in your window, while growing bigger and bigger, you are going to hit each other. The line between you isn't turning. Sailors are taught to watch for this, and they call it constant bearing.
+
+The missile wants that collision. If the line starts to swing, it turns, and the faster the line swings, the harder it turns, until the swinging stops. Engineers call this proportional navigation, and it works without knowing your distance or your plans.
 
 ## BLOCK 4
-PICTURE: The jet turns hard; the meeting point jumps; the missile bends after it. Two circles drawn to scale, small and wide.
-TONE: tension rising, then a short pause before "That sounds like your way out."
+PICTURE: The jet turns; the line of sight swings; the missile bends after it. A ball on a string. A pilot pressed into the seat, vision narrowing. TERM: centripetal acceleration, g-force, G-LOC.
+TONE: tension rising.
 
-So you turn. The direction to your jet begins to drift, the missile notices at once, and it bends its path towards a new meeting point. You turn the other way, and it does the same.
+So you turn. The line of sight swings, the missile notices at once, and it bends towards a new meeting point. You turn the other way, and it does the same.
 
-Your problem is your own body. In a hard turn, a fighter pilot is pressed into the seat with up to about nine times their own weight, and blood drains away from the brain. A missile has nobody inside, so it can pull several times as much.
+Turning is harder than it sounds. Even if your speed never changes, your direction does, and changing direction needs a push towards the centre of the circle, like the pull of a string on a ball you swing around your head. Physicists call it centripetal acceleration, and it grows with the square of your speed. To follow the same circle at twice the speed, you need four times the push.
 
-There is one thing in your favour. The faster something moves, the wider its turning circle becomes. Turning means swinging your motion round to a new direction. At double the speed there is twice as much motion to swing round, and you also cover twice the distance in every second you spend doing it. So at the same turning force, double the speed needs four times the room. A missile going four times as fast as you, and turning five times as hard, still draws a circle about three times wider than yours.
+You feel that push as g-force. At nine g, a pilot is pressed into the seat with nine times their own weight, and the heart struggles to get blood up to the brain. If it fails, the pilot blacks out, which is known as G-LOC. A missile has nobody inside it, so it can pull several times as much.
 
-That sounds like your way out. On its own, it usually isn't enough, because a missile doesn't have to copy your circle. It only has to reach the place where your circle takes you. The real weakness is somewhere else.
+So the missile can survive turns you can't. But it has a problem of its own, and it is a serious one.
 
 ## BLOCK 5
-PICTURE: The missile's flame goes out. It keeps flying, dark. A speed gauge falls, and drops further with every turn.
+PICTURE: The flame goes out. It keeps flying, dark. A hand tilted out of a car window. A fuel-like gauge marked ENERGY falls with each turn. TERM: boost and coast, lift, induced drag, kinetic energy, potential energy.
 TONE: quieter, slower. This is the reveal.
 
 Its engine has already stopped.
 
-A missile like this burns all its fuel in the first few seconds. After that there is no flame and no thrust, only a heavy dart sliding through the air on the speed it has left. Air drags on it the whole way, because the missile has to keep shoving that air out of its path, and each shove takes a little of its speed.
+The rocket burns for only a short time at the start, throwing hot gas backwards so that the missile is pushed forwards. This is called the boost phase. After it comes the coast, where the missile has no thrust at all and flies on the speed it has already gained.
 
-Turning makes this worse. Nothing changes direction unless something pushes it sideways, and with no engine, the only thing left to push against is the air. So the missile moves its fins and meets the air at a slight angle, the way your flat hand lifts when you tilt it out of a car window. That gets it the sideways push, but the same tilted surfaces also catch more air from the front. Every turn is paid for in speed.
+That speed is a store of energy, known as kinetic energy, and nothing is refilling it. Height is a second store, called potential energy, which can be traded for speed by diving.
 
-You have an engine, and it does not. So a pilot who has enough warning and enough distance can turn away, dive, or keep forcing the missile to change course. Each correction takes a little speed that it can never get back. Eventually it is too slow to reach you, and it falls away behind.
+The air is always draining these stores. And turning drains them faster. To turn, the missile has to meet the air at a slight angle, so that the air pushes it sideways, the way your flat hand lifts when you tilt it out of a car window. That push is called lift. But tilted surfaces also drag more, and this extra cost is called induced drag. At the same speed, asking for twice the lift costs about four times as much of it.
+
+You have an engine, and it does not. So every time you force it to turn, you make it spend energy it can never earn back, and if you can do that often enough, it becomes too slow to reach you.
 
 ## BLOCK 6
-PICTURE: The same shot from far and from near; a shaded danger zone. Then high thin air versus thick air near the ground.
+PICTURE: The same shot from far and from near; a shaded danger zone. Then high thin air versus thick air near the ground. TERM: no-escape zone, air density.
 TONE: matter of fact.
 
-This only works if there is time. A missile fired from close behind arrives while it still has plenty of speed, and no clever turning will drain it quickly enough. Pilots have a grim name for that range. They call it the no-escape zone.
+This only works if there is time. A missile fired from close behind arrives while it still has plenty of energy, and no clever turning will drain it quickly enough. The region where escape is very unlikely is called the no-escape zone, and its size changes with the height, speed and direction of both aircraft.
 
-Height matters too. About eleven kilometres up, the air is only around a third as thick as it is at sea level, so a missile keeps its speed much longer there. Diving into the thick air below can drain it faster.
+Height matters because of the air itself. About ten kilometres up, the air is only around a third as dense as it is at sea level, so there is much less of it to push through, and a missile holds its speed far longer. Down in thick air, it slows much more quickly.
 
 ## BLOCK 7
 PICTURE: Flares bloom behind the jet. Missile view: two bright dots. Then a newer seeker's view: a clear shape of a jet, and dots that don't match.
