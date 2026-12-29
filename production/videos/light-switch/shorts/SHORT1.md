@@ -1,5 +1,5 @@
-# Short 1: Do You Glow in the Dark? (script v1, 2026-12-29, waiting for the user)
-Voice Sadaltager. Related video: the light switch film (https://youtu.be/QkZ842eP5Kc). Pictures: infrared bedroom, mug to heat picture, dark/infrared split, last shot = lamp click.
+# Short 1: Do You Glow in the Dark? (script approved 2026-12-29; first cut sent, waiting for his notes)
+Voice Sadaltager, file "Generated Audio December 29, 2026 - 6_46PM" in his Downloads. Build: `render1.sh`, `TALL=1 sim/prep.py build/T2.f32 T2`, `mix1.py`, `short1.py`. Related video: the light switch film (https://youtu.be/QkZ842eP5Kc). Pictures: infrared bedroom, mug to heat picture, dark/infrared split, last shot = lamp click.
 
 You are glowing right now. <short pause> Even with every light switched off, your skin is giving off light, and it hasn't stopped for one second of your life.
 

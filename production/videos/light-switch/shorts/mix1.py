@@ -1,0 +1,11 @@
+# voice + two real light-switch clicks, no music (Shorts rule)
+import numpy as np,subprocess,re
+R=48000; g=np.random.default_rng(3); n=int(46*R)
+run=lambda y,af:np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-f','f32le','-ar','48000','-ac','1','-i','-','-af',af,'-ar','48000','-f','f32le','-'],input=y.astype('f4').tobytes(),capture_output=True,check=True).stdout,'f4').copy()
+lufs=lambda y:float(re.findall(r'I:\s+(-?[\d.]+) LUFS',subprocess.run(['ffmpeg','-hide_banner','-f','f32le','-ar','48000','-ac','1','-i','-','-af','ebur128','-f','null','-'],input=y.astype('f4').tobytes(),capture_output=True).stderr.decode())[-1])
+v=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i','../../../out/light-voice/short1.wav','-ar','48000','-ac','1','-f','f32le','-'],capture_output=True).stdout,'f4').copy()
+v=run(v,'highpass=f=75,equalizer=f=280:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=0.09:ratio=2.5:attack=6:release=140:knee=4,deesser=i=0.25'); x=np.zeros(n,'f4'); x[:len(v)]=v[:n]; x*=10**((-14-lufs(x))/20)
+T=np.arange(int(.12*R))/R; c=.55*np.exp(-T*170)*np.convolve(g.standard_normal(len(T)),np.ones(3)/3,'same')+.5*np.exp(-T*95)*np.sin(2*np.pi*880*T)+.35*np.exp(-T*60)*np.sin(2*np.pi*190*T)
+for a,k in((2.85,.5),(39.15,.6)): i=int(a*R); x[i:i+len(c)]+=(c*k).astype('f4')
+x=run(x,'aresample=192000,alimiter=limit=0.80:attack=4:release=60:level=false,aresample=48000'); print(lufs(x),np.abs(x).max())
+subprocess.run(['ffmpeg','-y','-loglevel','error','-f','f32le','-ar','48000','-ac','1','-i','-','-ac','2','-c:a','pcm_s16le','build/short1.wav'],input=x.astype('f4').tobytes(),check=True)

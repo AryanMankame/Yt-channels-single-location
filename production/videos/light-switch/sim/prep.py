@@ -1,6 +1,6 @@
 # turns one simulation file into ready pictures: prep.py in.f32 name  -> build/NAME.u8 (slices, 1280x720 RGB) + build/NAME.json
 import numpy as np,cv2,sys,json
-W,H,B=1280,720,290
+import os; W,H,B=(720,1280,290) if os.environ.get("TALL") else (1280,720,290)
 a=np.fromfile(sys.argv[1],'f4').reshape(H,W,B+2,3)
 sky=cv2.GaussianBlur(cv2.medianBlur(a[:,:,B+1].copy(),5),(0,0),1.)
 bulb=a[:,:,0].copy()

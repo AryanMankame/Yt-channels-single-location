@@ -1,6 +1,7 @@
 import sys; sys.path.insert(0,'blend'); from common import *
 lo=len(sys.argv)>1 and sys.argv[1]=='lo'
-S=start(960 if lo else 2016,540 if lo else 1134,24 if lo else 110)
+TALL='tall' in sys.argv  # 9:16 for Shorts
+S=start(1134,2016,80) if TALL else start(960 if lo else 2016,540 if lo else 1134,24 if lo else 110)
 def lathe(prof,n=128):
     V=[(r*math.cos(2*math.pi*i/n),r*math.sin(2*math.pi*i/n),z) for r,z in prof for i in range(n)]; F=[[a*n+i,a*n+(i+1)%n,(a+1)*n+(i+1)%n,(a+1)*n+i] for a in range(len(prof)-1) for i in range(n)]; return V,F
 prof=[(.0005,.0035),(.024,.0035),(.027,.0),(.031,.0),(.034,.003),(.0385,.010),(.0408,.022),(.0415,.045),(.0415,.072),(.0418,.090),(.0415,.0925),(.0405,.0935),(.0392,.0925),(.0385,.090),(.0380,.070),(.0378,.030),(.034,.012),(.026,.0075),(.0005,.007)]
@@ -25,7 +26,8 @@ for x,y,z,c,k in((-.42,1.2,.36,(1,.55,.22),26),(.30,1.35,.42,(1,.62,.30),18),(.6
     m=bpy.data.materials.new('e'); m.use_nodes=True; nt=m.node_tree; nt.nodes.clear(); em=nt.nodes.new('ShaderNodeEmission'); em.inputs[0].default_value=(*c,1); em.inputs[1].default_value=k; ou=nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(em.outputs[0],ou.inputs[0]); bpy.ops.mesh.primitive_uv_sphere_add(radius=.012,location=(x,y,z)); add(bpy.context.object,m)
 light('AREA',(-.45,.10,.42),(0,0,.05),7.5,(1,.76,.50),.22); light('AREA',(.5,.45,.35),(0,0,.06),3.2,(.50,.66,1),.25); light('AREA',(.1,-.6,.5),(0,0,.04),1.0,(1,.9,.8),.5)
 cam((.02,-.42,.165),(.006,.02,.0475),52,(0,-.035,.06),4.0)
-P='build/lo_' if lo else 'build/'
+if TALL: cam((.02,-.47,.215),(.006,.02,.062),40,(0,-.035,.06),4.0)
+P='build/tall_' if TALL else 'build/lo_' if lo else 'build/'
 if 'heat' not in sys.argv: shot(P+'mug_day.png')
 # the same picture as temperatures (red = degrees/100)
 def temp(o,build):
