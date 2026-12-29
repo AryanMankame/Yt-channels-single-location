@@ -14,6 +14,7 @@ _Last updated: 2026-12-26_
 - Next: his notes, covers in Gemini, upload pack for each, Related video = the film. Film still private: needs his yes on the AI answer and publish time.
 
 ## CURRENT DIRECTION (2026-12-23; replaces every older roadmap and series plan below)
+- **Film 3 IN PRODUCTION (2026-12-30, 01:25): he chose the 3D look (not toi-style).** `production/videos/missile-escape/film.py` (on top of `test30.py`): blocks 1-3 built, 175.6 s, sent for review (voice only; music and effects come once all blocks exist). Next: blocks 4-8 (narration parts 4, 5a, 5b, 6, 7, 8). Render in 2 parallel `part A B` runs (~3 min per 3 min of film).
 - **Film 3 second look test (2026-12-30, 01:00):** same 33 s in the user's uploaded `toi-style` skill (blue-hoodie boy, 2D, ~2 min render, music + 6 effects). Scene files are not in this repo (skill folder only). Waiting for him to choose between this and the 3D test.
 - **Film 3 look test (2026-12-30):** `production/videos/missile-escape/test30.py` (PIL, ~1.5 min render), 33 s on part1.wav: blueprint build, flight path, manim maths (from the user's ~/ContentCreation style prompts; no exploded view or x-ray of a missile). Waiting for his verdict. He asks to keep tokens and render time LOW: no agents, still checks first, one render.
 - **STANDING RULE (the user, 2026-12-29, night):** long-form is the focus; each long video gives exactly 5 Shorts, cut from it. No Shorts-only work. Reason: monetization. Replaces the daily-Shorts and Shorts-first plans.
