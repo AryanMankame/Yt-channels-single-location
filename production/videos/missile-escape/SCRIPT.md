@@ -58,13 +58,15 @@ TONE: quieter, slower. This is the reveal.
 
 Its engine has already stopped.
 
-The rocket burns for only a short time at the start, throwing hot gas backwards so that the missile is pushed forwards. That is Newton's third law, and the forward push is called thrust. This is called the boost phase. After it comes the coast, where the missile has no thrust at all and flies on the speed it has already gained.
+The rocket burns for only a short time at the start, throwing hot gas backwards so that the missile is pushed forwards. That is Newton's third law, and the forward push is called thrust. This first stretch is called the boost phase. After it comes the coast, where the missile has no thrust at all and flies on the speed it has already gained.
 
 That speed is a store of energy, known as kinetic energy, and nothing is refilling it. Height is a second store, called potential energy, which can be traded for speed by diving.
 
 The air is always draining these stores. The missile has to shove air aside, and in doing so hands some of its momentum, its mass times its velocity, to that air. This is parasitic drag. The drag equation tells us how fast it grows: at twice the speed, drag is roughly four times as strong. The part of that equation made of air density and speed squared is called dynamic pressure, and it is simply how hard the oncoming air is pressing.
 
-Near the speed of sound there is a further cost. Air can no longer move out of the way smoothly, shock waves form, and they create wave drag. Pilots measure this with the Mach number, which is your speed divided by the speed of sound. And turning drains them faster. To turn, the missile has to meet the air at a slight angle, called the angle of attack, so that the air pushes it sideways, the way your flat hand lifts when you tilt it out of a car window. That push is called lift. But tilted surfaces also drag more, and this extra cost is called induced drag. At the same speed, asking for twice the lift costs about four times as much of it.
+Near the speed of sound there is a further cost. Air can no longer move out of the way smoothly, shock waves form, and they create wave drag. Pilots measure this with the Mach number, which is your speed divided by the speed of sound.
+
+Turning drains those stores even faster. To turn, the missile has to meet the air at a slight angle, called the angle of attack, so that the air pushes it sideways, the way your flat hand lifts when you tilt it out of a car window. That push is called lift. But tilted surfaces also drag more, and this extra cost is called induced drag. At the same speed, asking for twice the lift costs about four times as much of it.
 
 Fighter pilots have a name for this kind of bookkeeping. It is called energy-manoeuvrability, developed by John Boyd and Thomas Christie, and it asks whether you can turn without losing speed or height. You have an engine, and the missile does not. So every time you force it to turn, you make it spend energy it can never earn back, and if you can do that often enough, it becomes too slow to reach you.
 
