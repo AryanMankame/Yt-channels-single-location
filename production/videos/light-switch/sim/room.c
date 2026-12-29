@@ -21,6 +21,22 @@ static void cap(float x,float y,float z,float X,float Y,float Z,float r,V c){O q
 #define RY 2.7f
 #define RZ 4.6f
 static const float wx0=2.75f,wx1=3.95f,wy0=1.0f,wy1=2.15f; // window in the back wall z=0
+// ---- triangle mesh (person, pillows, blanket from blend/bed.py) in a tree of boxes
+typedef struct {float p[9],n[9],c[3],t[3];} Tri; typedef struct {float lo[3],hi[3];int a,n;} Bx; // n>0 leaf: a first tri; n==0: children a,a+1
+static Tri*TR=0;static int NT=0,NB=0;static Bx*BX=0;static _Thread_local float HT; static int AX;
+static float ce(const Tri*t,int k){return t->p[k]+t->p[k+3]+t->p[k+6];}
+static int cmpT(const void*a,const void*b){float x=ce(a,AX),y=ce(b,AX);return x<y?-1:x>y;}
+static void build(int id,int a,int m){Bx*b=&BX[id];for(int k=0;k<3;k++){b->lo[k]=1e9f;b->hi[k]=-1e9f;}float cl[3]={1e9f,1e9f,1e9f},ch[3]={-1e9f,-1e9f,-1e9f};
+  for(int i=a;i<a+m;i++)for(int k=0;k<3;k++){float c=ce(&TR[i],k);cl[k]=fminf(cl[k],c);ch[k]=fmaxf(ch[k],c);for(int j=0;j<3;j++){float q=TR[i].p[j*3+k];b->lo[k]=fminf(b->lo[k],q);b->hi[k]=fmaxf(b->hi[k],q);}}
+  if(m<=4){b->a=a;b->n=m;return;} int x=0;for(int k=1;k<3;k++)if(ch[k]-cl[k]>ch[x]-cl[x])x=k; AX=x;qsort(TR+a,m,sizeof(Tri),cmpT);int h=m/2,c=NB;NB+=2;b->a=c;b->n=0;build(c,a,h);build(c+1,a+h,m-h);}
+static void mesh(const char*f){FILE*q=fopen(f,"rb");if(!q){puts("no mesh");exit(1);}fseek(q,0,SEEK_END);NT=ftell(q)/sizeof(Tri);rewind(q);TR=malloc((size_t)NT*sizeof(Tri));if(fread(TR,sizeof(Tri),NT,q)!=(size_t)NT)exit(1);fclose(q);BX=malloc((size_t)(2*NT+2)*sizeof(Bx));NB=1;build(0,0,NT);}
+static inline float bxt(const Bx*b,const float*o,const float*i,float far){float t0=0,t1=far;for(int k=0;k<3;k++){float a=(b->lo[k]-o[k])*i[k],c=(b->hi[k]-o[k])*i[k];t0=fmaxf(t0,fminf(a,c));t1=fminf(t1,fmaxf(a,c));}return t0<=t1?t0:1e30f;}
+static int trav(V p,V d,float*best,V*N,V*C,int shadow){float O_[3]={p.x,p.y,p.z},I[3]={1/d.x,1/d.y,1/d.z};int st[64],k=0,r=-1;float U=0,W_=0;if(bxt(BX,O_,I,*best)>1e29f)return 0;st[k++]=0;
+  while(k){Bx*b=&BX[st[--k]];
+    if(b->n){for(int i=b->a;i<b->a+b->n;i++){float*q=TR[i].p;V a=v(q[0],q[1],q[2]),e1=v(q[3]-a.x,q[4]-a.y,q[5]-a.z),e2=v(q[6]-a.x,q[7]-a.y,q[8]-a.z),h=cross(d,e2);float g=dot(e1,h);if(fabsf(g)<1e-14f)continue;g=1/g;V s=sub(p,a);float u=dot(s,h)*g;if(u<0||u>1)continue;V w=cross(s,e1);float z=dot(d,w)*g;if(z<0||u+z>1)continue;float t=dot(e2,w)*g;if(t>3e-4f&&t<*best){if(shadow)return 1;*best=t;r=i;U=u;W_=z;}}}
+    else{float x=bxt(&BX[b->a],O_,I,*best),y=bxt(&BX[b->a+1],O_,I,*best);int f=x>y;if((f?x:y)<1e29f)st[k++]=b->a+(f?0:1);if((f?y:x)<1e29f)st[k++]=b->a+(f?1:0);}}
+  if(r<0)return 0;Tri*t=&TR[r];float w=1-U-W_;*N=norm(v(w*t->n[0]+U*t->n[3]+W_*t->n[6],w*t->n[1]+U*t->n[4]+W_*t->n[7],w*t->n[2]+U*t->n[5]+W_*t->n[8]));if(dot(*N,d)>0){V a=v(t->p[3]-t->p[0],t->p[4]-t->p[1],t->p[5]-t->p[2]),b=v(t->p[6]-t->p[0],t->p[7]-t->p[1],t->p[8]-t->p[2]);*N=norm(cross(a,b));if(dot(*N,d)>0)*N=mul(*N,-1);}
+  *C=v(t->c[0],t->c[1],t->c[2]);HT=w*t->t[0]+U*t->t[1]+W_*t->t[2];return 1;}
 static V LIGHT={1.95f,1.93f,1.75f};
 static int hit(V p,V d,float *T,V *N,V *C,int shadow,float far){ // returns 0 none 1 surface 2 window
   float best=far; int r=0; V nn={0,0,0},cc={0,0,0};
@@ -40,15 +56,16 @@ static int hit(V p,V d,float *T,V *N,V *C,int shadow,float far){ // returns 0 no
       float a=dot(D,D),b=dot(P,D),c=dot(P,P)-1,k=b*b-a*c; if(k<0)continue; k=sqrtf(k); float t=(-b-k)/a;
       if(t>1e-4f&&t<best){if(shadow)return 1;best=t;r=1;cc=q->col;V m=add(P,mul(D,t));nn=norm(v(m.x/R.x,m.y/R.y,m.z/R.z));}}
   }
+  HT=-1; if(NT&&trav(p,d,&best,&nn,&cc,shadow)){if(shadow)return 1;r=1;} else HT=-1;
   if(shadow)return 0;
   float t; // the walls
   #define WALL(cond,tt,NX,NY,NZ,CC) if(cond){t=tt;if(t>1e-4f&&t<best){best=t;r=1;nn=v(NX,NY,NZ);cc=CC;}}
   V wall=v(.80f,.76f,.70f),side=v(.62f,.70f,.74f),ceilc=v(.86f,.85f,.82f),fl=v(.46f,.30f,.19f);
-  WALL(d.x<0,-p.x/d.x,1,0,0,side) WALL(d.x>0,(RX-p.x)/d.x,-1,0,0,side) WALL(d.y<0,-p.y/d.y,0,1,0,fl) WALL(d.y>0,(RY-p.y)/d.y,0,-1,0,ceilc)
+  float htk=HT,bk=best; WALL(d.x<0,-p.x/d.x,1,0,0,side) WALL(d.x>0,(RX-p.x)/d.x,-1,0,0,side) WALL(d.y<0,-p.y/d.y,0,1,0,fl) WALL(d.y>0,(RY-p.y)/d.y,0,-1,0,ceilc)
   WALL(d.z>0,(RZ-p.z)/d.z,0,0,-1,wall)
   if(d.z<0){t=-p.z/d.z;if(t>1e-4f&&t<best){best=t;r=1;nn=v(0,0,1);cc=wall;float x=p.x+d.x*t,y=p.y+d.y*t;if(x>wx0&&x<wx1&&y>wy0&&y<wy1)r=2;}}
   if(r==1&&nn.y==1&&cc.x==fl.x&&cc.y==fl.y){float x=p.x+d.x*best,z=p.z+d.z*best;int k=(int)(x/.17f);float g=.82f+.3f*(((k*7919)%17)/17.f);float f=x/.17f-k;if(f<.03f)g*=.55f;float zz=z+((k*31)%7)*.37f;if(fmodf(zz,1.5f)<.012f)g*=.55f;cc=mul(cc,g);}
-  *T=best;*N=nn;*C=cc;return r;}
+  HT=best==bk?htk:-1; *T=best;*N=nn;*C=cc;return r;}
 static inline float rnd(unsigned long long*s){*s^=*s<<13;*s^=*s>>7;*s^=*s<<17;return (*s>>40)*(1.f/16777216.f);}
 static V hemi(V N,unsigned long long*s){float a=6.2831853f*rnd(s),r=rnd(s),q=sqrtf(r);V u=norm(fabsf(N.x)>.5f?cross(v(0,1,0),N):cross(v(1,0,0),N)),w=cross(N,u);return norm(add(add(mul(u,q*cosf(a)),mul(w,q*sinf(a))),mul(N,sqrtf(1-r))));}
 int main(int c,char**g){
@@ -56,9 +73,8 @@ int main(int c,char**g){
   float cx=atof(g[7]),cy=atof(g[8]),cz=atof(g[9]),lx=atof(g[10]),ly=atof(g[11]),lz=atof(g[12]),fov=atof(g[13]);
   if(B<51){puts("use more than 50 time steps");return 1;}
   V sheet=v(.80f,.78f,.76f),blanket=v(.16f,.30f,.47f),wood=v(.42f,.26f,.15f),dark=v(.10f,.10f,.11f);
-  box(2.35f,.16f,.35f,4.25f,.40f,2.75f,wood,0); box(2.40f,.40f,.40f,4.20f,.60f,2.70f,sheet,0); box(2.34f,.42f,1.15f,4.26f,.66f,2.74f,blanket,0);
-  box(2.30f,.0f,.22f,4.30f,1.0f,.32f,wood,0);
-  ell(2.85f,.70f,.68f,.36f,.12f,.22f,sheet); ell(3.72f,.70f,.68f,.36f,.12f,.22f,sheet);
+  mesh("build/bed.tri"); box(2.34f,.12f,.34f,4.26f,.34f,2.76f,wood,0); box(2.40f,.34f,.40f,4.20f,.60f,2.70f,sheet,0);
+  box(2.30f,.0f,.20f,4.30f,1.08f,.30f,wood,0); box(2.38f,0,2.62f,2.46f,.12f,2.70f,wood,0); box(4.14f,0,2.62f,4.22f,.12f,2.70f,wood,0);
   box(1.68f,.0f,.28f,2.14f,.52f,.72f,wood,0); box(1.80f,.52f,.40f,2.02f,.55f,.56f,v(.65f,.16f,.12f),14); box(1.79f,.55f,.41f,2.0f,.58f,.57f,v(.75f,.62f,.25f),-9);
   ell(1.78f,.59f,.60f,.045f,.07f,.045f,v(.85f,.85f,.82f));
   box(.05f,0,.12f,.95f,2.05f,.70f,v(.50f,.36f,.25f),0); box(.49f,.03f,.695f,.51f,2.02f,.705f,dark,0); box(.44f,1.0f,.70f,.46f,1.16f,.73f,dark,0); box(.54f,1.0f,.70f,.56f,1.16f,.73f,dark,0);
@@ -66,16 +82,6 @@ int main(int c,char**g){
   box(wx0-.07f,wy0-.07f,0,wx1+.07f,wy0,.06f,sheet,0);box(wx0-.07f,wy1,0,wx1+.07f,wy1+.07f,.06f,sheet,0);box(wx0-.07f,wy0,0,wx0,wy1,.06f,sheet,0);box(wx1,wy0,0,wx1+.07f,wy1,.06f,sheet,0);
   box((wx0+wx1)/2-.02f,wy0,.0f,(wx0+wx1)/2+.02f,wy1,.04f,sheet,0);box(wx0,(wy0+wy1)/2-.02f,.0f,wx1,(wy0+wy1)/2+.02f,.04f,sheet,0);
   box(.95f,.0f,1.35f,2.15f,.018f,3.15f,v(.70f,.62f,.50f),0); box(1.03f,.018f,1.43f,2.07f,.02f,3.07f,v(.62f,.27f,.20f),0);
-  { // someone lying awake in the bed: planted from shot one, first mentioned in block 5
-    V skin=v(.62f,.43f,.33f),hair=v(.07f,.05f,.04f),shirt=v(.52f,.50f,.46f),body=v(.17f,.30f,.47f);
-    ell(2.86f,.845f,.70f,.082f,.095f,.118f,skin); ell(2.86f,.825f,.645f,.096f,.095f,.105f,hair); ell(2.86f,.935f,.735f,.013f,.022f,.020f,skin);
-    ell(2.86f,.76f,.86f,.055f,.055f,.09f,skin); ell(2.86f,.68f,1.05f,.23f,.13f,.20f,shirt);
-    ell(2.86f,.60f,1.80f,.29f,.235f,.85f,body);
-    for(int k=-1;k<2;k+=2){float X=2.86f; // arms, hands, eyes
-      cap(X+k*.20f,.735f,.98f,X+k*.265f,.735f,1.24f,.050f,shirt); cap(X+k*.265f,.735f,1.24f,X+k*.215f,.79f,1.38f,.040f,skin); cap(X+k*.215f,.79f,1.38f,X+k*.115f,.835f,1.47f,.031f,skin);
-      cap(X+k*.100f,.842f,1.485f,X+k*.070f,.846f,1.51f,.029f,skin); for(int f=0;f<4;f++)cap(X+k*(.080f-.012f*f),.846f,1.525f-.016f*f,X+k*(.030f-.010f*f)+.004f,.846f,1.56f-.020f*f,.0095f,skin);
-      ell(X+k*.033f,.931f,.700f,.0135f,.0075f,.0085f,v(.93f,.92f,.90f)); ell(X+k*.033f,.936f,.701f,.0062f,.0045f,.0062f,v(.05f,.04f,.04f)); cap(X+k*.018f,.937f,.678f,X+k*.047f,.931f,.681f,.0035f,hair);}
-    cap(2.842f,.922f,.772f,2.878f,.922f,.772f,.0045f,v(.55f,.25f,.22f)); }
   box(1.94f,2.05f,1.74f,1.96f,2.70f,1.76f,dark,0); // the cord
   if(getenv("IR")){ // writes W*H floats: apparent temperature in C (typical values, not measured)
     float*Q=calloc((size_t)W*H,4);V E=v(cx,cy,cz),F=norm(sub(v(lx,ly,lz),E)),R=norm(cross(F,v(0,1,0))),U=cross(R,F);float k=tanf(fov*.00872665f);
@@ -84,9 +90,9 @@ int main(int c,char**g){
       for(int a=0;a<S;a++){float sx=((x+rnd(&s))/W*2-1)*k*W/H,sy=(1-(y+rnd(&s))/H*2)*k;V p=E,d=norm(add(add(F,mul(R,sx)),mul(U,sy)));float w=1,sum=0;
         {V e=sub(LIGHT,p);float b=dot(e,d),q=dot(e,e)-b*b;if(q<.075f*.075f&&b>0){acc+=36;continue;}}
         for(int m=0;m<2;m++){float T;V nn,cc;int h=hit(p,d,&T,&nn,&cc,0,1e9f);V P=add(p,mul(d,T));float t=20.f+.7f*(P.y-1.3f);
-          if(h==2)t=14.5f; else if(cc.x==.62f&&cc.y==.43f)t=33.5f; else if(cc.x==.07f)t=28.f; else if(cc.x==.52f&&cc.y==.50f)t=30.f; else if(cc.x==.17f)t=22.f+5.2f*fmaxf(nn.y,0)*(P.z<2.1f?1.f:fmaxf(.45f,1-(P.z-2.1f)*.9f));
-          else {float gx=(P.x-2.86f)/.30f,gz=(P.z-1.4f)/1.0f;if(P.y>.3f&&P.y<.85f&&P.z>.3f)t+=4.5f*expf(-gx*gx-gz*gz);
-            float lx2=P.x-LIGHT.x,lz2=P.z-LIGHT.z;if(P.y>2.6f)t+=4.f*expf(-(lx2*lx2+lz2*lz2)/.12f);}
+          if(h==2)t=14.5f; else if(HT>0)t=HT; else {float gx=(P.x-2.86f)/.30f,gz=(P.z-1.4f)/1.0f;(void)gx;(void)gz;
+            float lx2=P.x-LIGHT.x,lz2=P.z-LIGHT.z;if(P.y>2.6f)t+=4.f*expf(-(lx2*lx2+lz2*lz2)/.12f);
+            if(P.z<.31f&&P.y<1.09f)t+=1.6f*expf(-((P.x-2.86f)*(P.x-2.86f)+(P.y-.85f)*(P.y-.85f))/.05f);}
           float c0=fabsf(dot(nn,d)),em=m?1.f:.94f-.22f*powf(1-c0,4);sum+=w*em*t;w*=1-em;if(m||w<=0)break;p=add(P,mul(nn,2e-4f));d=hemi(nn,&s);}
         acc+=sum;}
       Q[y*W+x]=acc/S;}

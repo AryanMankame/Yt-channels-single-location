@@ -156,3 +156,8 @@ Why: Max pitched five finished films in one afternoon (title, story and thumbnai
 
 ## No false endings (the user, 2026-12-29)
 Never hold a black screen longer than half a second before the real end; it feels like the video is over and people leave. Keep something visible (a night room, stars), keep music running under every join, and keep pauses between parts at 1 to 1.7 seconds. Check every cut for near-black and silent stretches.
+
+## Sound and look (the user, 2026-12-29)
+- Music: warm and curious, like 'Swans In Flight'. No suspense track under ordinary explaining; one suspense track does not fit everywhere.
+- Effects: only real sounds that belong to the picture (a switch click). No booms, pings, hums or whooshes.
+- Look: realistic 3D (Blender) for people and everyday objects. Flat cartoon drawings of people and cups look cheap to him.

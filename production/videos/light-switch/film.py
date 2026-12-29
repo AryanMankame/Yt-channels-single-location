@@ -2,7 +2,7 @@
 import json,math,sys,subprocess,os
 import numpy as np,cv2,cairocffi as C
 H0=os.path.dirname(os.path.abspath(__file__)); os.chdir(H0); cv2.setNumThreads(1)
-TM=json.load(open('timing.json')); P=TM['parts']; END=TM['end']; CLICK2=END+1.4; TOTAL=END+10
+TM=json.load(open('timing.json')); P=TM['parts']; END=P[7]['sent'][7][0]-.5; TOTAL=END+2.4  # the last sentence and second click are cut (the user, 2026-12-29)
 S=lambda p,j:P[p-1]['sent'][j][0]
 W,H,FPS=1920,1080,30; PI=math.pi
 cl=lambda x,a=0.,b=1.:max(a,min(b,x)); mix=lambda a,b,k:a+(b-a)*k
@@ -50,10 +50,11 @@ def warm(k,amt,base=None):  # where the light was absorbed: a warm stain
     o=cv2.addWeighted(b,1,HL[k],float(amt),0)
     return o if base is None or k=='C' else cv2.max(o,cv2.multiply(cv2.subtract(room(k),np.full((H,W,3),246,'u1')),28))
 IRC={}
-def ir(k):
-    if k not in IRC:
-        q=np.fromfile(f'build/IR{k}.f32','f4').reshape(H,W); IRC[k]=cv2.applyColorMap((np.clip((q-14)/20,0,1)**.85*255).astype('u1'),cv2.COLORMAP_INFERNO)
-    return IRC[k]
+def heatmap(q,lo,hi,g=.9): return cv2.applyColorMap((np.clip((q-lo)/(hi-lo),0,1)**g*255).astype('u1'),cv2.COLORMAP_INFERNO)
+SN=[cv2.GaussianBlur(np.random.default_rng(k).normal(0,1,(H//3,W//3)).astype('f4'),(0,0),.7) for k in range(6)]
+def ir(k,t=0):  # like a real thermal camera: slightly soft, a little sensor noise that lives
+    if k not in IRC: IRC[k]=cv2.GaussianBlur(np.fromfile(f'build/IR{k}.f32','f4').reshape(H,W),(0,0),2.2)
+    n=cv2.resize(SN[int(t*12)%6],(W,H),interpolation=cv2.INTER_LINEAR); return heatmap(IRC[k]+n*.16,15,35.6,1.05)
 # ---------- drawing
 class D:
     def __init__(s,bg=(.02,.025,.045),img=None):
@@ -204,17 +205,26 @@ def atoms(u,L,t,t2):  # molecules in the paint
         k=(u-T+.55)/.55
         if 0<k<1: x,y=mix(X-640,X,k),mix(Y-900,Y,k); d.beam([(x-50,y-70),(x,y)],AMB,1,1.2); d.glow(x,y,60,AMB,1)
     d.text(960,1000,'heat',64,a=fade(t,t2+.1,t2+20),al='c'); return d.out()
+PL={}
+def plate(n):
+    if n not in PL: PL[n]=cv2.imread(f'build/{n}.png',-1)
+    return PL[n]
+def move(im,z,cx,cy):  # slow camera push, smooth below a pixel
+    h,w=im.shape[:2]; s=W/w*z; M=np.float32([[s,0,cl(960-cx*w*s,W-w*s,0)],[0,s,cl(540-cy*h*s,H-h*s,0)]]); return cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_LINEAR if z>1.02 else cv2.INTER_CUBIC),M
 def sand(u,L,t):
-    d=D(bg=(.03,.035,.055)); d.c.set_source(d.grad((0,860),(0,1080),[(0,(.30,.20,.13)),(1,(.13,.09,.07))])); d.c.rectangle(0,880,W,200); d.c.fill(); d.glow(960,300,1100,(.35,.38,.55),.16)
-    c=(.17,.21,.32); c2=(.52,.36,.28); d.c.save()
-    for x in(560,730): d.rr(x-62,-200,124,620,50,c); d.rr(x-46,380,92,440,42,c2); d.rr(x-52,800,190,82,38,(.75,.73,.70)); d.disc(x,400,60,c)
-    d.c.restore(); 
-    for i in range(24): d.line([(800+i*36,400),(816+i*36,400)],3,(.7,.8,.95),.5*ez(u/.6))
-    d.text(1650,388,'knee height',30,(.8,.86,.95),ez(u/.6),al='r'); T=u-1.5
+    im,M=move(plate('legs')[:,:,:3],1.0+.035*u/L,.55,.5); P=lambda x,y:(M[0,0]*x+M[0,2],M[1,1]*y+M[1,2]); d=D(img=im); a=ez(u/.6); x0,ky=P(900,172); x1,_=P(1880,172); gx,g1=P(1300,985)
+    for i in range(34): X=mix(x0,x1,i/34); d.line([(X,ky),(X+14,ky)],2.6,(1,1,1),.55*a)
+    d.text(x1,ky-22,'knee height',32,(1,1,1),a,al='r'); T=u-1.2
     for n in range(4):
-        q=T-n*1.75
-        if 0<q<1.75: k=cl(q/.62); y=mix(400,876,k*k); d.glow(1160,y,38,(1,.85,.55),.9*cl((1.7-q)*2)); d.disc(1160,y,5,(1,.92,.72),cl((1.7-q)*2))
-    d.text(96,1028,'one grain of sand',30,a=fade(u,1.2,L)); return d.out()
+        q=T-n*1.75; h=.517
+        if q<=-.4 or q>1.75: continue
+        tf=math.sqrt(2*h/9.81)*1.9  # shown at about half speed
+        k=cl(q/tf,0,1); y=mix(ky,g1,k*k); al=cl((q+.4)*4)*cl((1.7-q)*2)
+        if 0<q<tf: v=2*k*(g1-ky)/tf/60; d.line([(gx,y-v),(gx,y+v*.3)],5,(1,.90,.70),.75*al)
+        else:
+            if q>=tf: b=q-tf; y=g1-26*max(0,math.sin(min(PI,b*9)))*math.exp(-b*3); gxx=gx+min(b,.5)*26; d.disc(gxx,g1+5,6,(0,0,0),.35*al); d.disc(gxx,y,4.2,(.93,.80,.58),al); d.disc(gxx-1.2,y-1.4,1.6,(1,.97,.88),al); continue
+        d.glow(gx,y,26,(1,.85,.55),.55*al); d.disc(gx,y,4.2,(.95,.83,.62),al)
+    d.text(96,1010,'one grain of sand',34,a=fade(u,1.0,L)); return d.out()
 RB=[(.55,.25,.95),(.30,.35,1),(.20,.75,1),(.25,.9,.4),(1,.92,.25),(1,.58,.15),(1,.18,.12)]
 def prism(u,L,t,t1,t2,t3):
     d=D(bg=(.028,.024,.03)); c=d.c; c.set_source(d.grad((0,640),(0,1080),[(0,(.24,.15,.09)),(1,(.11,.07,.05))])); c.rectangle(0,700,W,380); c.fill(); d.line([(0,700),(W,700)],3,(.40,.26,.16),.8)
@@ -238,13 +248,23 @@ def prism(u,L,t,t1,t2,t3):
         for i in range(9): d.line([(px+20,770-i*40),(px+(36 if i%2 else 46),770-i*40)],3,(.85,.9,1),.6*al)
         d.line([(px-10,415),(px-10,760)],3,(1,1,1),.3*al)
     d.text(96,1028,'William Herschel, 1800',30,a=fade(u,.6,7)); return d.out()
+def _fbm(seed,n=512):
+    g=np.random.default_rng(seed); o=np.zeros((n,n),'f4')
+    for k in range(3,8): q=2**k; a=g.random((q,q)).astype('f4'); a=np.pad(a,((0,1),(0,1)),'wrap'); o+=cv2.resize(a,(n+n//q,n+n//q),interpolation=cv2.INTER_CUBIC)[:n,:n]*.5**(k-3)
+    o-=o.min(); return o/o.max()
+FB=[]
+def steam(im,t,cx,cy,wd,ht,a):  # soft rising vapour over the cup
+    if not FB: FB.extend([_fbm(1),_fbm(2)])
+    h,w=135,110; Y,X=np.mgrid[0:h,0:w].astype('f4'); v=1-Y/h; x=(X/w-.5)*2; x=x+.30*v*np.sin(3.1*v*2-t*1.1)+.12*np.sin(9*v-t*2.0)*v
+    n1=cv2.remap(FB[0],((x*70+200+t*3)%512).astype('f4'),((Y*1.0+t*42)%512).astype('f4'),cv2.INTER_LINEAR,borderMode=cv2.BORDER_WRAP); n2=cv2.remap(FB[1],((x*120+90-t*5)%512).astype('f4'),((Y*1.9+t*66)%512).astype('f4'),cv2.INTER_LINEAR,borderMode=cv2.BORDER_WRAP)
+    m=np.clip(n1*n2*3.6-.62,0,1)*np.exp(-(x/(.34+.30*v))**2)*np.clip(v*7,0,1)*(1-v)**1.1; m=cv2.resize(cv2.GaussianBlur(m,(0,0),1.6),(int(wd),int(ht)),interpolation=cv2.INTER_CUBIC)
+    x0,y0=int(cx-wd/2),int(cy-ht); y1=max(0,y0); m=m[y1-y0:]; R_=im[y1:y1+m.shape[0],x0:x0+m.shape[1]]; m=(m*a)[...,None]; R_[:]=np.clip(R_+(np.array([235,238,245],'f4')-R_)*np.clip(m,0,.75),0,255).astype('u1'); return im
 def mug(u,L,t):
-    d=D(bg=(.018,.02,.035)); c=d.c; c.set_source(d.grad((0,800),(0,1080),[(0,(.10,.07,.06)),(1,(.04,.03,.03))])); c.rectangle(0,820,W,260); c.fill(); k=ez(u/1.8)
-    for i in range(9):
-        r=((u*.35+i/9)%1); c.new_path(); c.set_operator(C.OPERATOR_ADD); c.set_source_rgba(1,.22,.10,.34*k*(1-r)**1.5*min(1,r*6)); c.set_line_width(16); c.arc(960,610,190+r*700,PI,2*PI); c.stroke(); c.set_operator(C.OPERATOR_OVER)
-    d.glow(960,620,520,(1,.25,.08),.45*k); cc=lambda a:tuple(mix(p,q,k) for p,q in zip(a,(1,.48,.16)))
-    c.new_path(); c.set_source_rgb(*cc((.36,.40,.48))); c.set_line_width(38); c.arc(1130,620,82,-PI/2,PI/2); c.stroke(); d.rr(800,450,330,380,46,d.grad((800,0),(1130,0),[(0,cc((.28,.31,.38))),(.4,cc((.52,.56,.64))),(1,cc((.30,.33,.40)))]))
-    c.save(); c.translate(965,462); c.scale(1,.2); d.disc(0,0,165,cc((.60,.64,.72))); d.disc(0,6,145,(mix(.20,1,k),mix(.12,.75,k),mix(.08,.35,k))); c.restore(); return d.out()
+    z=1.0+.05*u/L; im,M=move(plate('mug_day')[:,:,:3],z,.5,.45); im=steam(im,t,960-20,372,620,600,1.0); k=ez((u-L*.36)/1.3)
+    if k>0:
+        if 'heat' not in PL: PL['heat']=cv2.GaussianBlur(cv2.imread('build/mug_heat.png',-1)[:,:,2].astype('f4')/65535*100,(0,0),1.8)
+        h=cv2.warpAffine(PL['heat'],M,(W,H)); n=cv2.resize(SN[int(t*12)%6],(W,H)); im=cv2.addWeighted(im,1-k,heatmap(h+n*.3,18,66,.8),k,0); im=label(im,[((96,1010,'infrared'),dict(size=36,a=k))])
+    return im
 def house(u,L,t,lift=0.,warmw=1.,fan=1.,back=0):
     d=D(); c=d.c; o=lift; c.set_source(d.grad((0,-900+o),(0,1000+o),[(0,(.008,.01,.025)),(.5,(.02,.03,.075)),(1,(.09,.11,.20))])); c.paint(); stars(d,0,o*.35,1,.9,t,820+o)
     wx,wy=1010,600+o
@@ -345,7 +365,7 @@ def s38(u,L,t): return room('A') if u%2.6<1.5 else dark('A')
 def blink(u,L,t): q=u-1.3; return eye(u,L,t,shut=ez(q/.13) if q<.17 else 1-ez((q-.17)/.2),refl=1)
 def s310(u,L,t): return warm('C',.55*ez((u-1.5)/6),room('C',mix(4,150,ez(u/5.5)**1.6)))
 def s58(u,L,t):
-    k=ez((u-.6)/3.4)*1.0; x=int(W*k); im=ir('C').copy(); q=dark('C',None,.7); im[:,:x]=q[:,:x]
+    k=ez((u-.6)/3.4)*1.0; x=int(W*k); im=ir('C',t).copy(); q=dark('C',None,.7); im[:,:x]=q[:,:x]
     if 0<x<W-4: im[:,x:x+3]=(230,230,230)
     return label(im,[((70,90,'what you see'),dict(size=36,a=ez((k-.2)*4))),((1850,90,'infrared'),dict(size=36,al='r',a=ez((.75-k)*5)))])
 def s59(u,L,t): return room('A',mix(14,60,ez(u/L)))
@@ -353,9 +373,6 @@ def s60(u,L,t): return lab(room('F',-1,(mix(1.75,1.0,ez(u/L)),.5,.5)),t,S(6,0)+1
 def s61(u,L,t): return house(u,L,t,lift=1500*ez((u-3.2)/(L-2.8))**1.3)
 def s66(u,L,t,): return house(u+3,L,t,warmw=mix(.12,1,ez((t-S(6,7)-.4)/.9)),fan=ez((t-S(6,7)-1.)/1.2))
 def s72(u,L,t): return eye(u,L,t,beam=u/1.35)
-def s87(u,L,t): return room('A') if t<CLICK2 else cv2.convertScaleAbs(dark('A'),alpha=ez((t-CLICK2-.25)/1.1))
-def last(u,L,t):
-    a=fade(t,CLICK2+1.7,TOTAL+2,.8); d=D(img=cv2.convertScaleAbs(dark('A'),alpha=1-.6*a)); d.text(960,500,'How old are you?',66,AMB,a,al='c'); d.text(960,580,'The light from your first night is about that many light-years away.',38,(.85,.89,.95),a,False,'c'); return d.out()
 lit=lambda k,z=None:(lambda u,L,t:room(k,-1,z))
 SC=[(0,lit('A'),0),(S(1,1)-.1,switch,.25),(S(1,1)+1.95,lit('A'),.0),(CL1,lambda u,L,t:cv2.convertScaleAbs(dark('A'),alpha=ez((u-.25)/1.1)),0),(S(1,4)+.6,lambda u,L,t:room('A',90*(1-ez(u/4.2))**2.2+.05),.0),(S(1,5)-.1,lambda u,L,t:room('E_',-1 if u<L-2.9 else 110*((u-L+2.9)/2.9)**2.2),.4),(S(1,6)-.2,s16,.5),
  (S(1,7)-.1,lambda u,L,t:room('D',16+R*2*u),.4),(S(1,8)-.1,lit('F'),.4),(S(1,9)-.1,lit('C'),.5),
@@ -367,10 +384,10 @@ SC=[(0,lit('A'),0),(S(1,1)-.1,switch,.25),(S(1,1)+1.95,lit('A'),.0),(CL1,lambda 
  (S(4,0)-.7,lambda u,L,t:atoms(u,L,t,S(4,2)),.7),(S(4,3)-.1,lambda u,L,t:warm('A',.08+.92*ez((t-S(4,4)+.3)/3.5)),.8),(S(4,5)-.1,lambda u,L,t:warm('C',.95-.35*ez(u/3)),.5),
  (S(4,6)-.2,sand,.5),(S(4,7)-.1,lambda u,L,t:warm('E_',.42*ez(u/6),cv2.convertScaleAbs(room('E_'),alpha=1-.34*ez(u/6))),.5),(S(4,8)-.1,lambda u,L,t:warm('A',.95-.35*ez(u/L)),.6),
  (S(5,0)-.8,lambda u,L,t:prism(u,L,t,S(5,1),S(5,2),S(5,3)),.8),(S(5,4)+.9,mug,.6),(S(5,5)-1.2,lambda u,L,t:dark('A'),.6),
- (S(5,5)-.1,lambda u,L,t:lab(ir('A'),t,S(5,5)+1.2,S(5,6),'infrared view',sub='calculated from typical temperatures'),1.4),(S(5,6)+2.2,lambda u,L,t:ir('C'),.6),(S(5,8)-.1,s58,0),(S(5,9)-.2,s59,.7),
+ (S(5,5)-.1,lambda u,L,t:lab(ir('A',t),t,S(5,5)+1.2,S(5,6),'infrared view',sub='calculated from typical temperatures'),1.4),(S(5,6)+2.2,lambda u,L,t:ir('C',t),.6),(S(5,8)-.1,s58,0),(S(5,9)-.2,s59,.7),
  (S(6,0)-.6,s60,.8),(S(6,1)-.1,s61,.8),(S(6,1)+7.6,limb,.8),(S(6,2)+.4,moon,.5),(S(6,3)-.1,neptune,.5),(S(6,4)-.1,empty,.6),(S(6,6)-.4,s66,.9),(S(6,8)-.1,lambda u,L,t:scale(u,L,t,S(6,9),S(6,10)),.6),
  (S(7,0)-.9,vega,.9),(S(7,1)-.1,travel,.6),(S(7,2)-.1,s72,.5),(S(7,3)-.1,molecule,.5),(S(7,4)-.1,lit('C'),.6),(S(7,5)-.2,lambda u,L,t:side(u,L,t,S(7,6)),.5),(S(7,7)-.5,lit('A'),.8),
- (S(8,1)-.1,lambda u,L,t:warm('D',.36*ez(u/3),cv2.convertScaleAbs(room('D'),alpha=1-.3*ez(u/3))),.5),(S(8,2)-.1,lambda u,L,t:room('F',-1,(1+.03*u,.5,.5)),.5),(S(8,3)-.1,lit('C'),.5),(S(8,4)-1.6,lambda u,L,t:eye(u,L,t,refl=1),.5),(S(8,5)-.1,lit('E_'),.5),(S(8,6)-.1,lit('C'),.6),(S(8,7)-.6,s87,.6),(CLICK2+1.6,last,0),(TOTAL,None,0)]
+ (S(8,1)-.1,lambda u,L,t:warm('D',.36*ez(u/3),cv2.convertScaleAbs(room('D'),alpha=1-.3*ez(u/3))),.5),(S(8,2)-.1,lambda u,L,t:room('F',-1,(1+.03*u,.5,.5)),.5),(S(8,3)-.1,lit('C'),.5),(S(8,4)-1.6,lambda u,L,t:eye(u,L,t,refl=1),.5),(S(8,5)-.1,lit('E_'),.5),(S(8,6)-.1,lambda u,L,t:cv2.convertScaleAbs(room('C'),alpha=1-ez((t-TOTAL+1.)/.95)),.6),(TOTAL,None,0)]
 def pic(n):
     t=n/FPS; i=max(j for j in range(len(SC)-1) if SC[j][0]<=t); a,f,x=SC[i]; L=SC[i+1][0]-a; im=f(t-a,L,t)
     if x>0 and t-a<x and i: a0,f0,_=SC[i-1]; im=fr(f0(t-a0,a-a0,t),im,(t-a)/x)
@@ -384,4 +401,4 @@ if __name__=='__main__':
         a,b=int(sys.argv[2]),int(sys.argv[3]); p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','1920x1080','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-crf','18','-preset','veryfast','-threads','1','-g','60','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',sys.argv[4]],stdin=subprocess.PIPE)
         for n in range(a,b): p.stdin.write(pic(n).tobytes())
         p.stdin.close(); sys.exit(p.wait())
-    else: print(TOTAL,int(TOTAL*FPS),CL1,CLICK2)
+    else: print(TOTAL,int(TOTAL*FPS),CL1)
