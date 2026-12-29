@@ -97,7 +97,7 @@ def wien(t):
         y=np.array([planck(x,T) for x in XS]); y/=y.max(); n=int(g*199)+1
         pts=[(160+(x-1)/19*990,560-v*ht) for x,v in zip(XS[:n],y[:n])]; path2(d,pts,col,5)
         i=int(y.argmax()); text(d,160+(XS[i]-1)/19*990+10,560-ht-24,name,F_M,col,g,'lm')
-    term(d,"Wien's law",t,15.6,31.8); cap(d,'Hotter  →  shorter wavelength',t,19,25.5,YEL)
+    term(d,"Wien's law",t,15.6,31.8); cap(d,'Hotter  means  shorter wavelength',t,19,25.5,YEL)
     h=ease((t-25.5)/1)
     if h>0:
         for i in range(60):
@@ -152,7 +152,7 @@ def nav(t):
     dot(d,J,10,BLU); dot(d,M,10,RED)
     text(d,950,520,'line swinging',F_M,WHT); w=min(abs(PN[max(n,8)][2])*900,260)
     d.rectangle([820*S,548*S,1080*S,570*S],outline=(255,255,255,120),width=2); d.rectangle([820*S,548*S,(820+w)*S,570*S],fill=RED+(255,))
-    cap(d,'Faster swing → harder turn',t,83,89,y=672); cap(d,'No distance needed. No plan needed.',t,93,98.4,TEA)
+    cap(d,'Faster swing = harder turn',t,83,89,y=672); cap(d,'No distance needed. No plan needed.',t,93,98.4,TEA)
     term(d,'Proportional navigation',t,89.3,98.4)
     return fin(img)
 def loop(t):

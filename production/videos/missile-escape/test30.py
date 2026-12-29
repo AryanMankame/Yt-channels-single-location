@@ -3,9 +3,9 @@ import sys, math, subprocess, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 W,H,S,FPS,DUR=1280,720,1.5,30,33.0
 BW,BH=int(W*S),int(H*S)
-D='/usr/share/fonts/truetype/dejavu/'
-def font(n,f='DejaVuSansMono.ttf'): return ImageFont.truetype(D+f,int(n*S))
-F_S,F_M,F_B=font(18),font(26),font(44,'DejaVuSerif-Bold.ttf')
+FD=sys.path[0]+'/fonts/inter-latin-%d-normal.woff2'
+def font(n,w=500): return ImageFont.truetype(FD%w,int(n*S))
+F_S,F_M,F_B=font(22),font(31),font(52,700)
 rng=np.random.default_rng(7)
 def ease(x): x=min(max(x,0),1); return x*x*(3-2*x)
 def mix(a,b,u): return tuple(int(p+(q-p)*u) for p,q in zip(a,b))
