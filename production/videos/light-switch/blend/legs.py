@@ -1,6 +1,6 @@
 import sys; sys.path.insert(0,'blend'); from common import *; import human as hu
 from bpy_extras.object_utils import world_to_camera_view as wc
-lo=len(sys.argv)>1 and sys.argv[1]=='lo'; S=start(960 if lo else 1920,540 if lo else 1080,24 if lo else 110)
+lo=len(sys.argv)>1 and sys.argv[1]=='lo'; TALL='tall' in sys.argv; S=start(1080,1920,70) if TALL else start(960 if lo else 1920,540 if lo else 1080,24 if lo else 110)
 V,F,J=hu.load(); Q=lambda P:np.stack([P[:,0],-P[:,2],P[:,1]],1)
 b,bf=hu.sub(V,F,['body']); b=b.copy(); 
 sk,st,sb=mat('skin',(.50,.30,.21),.48,Subsurface_Weight=.25,Subsurface_Scale=.02); sb.inputs['Subsurface Radius'].default_value=(1,.35,.18); N,L=st.nodes,st.links
@@ -28,7 +28,9 @@ rgm,_,_=mat('rug',(.42,.14,.09),1.); bpy.ops.mesh.primitive_cube_add(size=1,loca
 bdm=wood('bedw',(.10,.045,.02),(.30,.15,.07),1.); bpy.ops.mesh.primitive_cube_add(size=1,location=(-1.25,1.55,.22)); o=bpy.context.object; o.scale=(1.3,1.2,.28); add(o,bdm); shm,_,_=mat('blk',(.10,.22,.36),.95); bpy.ops.mesh.primitive_cube_add(size=1,location=(-1.25,1.55,.45)); o=bpy.context.object; o.scale=(1.34,1.24,.22); o.modifiers.new('b','BEVEL').width=.06; add(o,shm)
 light('AREA',(1.3,.3,1.9),(0,0,.3),24,(1,.78,.52),.35); light('AREA',(-1.4,-1.2,1.1),(0,0,.3),9,(.55,.68,1),.9); light('AREA',(.2,1.6,2.0),(0,2.3,.8),24,(1,.74,.48),.5)
 o=cam((.42,-1.66,.36),(.30,0,.272),46,(.30,-.14,.3),2.4); 
-for q in S.objects: 
-    pass
+if TALL: o=cam((.50,-1.75,.36),(.30,0,.285),68,(.30,-.14,.3),2.4)
 bpy.context.view_layer.update(); pj2=lambda p:(round(wc(S,o,Vector(p)).x*1920,1),round(1080-wc(S,o,Vector(p)).y*1080,1)); ky=J['l-knee'][1]; print('GRAIN top',pj2((.44,-.14,ky)),'floor',pj2((.44,-.14,.0)),'knee',pj2((.15,-.05,ky)),'knee h',ky)
-shot('build/lo_legs.png' if lo else 'build/legs.png')
+if TALL:
+    from bpy_extras.object_utils import world_to_camera_view as wc2
+    q2=lambda p:(round(wc2(S,o,Vector(p)).x*1080,1),round(1920-wc2(S,o,Vector(p)).y*1920,1)); print('TALLGRAIN',q2((.44,-.14,ky)),q2((.44,-.14,0)))
+shot('build/tall_legs.png' if TALL else 'build/lo_legs.png' if lo else 'build/legs.png')
