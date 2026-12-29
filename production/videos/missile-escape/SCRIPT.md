@@ -1,8 +1,8 @@
-# Script: How Do You Escape Something That's Built Not to Miss? (draft 1, 2026-12-29)
+# Script: How Do You Escape Something That's Built Not to Miss? (draft 2, 2026-12-29)
 
 Working title only. Written with pro-script and story-loop. PICTURE and TONE lines are not spoken. Not yet approved.
 
-Voice: VoiceStudio on the user's server, designed voice (instruct 'male, middle-aged, low pitch, american accent', seed 42), NOT the cloned profiles (no real person's voice). All 8 parts generated 2026-12-29, 4:34 total, history ids d4c7db61 4b945351 3c7b86ab 43e37384 5b81cf2b f474fc8d 75f8debf 86c3cd92. Not yet heard or approved.
+Voice: VoiceStudio on the user's server, designed voice (instruct 'male, middle-aged, low pitch, american accent', seed 42), NOT the cloned profiles (no real person's voice). All 8 parts generated 2026-12-29, 4:34 total, history ids d4c7db61 4b945351 3c7b86ab 43e37384 5b81cf2b f474fc8d 75f8debf 86c3cd92. Not yet heard or approved. Draft 2 added the physics in blocks 3, 4 and 5: regenerate those three.
 
 ## BLOCK 1
 PICTURE: Night sky from above. A jet. Far behind it a small hot point appears and grows.
@@ -30,7 +30,7 @@ TONE: clear and patient. Lean on the word "same".
 
 Think about driving towards a crossroads while another car approaches from the side. If that car stays in exactly the same spot in your window, while growing bigger and bigger, you are going to hit each other. Sailors are taught to watch for this, because two ships can follow that rule straight into a collision.
 
-The missile uses the same idea, and simply wants the collision. It watches the direction of your heat. If that direction starts to drift, it turns until the drifting stops. That is all the steering it needs, and engineers call it proportional navigation.
+The missile uses the same idea, and simply wants the collision. It finds you because every warm object gives off infrared, a kind of light our eyes can't see, and a jet engine pours out far more of it than the cold sky around it. A sensor in the nose watches the direction of that glow. If that direction starts to drift, it turns until the drifting stops. That is all the steering it needs, and engineers call it proportional navigation.
 
 In 1953, an American missile called the Sidewinder, built by a small team under the physicist William McLean, flew past a target drone about sixty centimetres away. That was close enough to count, and five years later it was destroying real aircraft.
 
@@ -42,7 +42,7 @@ So you turn. The direction to your jet begins to drift, the missile notices at o
 
 Your problem is your own body. In a hard turn, a fighter pilot is pressed into the seat with up to about nine times their own weight, and blood drains away from the brain. A missile has nobody inside, so it can pull several times as much.
 
-There is one thing in your favour. The faster something moves, the wider its turning circle becomes. At the same turning force, double the speed needs four times the room. A missile going four times as fast as you, and turning five times as hard, still draws a circle about three times wider than yours.
+There is one thing in your favour. The faster something moves, the wider its turning circle becomes. Turning means swinging your motion round to a new direction. At double the speed there is twice as much motion to swing round, and you also cover twice the distance in every second you spend doing it. So at the same turning force, double the speed needs four times the room. A missile going four times as fast as you, and turning five times as hard, still draws a circle about three times wider than yours.
 
 That sounds like your way out. On its own, it usually isn't enough, because a missile doesn't have to copy your circle. It only has to reach the place where your circle takes you. The real weakness is somewhere else.
 
@@ -52,7 +52,9 @@ TONE: quieter, slower. This is the reveal.
 
 Its engine has already stopped.
 
-A missile like this burns all its fuel in the first few seconds. After that there is no flame and no thrust, only a heavy dart sliding through the air on the speed it has left. Air drags on it the whole way, and every turn costs it even more.
+A missile like this burns all its fuel in the first few seconds. After that there is no flame and no thrust, only a heavy dart sliding through the air on the speed it has left. Air drags on it the whole way, because the missile has to keep shoving that air out of its path, and each shove takes a little of its speed.
+
+Turning makes this worse. Nothing changes direction unless something pushes it sideways, and with no engine, the only thing left to push against is the air. So the missile moves its fins and meets the air at a slight angle, the way your flat hand lifts when you tilt it out of a car window. That gets it the sideways push, but the same tilted surfaces also catch more air from the front. Every turn is paid for in speed.
 
 You have an engine, and it does not. So a pilot who has enough warning and enough distance can turn away, dive, or keep forcing the missile to change course. Each correction takes a little speed that it can never get back. Eventually it is too slow to reach you, and it falls away behind.
 
