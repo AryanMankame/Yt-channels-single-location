@@ -38,4 +38,4 @@ How old are you? Tell me in the comments: the light from your first night is abo
 
 **Pinned comment:** How old are you? The light from your very first night is about that many light-years away right now. Tell me your number and I'll tell you which star it is near.
 
-**Settings:** category Education, not made for kids, altered or synthetic content: No for real events shown (it is a clearly animated film); check the wording on the form.
+**Settings:** category Education, not made for kids, AI use question in Studio: the user's own declaration; Max recommends Yes (AI voice, realistic-looking generated scenes).
