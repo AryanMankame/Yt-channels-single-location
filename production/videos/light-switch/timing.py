@@ -1,8 +1,8 @@
 # finds when each sentence starts (letters counted, snapped to the pauses) -> timing.json
 import re,subprocess,json,os
 H=os.path.dirname(os.path.abspath(__file__)); V=H+'/../../../out/light-voice'
-GAP=[1.2,3.2,1.4,1.4,3.2,1.6,1.8,1.6]  # quiet before each part (seconds)
-INS={(1,2):1.3,(5,5):1.7,(6,6):.8,(7,7):.6,(8,7):.7}  # extra quiet before a sentence (part, sentence)
+GAP=[1.0,1.7,1.0,1.1,1.3,1.2,1.2,1.2]  # quiet before each part (seconds)
+INS={(1,2):.5,(5,5):.7,(6,6):.4,(7,7):.3,(8,7):.5}  # extra quiet before a sentence (part, sentence)
 t=open(H+'/SCRIPT.md').read(); out=[]; T=0
 for i,b in enumerate(re.split(r'## BLOCK \d\n',t)[1:]):
     f=f'{V}/s{i+1}.wav'; D=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f]))

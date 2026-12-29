@@ -153,3 +153,6 @@ Why: Max pitched five finished films in one afternoon (title, story and thumbnai
 4. **Demand check:** Studio Research and YouTube search, only for ideas that survived.
 5. **Title and thumbnail,** tested the same way.
 6. **Script,** cinematic, last.
+
+## No false endings (the user, 2026-12-29)
+Never hold a black screen longer than half a second before the real end; it feels like the video is over and people leave. Keep something visible (a night room, stars), keep music running under every join, and keep pauses between parts at 1 to 1.7 seconds. Check every cut for near-black and silent stretches.

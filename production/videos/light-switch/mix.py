@@ -15,9 +15,9 @@ K=480; m=n//K+1; sm=lambda x,w:np.convolve(np.pad(x,(w,w),'edge'),np.hanning(w*2
 e=np.array([np.abs(v[i*K:(i+1)*K]).max(initial=0) for i in range(m)])>.02; talk=np.convolve(e,np.ones(91),'same')>0; talk=sm(talk.astype(float),25)
 # music
 CL,C2=f.CL1,f.CLICK2; esc=S(6,1)+3.0
-CUE=[('infinity',2,0,CL,1.5,.04,-1),('nowhere',74.6,S(1,4),S(2,0)-1.6,3,1.5,-1),('nowhere',104,S(2,1)-1,S(2,10)+2.5,3,3,-1),
- ('infinity',20,S(4,0)-1,S(4,8)+6.5,2.5,3,0),('infinity',172,S(5,0)-1,S(5,4)+4.8,2,2.5,0),('swans',2,S(5,5)-.1,S(5,10)+2.5,.6,3,0),
- ('swans',75.5-(S(6,9)+.8-esc),esc,S(6,10)+7.5,2.5,4,1),('infinity',100,S(7,0)-.3,S(7,7)+2,3,3,-2),('hopeful',.9,S(7,7)+2.6,C2,1.5,.05,0),('infinity',290,C2+2.6,f.TOTAL,2.5,2.5,-3)]
+CUE=[('infinity',2,0,CL,1.5,.04,-1),('nowhere',68,CL+1.0,S(2,0)-.3,2.5,1.2,-1),('nowhere',104,S(2,1)-1,S(3,0)+4,3,5,-1),
+ ('infinity',236,S(3,0)+.5,S(4,0)+1,3,2,-2),('infinity',20,S(4,0)-1,S(5,0)+1.5,2,2.5,0),('infinity',172,S(5,0)-1,S(5,5)+.6,2,1.2,0),('swans',2,S(5,5)-.1,esc+2,.6,3,0),
+ ('swans',75.5-(S(6,9)+.8-esc),esc,S(6,10)+7.5,2.5,4,1),('infinity',96,S(7,0)-4.5,S(7,7)+2,3.5,3,-1),('hopeful',.9,S(7,7)+1.5,C2,1.5,.05,0),('infinity',290,C2+.9,f.TOTAL,1.5,2.5,-3)]
 mus=np.zeros((n,2),'f4')
 for tr,s,a,b,fi,fo,db in CUE:
     s=max(0,s); EQ='highpass=f=36,lowshelf=g=-4:f=110,equalizer=f=2600:t=q:w=.8:g=-3.5'; x=pcm(f'{O}music/{tr}.mp3',s,b-a,EQ); L=min(len(x),n-int(a*R)); x=x[:L]; q=max(1,L//K); d=(x[:q*K].reshape(q,-1)**2).mean(1); lv=10*np.log10(sm(d,min(150,q//2-1))+1e-7)

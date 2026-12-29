@@ -2,7 +2,7 @@
 import json,math,sys,subprocess,os
 import numpy as np,cv2,cairocffi as C
 H0=os.path.dirname(os.path.abspath(__file__)); os.chdir(H0); cv2.setNumThreads(1)
-TM=json.load(open('timing.json')); P=TM['parts']; END=TM['end']; CLICK2=END+1.4; TOTAL=END+11
+TM=json.load(open('timing.json')); P=TM['parts']; END=TM['end']; CLICK2=END+1.4; TOTAL=END+10
 S=lambda p,j:P[p-1]['sent'][j][0]
 W,H,FPS=1920,1080,30; PI=math.pi
 cl=lambda x,a=0.,b=1.:max(a,min(b,x)); mix=lambda a,b,k:a+(b-a)*k
@@ -20,26 +20,33 @@ def left(k,ns):  # share of the light still in the room
     t=sl(k)[1]; i=idx(max(ns,.06)); 
     if i<B-1: j=int(i); return (t[j]+(t[j+1]-t[j])*(i-j))/t[1]
     tau=-(20*1.4)/math.log(t[B-1]/t[B-21]); return t[B-1]/t[1]*math.exp(-(ns-(12+49*1.4))/tau)
-def room(k,ns=-1,zoom=None):
+NG={}
+def night(k,amt):  # the dark room is never a black screen: faint blue night light (the user, 2026-12-29)
+    if k not in NG:
+        a=sl(k)[0]; l=cv2.cvtColor(np.array(a[1]),cv2.COLOR_RGB2GRAY); d=cv2.cvtColor(np.array(a[B+1]),cv2.COLOR_RGB2GRAY); l=cv2.subtract(l,d*2); v=np.arange(256)/255.
+        NG[k]=cv2.LUT(cv2.merge([l,l,l]),np.stack([v**1.5*34,v**1.5*52,v**1.5*92],1).astype('u1')[None])  # RGB
+    return cv2.convertScaleAbs(NG[k],alpha=amt)
+def room(k,ns=-1,zoom=None,nl=1.):
     m,_=sl(k)
     if ns<0: x=np.array(m[0])
     else:
         i=max(1.,idx(ns))
         if i<B-1: j=int(i); x=cv2.addWeighted(np.array(m[j]),1-(i-j),np.array(m[j+1]),i-j,0)
         else: w=cl(left(k,ns)/left(k,12+48.9*1.4))**.5; x=cv2.addWeighted(np.array(m[B-1]),w,np.array(m[B+1]),1-w,0)
+    if ns>12 and nl>0 and k!='F': x=cv2.add(x,night(k,nl*ez((ns-12)/70)))
     if zoom:
         z,cx,cy=zoom; s=1.5*z; M=np.float32([[s,0,960-cx*SW*s],[0,s,540-cy*SH*s]])
         M[0,2]=cl(M[0,2],W-SW*s,0); M[1,2]=cl(M[1,2],H-SH*s,0); x=cv2.warpAffine(x,M,(W,H),flags=cv2.INTER_CUBIC)
     else: x=cv2.resize(x,(W,H),interpolation=cv2.INTER_CUBIC)
     return cv2.cvtColor(x,cv2.COLOR_RGB2BGR)
-dark=lambda k,z=None:room(k,1e6,z)
+dark=lambda k,z=None,nl=1.:room(k,1e6,z,nl)
 HL={}
 def warm(k,amt,base=None):  # where the light was absorbed: a warm stain
     if k not in HL:
         a=sl(k)[0]; l=cv2.cvtColor(cv2.resize(np.array(a[1]),(W,H),interpolation=cv2.INTER_CUBIC),cv2.COLOR_RGB2GRAY); d=cv2.cvtColor(cv2.resize(np.array(a[B+1]),(W,H)),cv2.COLOR_RGB2GRAY)
         l=cv2.GaussianBlur(cv2.subtract(l,d*2),(0,0),2); v=np.arange(256)/255.
         lut=np.stack([v**2.4*50,v**1.6*112,v**1.1*226],1).clip(0,255).astype('u1')[None]; HL[k]=cv2.LUT(cv2.merge([l,l,l]),lut)
-    b=dark(k) if base is None else base
+    b=dark(k,None,.25) if base is None else base
     o=cv2.addWeighted(b,1,HL[k],float(amt),0)
     return o if base is None or k=='C' else cv2.max(o,cv2.multiply(cv2.subtract(room(k),np.full((H,W,3),246,'u1')),28))
 IRC={}
@@ -96,16 +103,16 @@ def num(ns): return f'{ns:.1f} billionths of a second after the click'
 def fr(a,b,k): 
     k=ez(k); return a if k<=0 else b if k>=1 else cv2.addWeighted(a,1-k,b,k,0)
 AMB=(1.,.78,.45); BLU=(.55,.75,1.)
-ST=np.stack([rs.random(900)*2300-190,rs.random(900)*1400-160,rs.random(900)**5*2.2+.5,rs.random(900)],1)
+ST=np.stack([rs.random(900)*2300-190,rs.random(900)*1400-160,rs.random(900)**4*2.9+.8,rs.random(900)],1)
 def stars(d,ox=0,oy=0,z=1,a=1,tt=0,ymax=9e9):
     for x,y,r,h in ST:
         X=(x-960)*z+960+ox; Y=(y-540)*z+540+oy
-        if -5<X<W+5 and -5<Y<min(H+5,ymax): d.disc(X,Y,r,(.8+.2*h,.86,1-.25*h),a*(.35+.5*h)*(1-.18*math.sin(tt*2+h*40)))
+        if -5<X<W+5 and -5<Y<min(H+5,ymax): d.disc(X,Y,r,(.8+.2*h,.86,1-.25*h),a*(.5+.5*h)*(1-.18*math.sin(tt*2+h*40)))
 F3=np.stack([rs.uniform(-1,1,700),rs.uniform(-.6,.6,700),rs.random(700)],1)
 def fly(d,s,a=1,cx=960,cy=540):  # stars streaming past
     for x,y,z in F3:
         q=(z-s)%1+.02; X=cx+x*330/q; Y=cy+y*330/q
-        if 0<X<W and 0<Y<H: q2=q+.012; d.line([(X,Y),(cx+x*330/q2,cy+y*330/q2)],min(3.2,.5/q**.7),(.86,.91,1),a*cl((1-q)*1.6)*.8)
+        if 0<X<W and 0<Y<H: q2=q+.012; d.line([(X,Y),(cx+x*330/q2,cy+y*330/q2)],min(4.2,.8/q**.7),(.86,.91,1),a*cl((1-q)*1.6)*.8)
 # ---------- drawn scenes: (u = seconds in, L = length, t = film time)
 def switch(u,L,t):
     d=D(); d.c.set_source(d.grad((0,0),(W,H),[(0,(.80,.74,.64)),(1,(.52,.46,.39))])); d.c.paint(); d.glow(420,60,1500,(1,.86,.6),.35)
@@ -282,7 +289,7 @@ def empty(u,L,t):
     for i in range(170):  # the light thins out: the same number of specks in ever more space
         z=1-2*(i+.5)/170; q=math.sqrt(1-z*z); an=i*2.39996+.05*u; r=70+1500*k**1.15; pz=1.9+z*r/700
         if pz<.25: continue
-        X=960+q*math.cos(an)*r/pz*1.3; Y=540+q*math.sin(an)*r/pz*1.3; d.glow(X,Y,cl(26/pz,8,40),AMB,.85*(1-.62*k))
+        X=960+q*math.cos(an)*r/pz*1.3; Y=540+q*math.sin(an)*r/pz*1.3; d.glow(X,Y,cl(32/pz,12,46),AMB,.95*(1-.35*k))
     return d.out()
 def scale(u,L,t,t2,t3):  # home -> Vega
     d=D(bg=(.006,.008,.018)); stars(d,-u*2,0,1,.6,t); x0,x1,y=270,1640,520; k=ez((u-.4)/(t2-(t-u)+.2)); d.line([(x0,y),(x1,y)],2,(.6,.7,.85),.35)
@@ -338,7 +345,7 @@ def s38(u,L,t): return room('A') if u%2.6<1.5 else dark('A')
 def blink(u,L,t): q=u-1.3; return eye(u,L,t,shut=ez(q/.13) if q<.17 else 1-ez((q-.17)/.2),refl=1)
 def s310(u,L,t): return warm('C',.55*ez((u-1.5)/6),room('C',mix(4,150,ez(u/5.5)**1.6)))
 def s58(u,L,t):
-    k=ez((u-.6)/3.4)*1.0; x=int(W*k); im=ir('C').copy(); q=dark('C'); im[:,:x]=cv2.add(q,(q>0).astype('u1')*6)[:,:x]
+    k=ez((u-.6)/3.4)*1.0; x=int(W*k); im=ir('C').copy(); q=dark('C',None,.7); im[:,:x]=q[:,:x]
     if 0<x<W-4: im[:,x:x+3]=(230,230,230)
     return label(im,[((70,90,'what you see'),dict(size=36,a=ez((k-.2)*4))),((1850,90,'infrared'),dict(size=36,al='r',a=ez((.75-k)*5)))])
 def s59(u,L,t): return room('A',mix(14,60,ez(u/L)))
@@ -346,12 +353,11 @@ def s60(u,L,t): return lab(room('F',-1,(mix(1.75,1.0,ez(u/L)),.5,.5)),t,S(6,0)+1
 def s61(u,L,t): return house(u,L,t,lift=1500*ez((u-3.2)/(L-2.8))**1.3)
 def s66(u,L,t,): return house(u+3,L,t,warmw=mix(.12,1,ez((t-S(6,7)-.4)/.9)),fan=ez((t-S(6,7)-1.)/1.2))
 def s72(u,L,t): return eye(u,L,t,beam=u/1.35)
-def s87(u,L,t): return room('A') if t<CLICK2 else BL
+def s87(u,L,t): return room('A') if t<CLICK2 else cv2.convertScaleAbs(dark('A'),alpha=ez((t-CLICK2-.25)/1.1))
 def last(u,L,t):
-    d=D(bg=(0,0,0)); a=fade(t,CLICK2+3.0,TOTAL-.3,1.); d.text(960,500,'How old are you?',66,AMB,a,al='c'); d.text(960,580,'The light from your first night is about that many light-years away.',38,(.85,.89,.95),a,False,'c'); return d.out()
+    a=fade(t,CLICK2+1.7,TOTAL+2,.8); d=D(img=cv2.convertScaleAbs(dark('A'),alpha=1-.6*a)); d.text(960,500,'How old are you?',66,AMB,a,al='c'); d.text(960,580,'The light from your first night is about that many light-years away.',38,(.85,.89,.95),a,False,'c'); return d.out()
 lit=lambda k,z=None:(lambda u,L,t:room(k,-1,z))
-SC=[(0,lit('A'),0),(S(1,1)-.1,switch,.25),(S(1,1)+1.95,lit('A'),.0),(CL1,lambda u,L,t:BL,0),
- (S(1,3)-.2,lambda u,L,t:dark('A'),1.0),(S(1,4)+.6,lambda u,L,t:room('A',90*(1-ez(u/4.2))**2.2+.05),.0),(S(1,5)-.1,lambda u,L,t:room('E_',-1 if u<4.3 else 200*((u-4.3)/2.6)**2.2),.4),(S(1,6)-.2,s16,.5),
+SC=[(0,lit('A'),0),(S(1,1)-.1,switch,.25),(S(1,1)+1.95,lit('A'),.0),(CL1,lambda u,L,t:cv2.convertScaleAbs(dark('A'),alpha=ez((u-.25)/1.1)),0),(S(1,4)+.6,lambda u,L,t:room('A',90*(1-ez(u/4.2))**2.2+.05),.0),(S(1,5)-.1,lambda u,L,t:room('E_',-1 if u<L-2.9 else 110*((u-L+2.9)/2.9)**2.2),.4),(S(1,6)-.2,s16,.5),
  (S(1,7)-.1,lambda u,L,t:room('D',16+R*2*u),.4),(S(1,8)-.1,lit('F'),.4),(S(1,9)-.1,lit('C'),.5),
  (P[0]['start']+P[0]['dur']+.9,lambda u,L,t:lab(room('A',-1 if t<S(2,1)-.3 else .06),t,S(2,1)+.4,S(2,2)+.3,'an ideal lamp',sub='real bulbs keep glowing a little longer'),.7),
  (S(2,2)+.2,run('A',.06,S(2,2)+.6),0),(S(2,4)-.1,run('E_',.06,S(2,4)),.4),(S(2,6)-.1,run('C',2.5,S(2,6)),.4),(S(2,7)-.1,run('D',4,S(2,7)),.4),
@@ -359,12 +365,12 @@ SC=[(0,lit('A'),0),(S(1,1)-.1,switch,.25),(S(1,1)+1.95,lit('A'),.0),(CL1,lambda 
  (S(3,1)-.2,lambda u,L,t:bounce(cv2.convertScaleAbs(room('A',22),alpha=.62),u),.5),(S(3,2)-.1,run('D',18,S(3,2)),.5),(S(3,3)-.1,lambda u,L,t:surfaces(u-(S(3,4)-S(3,3)-1.3),L,t,S(3,5)),.5),
  (S(3,6)-.2,s36,.5),(S(3,8)-.1,s38,.3),(S(3,9)-.1,blink,.3),(S(3,10)-.2,s310,.5),
  (S(4,0)-.7,lambda u,L,t:atoms(u,L,t,S(4,2)),.7),(S(4,3)-.1,lambda u,L,t:warm('A',.08+.92*ez((t-S(4,4)+.3)/3.5)),.8),(S(4,5)-.1,lambda u,L,t:warm('C',.95-.35*ez(u/3)),.5),
- (S(4,6)-.2,sand,.5),(S(4,7)-.1,lambda u,L,t:warm('E_',.42*ez(u/6),cv2.convertScaleAbs(room('E_'),alpha=1-.34*ez(u/6))),.5),(S(4,8)-.1,lambda u,L,t:cv2.convertScaleAbs(warm('A',.95),alpha=1-ez((u-3.6)/3.2)),.6),
- (S(5,0)-.8,lambda u,L,t:prism(u,L,t,S(5,1),S(5,2),S(5,3)),.8),(S(5,4)+.9,mug,.6),(S(5,5)-1.9,lambda u,L,t:BL,.4),
+ (S(4,6)-.2,sand,.5),(S(4,7)-.1,lambda u,L,t:warm('E_',.42*ez(u/6),cv2.convertScaleAbs(room('E_'),alpha=1-.34*ez(u/6))),.5),(S(4,8)-.1,lambda u,L,t:warm('A',.95-.35*ez(u/L)),.6),
+ (S(5,0)-.8,lambda u,L,t:prism(u,L,t,S(5,1),S(5,2),S(5,3)),.8),(S(5,4)+.9,mug,.6),(S(5,5)-1.2,lambda u,L,t:dark('A'),.6),
  (S(5,5)-.1,lambda u,L,t:lab(ir('A'),t,S(5,5)+1.2,S(5,6),'infrared view',sub='calculated from typical temperatures'),1.4),(S(5,6)+2.2,lambda u,L,t:ir('C'),.6),(S(5,8)-.1,s58,0),(S(5,9)-.2,s59,.7),
  (S(6,0)-.6,s60,.8),(S(6,1)-.1,s61,.8),(S(6,1)+7.6,limb,.8),(S(6,2)+.4,moon,.5),(S(6,3)-.1,neptune,.5),(S(6,4)-.1,empty,.6),(S(6,6)-.4,s66,.9),(S(6,8)-.1,lambda u,L,t:scale(u,L,t,S(6,9),S(6,10)),.6),
  (S(7,0)-.9,vega,.9),(S(7,1)-.1,travel,.6),(S(7,2)-.1,s72,.5),(S(7,3)-.1,molecule,.5),(S(7,4)-.1,lit('C'),.6),(S(7,5)-.2,lambda u,L,t:side(u,L,t,S(7,6)),.5),(S(7,7)-.5,lit('A'),.8),
- (S(8,1)-.1,lambda u,L,t:warm('D',.36*ez(u/3),cv2.convertScaleAbs(room('D'),alpha=1-.3*ez(u/3))),.5),(S(8,2)-.1,lambda u,L,t:room('F',-1,(1+.03*u,.5,.5)),.5),(S(8,3)-.1,lit('C'),.5),(S(8,4)-1.6,lambda u,L,t:eye(u,L,t,refl=1),.5),(S(8,5)-.1,lit('E_'),.5),(S(8,6)-.1,lit('C'),.6),(S(8,7)-.6,s87,.6),(CLICK2+.6,last,0),(TOTAL,None,0)]
+ (S(8,1)-.1,lambda u,L,t:warm('D',.36*ez(u/3),cv2.convertScaleAbs(room('D'),alpha=1-.3*ez(u/3))),.5),(S(8,2)-.1,lambda u,L,t:room('F',-1,(1+.03*u,.5,.5)),.5),(S(8,3)-.1,lit('C'),.5),(S(8,4)-1.6,lambda u,L,t:eye(u,L,t,refl=1),.5),(S(8,5)-.1,lit('E_'),.5),(S(8,6)-.1,lit('C'),.6),(S(8,7)-.6,s87,.6),(CLICK2+1.6,last,0),(TOTAL,None,0)]
 def pic(n):
     t=n/FPS; i=max(j for j in range(len(SC)-1) if SC[j][0]<=t); a,f,x=SC[i]; L=SC[i+1][0]-a; im=f(t-a,L,t)
     if x>0 and t-a<x and i: a0,f0,_=SC[i-1]; im=fr(f0(t-a0,a-a0,t),im,(t-a)/x)

@@ -9,3 +9,5 @@
 - **On screen only:** "slowed 800 million times" once; "ideal lamp" (real bulbs glow a little longer); "4 in 100: our estimate"; the age and star question for comments.
 - Music from the last film. No music in block 3.
 - Never say the circle's edge moves at the speed of light: it can sweep faster. The darkness moves out from the lamp at light speed.
+
+**Changed 2026-12-29 (the user):** no full black. After each click the room shows in faint blue night light.

@@ -1,48 +1,48 @@
 {
-"end": 469.72,
+"end": 461.32,
 "parts": [
 {
-"start": 1.2,
-"dur": 51.669999999999995,
+"start": 1.0,
+"dur": 50.87,
 "sent": [
 [
-1.2,
+1.0,
 "Every night, you do something strange without thinking about it."
 ],
 [
-5.6,
+5.4,
 "You press a switch, and a room that was full of light goes completely dark."
 ],
 [
-12.68,
+11.68,
 "Have you ever wondered where all that light goes?"
 ],
 [
-16.74,
+15.74,
 "It can't simply disappear."
 ],
 [
-18.85,
+17.85,
 "Light is a form of energy, and energy always has to go somewhere."
 ],
 [
-24.16,
+23.16,
 "So in the instant after you press that switch, the light in your bedroom ends up in other places, and it gets there far too quickly for your eyes to follow."
 ],
 [
-34.93,
+33.93,
 "We're going to slow that instant down, eight hundred million times, and follow the light to every place it ends."
 ],
 [
-43.32,
+42.32,
 "Most of it never leaves the room."
 ],
 [
-45.51,
+44.51,
 "Some of it is already on its way to the stars."
 ],
 [
-49.13,
+48.13,
 "And some of it ends in the last place you would think to look."
 ]
 ],
@@ -50,65 +50,65 @@
 [
 0.0,
 10.061300000000001,
-1.2
+1.0
 ],
 [
 10.061300000000001,
 50.37,
-12.561
+11.561
 ]
 ]
 },
 {
-"start": 56.07,
+"start": 53.57,
 "dur": 68.87,
 "sent": [
 [
-56.07,
+53.57,
 "This is an ordinary bedroom, at the exact moment the lamp goes off."
 ],
 [
-61.75,
+59.25,
 "The bulb has stopped giving out light, and yet the room is as bright as it was before."
 ],
 [
-68.23,
+65.73,
 "Light needs time to travel."
 ],
 [
-70.74,
+68.24,
 "It covers about thirty centimetres every billionth of a second, so the light that left the bulb just before the click is still crossing the room."
 ],
 [
-80.72,
+78.22,
 "Behind it, there is no new light coming."
 ],
 [
-83.97,
+81.47,
 "The darkness you can see isn't something that pours out of the lamp."
 ],
 [
-88.67,
+86.17,
 "It's the gap behind the last of the light, and it grows at the speed of light itself."
 ],
 [
-95.1,
+92.6,
 "After about ten billionths of a second, it has reached the farthest wall."
 ],
 [
-100.96,
+98.46,
 "In 2011, a team at MIT built a camera fast enough to film a pulse of light moving through a plastic bottle."
 ],
 [
-110.43,
+107.93,
 "What you're watching here is a calculation of the same effect, in a bedroom."
 ],
 [
-116.57,
+114.07,
 "By now, the lamp's last direct light has reached every surface, and the bedroom should be black."
 ],
 [
-123.0,
+120.5,
 "It's still bright enough to read in."
 ]
 ],
@@ -116,64 +116,64 @@
 [
 0.0,
 68.87,
-56.07
+53.57
 ]
 ]
 },
 {
-"start": 126.34,
+"start": 123.44,
 "dur": 57.96,
 "sent": [
 [
-126.34,
+123.44,
 "That's because light doesn't stop when it reaches a wall."
 ],
 [
-130.57,
+127.67,
 "Most of it scatters off the paint and sets out again in a new direction, until it meets the floor, or the ceiling, or the bed, and scatters once more."
 ],
 [
-140.97,
+138.07,
 "In a room this size, that happens about once every eight billionths of a second."
 ],
 [
-146.54,
+143.64,
 "Every one of those collisions has a cost."
 ],
 [
-149.9,
+147.0,
 "White paint sends back most of the light that hits it, and keeps the rest."
 ],
 [
-154.55,
+151.65,
 "A dark blanket keeps nearly all of it."
 ],
 [
-157.57,
+154.67,
 "After ten collisions, only a small part of the light is left."
 ],
 [
-161.81,
+158.91,
 "After fifty, there is almost nothing."
 ],
 [
-165.45,
+162.55,
 "In real time, all of this is over in less than a millionth of a second."
 ],
 [
-170.33,
+167.43,
 "A single blink takes at least a hundred thousand times longer."
 ],
 [
-174.94,
+172.04,
 "So the light in your room was never really switched off."
 ],
 [
-178.77,
+175.87,
 "It was absorbed."
 ],
 [
-180.39,
+177.49,
 "And whatever absorbs light also has to take in its energy."
 ]
 ],
@@ -181,48 +181,48 @@
 [
 0.0,
 57.96,
-126.34
+123.44
 ]
 ]
 },
 {
-"start": 185.7,
+"start": 182.5,
 "dur": 45.15,
 "sent": [
 [
-185.7,
+182.5,
 "Inside the wall, that energy is passed to the molecules of the paint, and they begin to vibrate very slightly faster."
 ],
 [
-193.47,
+190.27,
 "We have an everyday word for that kind of motion."
 ],
 [
-196.39,
+193.19,
 "We call it heat."
 ],
 [
-198.29,
+195.09,
 "So the first answer to our question is a simple one."
 ],
 [
-201.79,
+198.59,
 "Most of the light in your bedroom turns into warmth, in the walls, the floor and the furniture."
 ],
 [
-207.0,
+203.8,
 "You would never feel it."
 ],
 [
-208.52,
+205.32,
 "At any one moment, all the light in a bedroom carries less energy than a grain of sand falling from the height of your knee."
 ],
 [
-217.32,
+214.12,
 "Even so, by the end of an evening, almost all the electricity your lamp has used is in the room as heat."
 ],
 [
-224.87,
+221.67,
 "And that leads to something odd, because warm objects don't keep their energy to themselves."
 ]
 ],
@@ -230,56 +230,56 @@
 [
 0.0,
 45.15,
-185.7
+182.5
 ]
 ]
 },
 {
-"start": 234.05,
-"dur": 67.62,
+"start": 228.95,
+"dur": 66.62,
 "sent": [
 [
-234.05,
+228.95,
 "In the year 1800, the astronomer William Herschel used a prism to split sunlight into its colours, and measured how much each colour warmed a thermometer."
 ],
 [
-246.14,
+241.04,
 "Then he moved the thermometer just past the red, where there was no light to be seen."
 ],
 [
-252.95,
+247.85,
 "It became warmer than it had in any of the colours."
 ],
 [
-257.3,
+252.2,
 "He had discovered a kind of light that human eyes can't see."
 ],
 [
-262.13,
+257.03,
 "Today we call it infrared, and every warm object gives it off."
 ],
 [
-269.62,
+263.52,
 "This is the same bedroom, with the lamp still off, as a thermal camera would show it."
 ],
 [
-276.11,
+270.01,
 "The walls are glowing, the bed is glowing, and one of the brightest things in the room is the person lying in it."
 ],
 [
-283.78,
+277.68,
 "Your skin is giving off light at this moment, and it has done so for every second of your life."
 ],
 [
-291.18,
+285.08,
 "A dark room is only dark in the colours that we happen to see."
 ],
 [
-296.42,
+290.32,
 "But not all of the lamp's own light was absorbed in here."
 ],
 [
-300.07,
+293.97,
 "Some of it found a way out."
 ]
 ],
@@ -287,61 +287,61 @@
 [
 0.0,
 33.7518,
-234.05
+228.95
 ],
 [
 33.7518,
 65.92,
-269.502
+263.402
 ]
 ]
 },
 {
-"start": 303.27,
-"dur": 68.67,
+"start": 296.77,
+"dur": 68.27000000000001,
 "sent": [
 [
-303.27,
+296.77,
 "In a room like this one, about four percent of the light leaves through the window."
 ],
 [
-308.94,
+302.44,
 "Much of that lands on the street or the trees, but on a clear night, some of it goes up and leaves the atmosphere behind in less than a thousandth of a second."
 ],
 [
-320.36,
+313.86,
 "A little over one second later, it's as far away as the Moon."
 ],
 [
-324.96,
+318.46,
 "After four hours, it's as far as Neptune."
 ],
 [
-328.88,
+322.38,
 "Beyond that, space is so empty that most of this light will probably never touch anything again."
 ],
 [
-336.29,
+329.79,
 "It spreads out until no instrument could detect it, but it doesn't slow down, and it doesn't stop."
 ],
 [
-344.53,
+337.63,
 "So think of the first night you spent at home."
 ],
 [
-347.76,
+340.86,
 "If somebody left a lamp on near a window, a little of that light got out."
 ],
 [
-352.82,
+345.92,
 "And if you're twenty-five years old, it is now about twenty-five light-years away."
 ],
 [
-358.66,
+351.76,
 "That's roughly as far as Vega, one of the brightest stars in the night sky."
 ],
 [
-364.0,
+357.1,
 "Some of the light from your own life is already out among the stars, and some of their light is on its way here."
 ]
 ],
@@ -349,49 +349,49 @@
 [
 0.0,
 40.344,
-303.27
+296.77
 ],
 [
 40.344,
 67.87,
-344.414
+337.514
 ]
 ]
 },
 {
-"start": 373.74,
-"dur": 46.89,
+"start": 366.24,
+"dur": 46.589999999999996,
 "sent": [
 [
-373.74,
+366.24,
 "When you look at Vega, you're seeing light that set out about twenty-five years ago."
 ],
 [
-379.74,
+372.24,
 "It crossed more than two hundred trillion kilometres of space without being stopped by anything."
 ],
 [
-386.88,
+379.38,
 "Then it passed through your pupil, and was absorbed by a molecule at the back of your eye."
 ],
 [
-392.96,
+385.46,
 "That is where its journey ended, and the tiny change that it made in that molecule is the only reason you know that the star is there."
 ],
 [
-402.55,
+395.05,
 "The same is true of everything you have ever seen."
 ],
 [
-406.37,
+398.87,
 "Light that passes by you is invisible."
 ],
 [
-409.63,
+402.13,
 "To see anything at all, some of the light has to be absorbed, and it has to be absorbed by you."
 ],
 [
-416.73,
+408.93,
 "Which brings us back to the bedroom, just before the click."
 ]
 ],
@@ -399,49 +399,49 @@
 [
 0.0,
 42.2712,
-373.74
+366.24
 ],
 [
 42.2712,
 46.29,
-416.611
+408.811
 ]
 ]
 },
 {
-"start": 422.23,
-"dur": 47.49,
+"start": 414.03,
+"dur": 47.29,
 "sent": [
 [
-422.23,
+414.03,
 "The lamp is on, the room is full of light, and now we know where all of it is going."
 ],
 [
-430.4,
+422.2,
 "Most of it will warm the walls, by an amount too small to notice."
 ],
 [
-435.63,
+427.43,
 "A little of it will leave through the window, and may still be travelling when the house is gone."
 ],
 [
-442.11,
+433.91,
 "And a very small part of it is crossing the room, entering your eyes, and ending there."
 ],
 [
-450.0,
+441.8,
 "That small part is the only light in the room that you ever see."
 ],
 [
-455.37,
+447.17,
 "So tonight, before you press the switch, look around for a moment."
 ],
 [
-460.48,
+452.28,
 "Everything you can see is light that has just reached the end of its journey."
 ],
 [
-467.3,
+458.9,
 "And the place where it ended is you."
 ]
 ],
@@ -449,12 +449,12 @@
 [
 0.0,
 44.248200000000004,
-422.23
+414.03
 ],
 [
 44.248200000000004,
 46.79,
-467.178
+458.778
 ]
 ]
 }
