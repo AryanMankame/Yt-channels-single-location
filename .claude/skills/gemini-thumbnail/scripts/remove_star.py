@@ -31,7 +31,9 @@ def patch(img, cx, cy, r):
     """The sparkle is white at a known see-through strength, so subtract it."""
     base = cv2.imread(ALPHA, cv2.IMREAD_UNCHANGED).astype('f8') / 65535
     k = r / 26.0
-    if abs(k - 1) > .06: base = cv2.resize(base, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
+    if abs(k - 1) > .06:
+        m = int(round(base.shape[0]*k)) | 1  # odd size keeps the star centred
+        base = cv2.resize(base, (m, m), interpolation=cv2.INTER_CUBIC)
     else: k = 1.0
     n = base.shape[0] // 2
     base = base[:2*n+1, :2*n+1]
