@@ -230,3 +230,5 @@ Rendered MP4s (`production/videos/*/out/`) are **not** in git: re-render from so
 - 2026-12-20: gold Short posted and hit (1.6K YT, 1.3K IG); proof-vs-source and no-open-loops rules; built Short #3 (heaviest atom).
 - 2026-12-21: learned S4 (view jail); noticed that all 5 hits stall at 1.0–1.7K.
 - 2026-12-20: created this status file so every session starts with full context.
+
+- 2026-12-31: Short 2 (first night) cover made in Gemini, logo removed (out/light-switch_short2_cover.jpg, sent to user). Its Studio draft has no details yet; upload checks passed.
