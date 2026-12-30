@@ -232,3 +232,4 @@ Rendered MP4s (`production/videos/*/out/`) are **not** in git: re-render from so
 - 2026-12-20: created this status file so every session starts with full context.
 
 - 2026-12-31: Short 2 (first night) cover made in Gemini, logo removed (out/light-switch_short2_cover.jpg, sent to user). Its Studio draft has no details yet; upload checks passed.
+- 2026-12-31: Short 2 Studio draft filled (title, description, 19 tags, English, Education, not made for kids, no paid promotion, Related video = film). Left for user: cover, AI-use answer, schedule. Pack: production/videos/light-switch/shorts/SHORT2-UPLOAD.md
