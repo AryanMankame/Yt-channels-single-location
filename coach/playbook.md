@@ -31,6 +31,9 @@ The merged rulebook for Learn Things Fast. Every rule carries a source tag (see 
 - **One huge, true scale comparison**, and a reframe ending about the viewer's own object ("your ring is shrapnel from dead stars"). Never exaggerate numbers; check them. [S3]
 - The hook must be **explainable in one sentence**, or people won't share it. [S2]
 
+- **Never give the answer in line 1** ("Every lamp is secretly a heater" got 62% stayed, 56% viewed). Shape: clear topic + why you care, then "but", then an unexpected turn. [S7]
+- After the hook, one line promising what the end shows; short sentences; simple words. [S7]
+
 ## 3. Story, editing and sharing
 - **Every script: Hook → Problem → Story → Payoff.** Inside a story, viewers stop arguing and keep watching. [S2]
 - **Cut any frame that isn't delivering new information.** Each cut resets the viewer's attention clock. A 2.2M-view Buldak video used clips only a few seconds long, with zero dead space. [S2]
