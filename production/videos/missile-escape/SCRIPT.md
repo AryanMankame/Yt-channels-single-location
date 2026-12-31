@@ -2,7 +2,7 @@
 
 Working title only. Written with pro-script and story-loop. PICTURE and TONE lines are not spoken. Not yet approved.
 
-Voice: VoiceStudio on the user's server, designed voice (instruct 'male, middle-aged, low pitch, american accent', seed 42), NOT the cloned profiles (no real person's voice). All 8 parts generated 2026-12-29, 4:34 total, history ids d4c7db61 4b945351 3c7b86ab 43e37384 5b81cf2b f474fc8d 75f8debf 86c3cd92. Not yet heard or approved. Draft 3 names the physics terms; all voice parts except 1 and 2 need regenerating. TERM lines are on-screen words.
+Voice (final): Google AI Studio, Gemini TTS, voice Sadaltager; 9 clips recorded 2026-12-29. TERM lines are on-screen words.
 
 ## BLOCK 1
 PICTURE: Night sky from above. A jet. Far behind it a small hot point appears and grows.
