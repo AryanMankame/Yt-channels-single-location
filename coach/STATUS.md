@@ -240,3 +240,4 @@ Rendered MP4s (`production/videos/*/out/`) are **not** in git: re-render from so
 - 2027-01-02: third Short of "Your Body Is Older Than the Earth" built and sent: out/short3_exploding-stars.mp4, 38 s (flat/parts2.js, audio/s2.json, plan DIRECTION-short3.md, pack upload-short3.md). Waiting for the user to watch it; cover not made yet (gemini-thumbnail).
 - 2027-01-02: review page for short3_exploding-stars (v1): artifact 13ca1892-1db8-4d58-a45d-696bf65f477c. Waiting for the user to say "notes are ready".
 - 2027-01-02: exploding stars Short v2 (39 s): the user likes it; his one note, breath scene too fast, is fixed (1.1 s pause after "breath", 0.3 s after "in"). Next: cover with gemini-thumbnail, then upload.
+- 2027-01-02: exploding stars Short v3: the words "Take a breath" slowed by about 40% (rubberband, that phrase only), at the user's request. Waiting for his OK, then the cover.
