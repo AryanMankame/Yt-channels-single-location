@@ -1,4 +1,4 @@
-# Short 3 upload pack (file: short3_exploding-stars.mp4, 0:38; script "short2" in SHORTS.md)
+# Short 3 upload pack (file: short3_exploding-stars.mp4, 0:39; script "short2" in SHORTS.md)
 ## Title
 How Much of Your Body Came From Exploding Stars?
 
