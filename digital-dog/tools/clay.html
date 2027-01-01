@@ -1,0 +1,36 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0;background:#8a8f94}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as T from "three";
+const q = new URLSearchParams(location.search), W = innerWidth, H = innerHeight;
+const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); document.body.append(r.domElement);
+const buf = await (await fetch("/page/dog.bin")).arrayBuffer(), n = new DataView(buf).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n)));
+const A = {}; for (const [k, d] of Object.entries(head.data)) A[k] = new globalThis[d.type](buf, 4 + n + d.offset, d.length);
+const g = new T.BufferGeometry(); g.setAttribute("position", new T.BufferAttribute(A.position, 3)); g.setAttribute("normal", new T.BufferAttribute(A.normal, 4, true)); g.setIndex(new T.BufferAttribute(A.index, 1));
+const mode = q.get("mode") ?? "clay", col = new Float32Array(A.position.length);
+const kinds = [[.78,.6,.45],[.12,.1,.1],[.7,.5,.36],[.85,.42,.42],[.95,.93,.88],[.15,.12,.1],[.75,.2,.16]];
+const hue = (i) => { const c = new T.Color().setHSL((i * 0.381) % 1, .75, .5); return [c.r, c.g, c.b]; };
+for (let i = 0; i < head.count; i++) {
+  let c = kinds[A.more[i * 4 + 1]].slice();
+  const [l, d, p, ao] = A.tone.subarray(i * 4, i * 4 + 4), bare = A.coat[i * 4 + 3] / 255, long = A.coat[i * 4] / 255, mouth = A.more[i*4] / 255;
+  if (mode === "clay" && A.more[i*4+1] === 0) { c = c.map((v) => v * (1 - bare * .8)); if (mouth > .3) c = [.35,.1,.1]; }
+  if (mode === "tone") c = [l / 255, d / 255, p / 255];
+  if (mode === "long") c = [long, long, long];
+  if (mode === "ao") c = [ao / 255, ao / 255, ao / 255];
+  if (mode === "bones") { c = [0, 0, 0]; for (let k = 0; k < 4; k++) { const w = A.weights[i * 4 + k] / 255, h = hue(A.bones[i * 4 + k]); c = c.map((v, a) => v + h[a] * w); } }
+  if (mode === "flow") c = [0, 1, 2].map((a) => A.flow[i * 4 + a] / 254 + .5);
+  col.set(c, i * 3);
+}
+g.setAttribute("color", new T.BufferAttribute(col, 3));
+const scene = new T.Scene(); scene.background = new T.Color(0x8a8f94);
+const mesh = new T.Mesh(g, mode === "clay" ? new T.MeshStandardMaterial({ vertexColors: true, roughness: .75, side: T.DoubleSide, flatShading: q.has("flat"), wireframe: q.has("wire") }) : new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide }));
+scene.add(mesh);
+for (const s of [1, -1]) { const e = new T.Mesh(new T.SphereGeometry(head.eye.r, 32, 24), new T.MeshStandardMaterial({ color: 0x1a0e08, roughness: .1 })); e.position.set(head.eye.at[0] * s, head.eye.at[1], head.eye.at[2]); scene.add(e); }
+const sun = new T.DirectionalLight(0xfff0dd, 2.6); sun.position.set(1.2, 2, 1.6); scene.add(sun, new T.HemisphereLight(0xcfe0ff, 0x6a5a48, 1.2));
+const views = q.get("view") === "head"
+  ? [[0, .6, 1.6], [.95, .68, 1.15], [1.5, .6, .36], [.5, .25, 1.35]].map((p) => [p, [0, .575, .34], 12])
+  : [[0, .5, 3], [3, .5, -.06], [2, 1.0, 2.2], [-1.6, .9, -2.4]].map((p) => [p, [0, .33, -.03], 20]);
+r.autoClear = false; r.setScissorTest(true);
+views.forEach(([p, t, f], i) => { const x = (i % 2) * W / 2, y = i < 2 ? H / 2 : 0, c = new T.PerspectiveCamera(f, W / H, .05, 20); c.position.set(...p); c.lookAt(...t); r.setViewport(x, y, W / 2, H / 2); r.setScissor(x, y, W / 2, H / 2); r.clear(); r.render(scene, c); });
+document.title = "ready";
+</script>

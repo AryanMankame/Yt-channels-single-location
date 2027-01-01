@@ -1,0 +1,36 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0;background:#8a8f94}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+// Draws a movement as a row of moments. ?do=walk|trot|run|sit|down|belly|paw|bow|shake|turn&n=16&every=.05&view=side
+import * as T from "three";
+import { light, LIGHT } from "/page/js/light.js";
+import { body, load, wear } from "/page/js/coat.js";
+import { Rig } from "/page/js/rig.js";
+import { Moves, RUN, TROT, WALK } from "/page/js/moves.js";
+const q = new URLSearchParams(location.search), W = innerWidth, H = innerHeight, n = +(q.get("n") ?? 16), every = +(q.get("every") ?? .05), cols = +(q.get("cols") ?? 8), view = q.get("view") ?? "side";
+const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.outputColorSpace = T.LinearSRGBColorSpace; r.setPixelRatio(devicePixelRatio); r.setSize(W, H); document.body.append(r.domElement);
+const data = await load("/page/dog.bin"), rig = new Rig(data.head), m = new Moves(rig, () => .5);
+const tex = new T.DataTexture(new Uint8Array([200, 210, 190, 255]), 1, 1); tex.needsUpdate = true; light.uSurround.value = tex;
+const dog = await body(data, rig.out); wear("golden"); dog.thick(.35);
+const scene = new T.Scene(); scene.background = new T.Color(.5, .58, .44); scene.add(dog.group);
+const grid = new T.GridHelper(40, 400, 0x556633, 0x8fa060); scene.add(grid);
+const rt = new T.WebGLRenderTarget(4, 4); rt.depthTexture = new T.DepthTexture(4, 4, T.UnsignedIntType); rt.depthTexture.compareFunction = T.LessEqualCompare; r.setRenderTarget(rt); r.clear(); r.setRenderTarget(null); light.uShadow.value = rt.depthTexture; light.uShadowMap.value.makeTranslation(9, 9, 9);
+const go = q.get("do") ?? "walk", pace = { walk: WALK, trot: TROT, run: RUN }[go], dt = 1 / 60; let warm = +(q.get("warm") ?? (pace ? 2.2 : .5));
+m.watch.set(0, .5, 40);
+if (pace) m.go(new T.Vector3(0, 0, 39), pace); if (go === "turn") m.faceAt = new T.Vector3(-3, 0, -1);
+for (let t = 0; t < warm; t += dt) m.update(dt);
+if (go === "stop") { m.go(new T.Vector3(0, 0, 1.2), TROT); for (let t = 0; t < .6; t += dt) m.update(dt); }
+if (["sit", "down", "bow", "sleep"].includes(go)) m.take(go); if (go === "belly") { m.take("down"); for (let t = 0; t < 1; t += dt) m.update(dt); m.take("belly"); }
+if (go === "up") { m.place(new T.Vector3(), 0, "down"); for (let t = 0; t < .5; t += dt) m.update(dt); m.take("stand"); }
+if (go === "paw") { m.place(new T.Vector3(), 0, "sit"); for (let t = 0; t < .5; t += dt) m.update(dt); m.mood.pawL = 1; } if (q.get("act")) m.act(q.get("act"));
+const rows = Math.ceil(n / cols), w = W / cols, h = H / rows; r.autoClear = false; r.setScissorTest(true);
+const slip = [0, 0, 0, 0], last = m.paws.map((p) => p.p.clone());
+for (let i = 0; i < n; i++) {
+  const at = m.root.at, c = new T.PerspectiveCamera(24, w / h, .05, 30), A = { side: [2.4, .42, 0], three: [1.5, .7, 2], front: [0, .45, 2.5], top: [0, 3, .01] }[view]; c.position.set(at.x + A[0], A[1], at.z + A[2]); c.lookAt(at.x, .28, at.z); c.updateMatrixWorld();
+  light.uEye.value.copy(c.position); light.uPixel.value = 2 * Math.tan(12 * Math.PI / 180) / h; rig.eyes(m.watch, dog.turn);
+  const x = (i % cols) * w, y = H - (Math.floor(i / cols) + 1) * h; r.setViewport(x, y, w, h); r.setScissor(x, y, w, h); r.clear(); r.render(scene, c);
+  for (let t = 0; t < every - 1e-6; t += dt) { m.update(dt); m.paws.forEach((p, k) => { if (p.h < .027 && !p.air && !p.step) slip[k] += Math.hypot(p.p.x - last[k].x, p.p.z - last[k].z); last[k].copy(p.p); }); }
+}
+console.warn(go, "speed", m.speed.toFixed(2), "at", m.root.at.toArray().map((v) => v.toFixed(2)).join(" "), "yaw", m.root.yaw.toFixed(0), "ready", m.ready, "slip cm", slip.map((v) => (v * 100).toFixed(1)).join(" "));
+document.title = "ready";
+</script>

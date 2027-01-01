@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Digital dog</title>
+<meta name="claude:search" content="A 3D puppy that lives in a sunny meadow. He runs up to greet you, wags, sits, lies down, gives his paw, fetches a ball, catches biscuits and rolls over when you stroke his fur. You can name him and choose his coat. A virtual pet, like a desktop or pocket pet, drawn in real time with soft golden light and thousands of hairs.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="preload" href="./dog.bin" as="fetch" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.js" } }</script>
+</head>
+<body>
+<main>
+  <canvas id="meadow" tabindex="0" role="img" aria-label="Your dog in a sunny meadow. Drag on him to stroke him. Arrow keys walk around him."></canvas>
+
+  <div id="wait">
+    <p id="word" role="status">Calling your dog…</p>
+    <div id="bar" aria-hidden="true"><i></i></div>
+  </div>
+
+  <header>
+    <button id="call" type="button" aria-expanded="false" aria-controls="who"><span id="called">Name your dog</span></button>
+    <form id="who" hidden autocomplete="off">
+      <label for="name">Name</label>
+      <div class="row">
+        <input id="name" type="text" maxlength="14" enterkeyhint="done" autocapitalize="words" spellcheck="false">
+        <button type="submit">Done</button>
+      </div>
+      <fieldset><legend>Coat: <span id="worn">Golden</span></legend><div id="coats"></div></fieldset>
+    </form>
+  </header>
+
+  <footer>
+    <p id="hint">Stroke him. Flick the ball to throw it.</p>
+    <div id="ask" role="group" aria-label="Ask him to">
+      <button type="button" id="pet" class="quiet">Stroke him</button>
+      <button type="button" data-do="sit">Sit</button>
+      <button type="button" data-do="down">Down</button>
+      <button type="button" data-do="paw">Paw</button>
+      <button type="button" data-do="belly">Belly</button>
+      <button type="button" data-do="ball">Ball</button>
+      <button type="button" data-do="treat">Treat</button>
+    </div>
+  </footer>
+  <p id="news" role="status" aria-live="polite" class="unseen"></p>
+</main>
+<noscript><p style="position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:24px">He needs JavaScript to run about.</p></noscript>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

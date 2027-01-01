@@ -1,0 +1,50 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0;background:#8a8f94}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+// Looks at him in any pose from any side, without the meadow. ?pose=sit&view=front&coat=golden&set={"jaw":1}
+import * as T from "three";
+import { light } from "/page/js/light.js";
+import { body, load, wear } from "/page/js/coat.js";
+import { newPaw, pawAt, POSES, Rig } from "/page/js/rig.js";
+import { meadow } from "/page/js/world.js";
+const q = new URLSearchParams(location.search), W = innerWidth, H = innerHeight;
+const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.outputColorSpace = T.LinearSRGBColorSpace; r.setPixelRatio(devicePixelRatio); r.setSize(W, H); document.body.append(r.domElement);
+const data = await load("/page/dog.bin"), rig = new Rig(data.head); window.rig = rig;
+// A simple sky, until the real one is there.
+const sky = new Uint8Array(64 * 32 * 4); for (let y = 0; y < 32; y++) for (let x = 0; x < 64; x++) { const t = y / 31, c = t < .28 ? [70, 84, 40] : [255 - t * 120, 235 - t * 40, 205 + t * 40]; sky.set([...c, 255], (y * 64 + x) * 4); }
+const tex = new T.DataTexture(sky, 64, 32); tex.minFilter = T.LinearMipmapLinearFilter; tex.magFilter = T.LinearFilter; tex.generateMipmaps = true; tex.needsUpdate = true; light.uSurround.value = tex;
+const dog = await body(data, rig.out); wear(q.get("coat") ?? "golden"); window.dog = dog; console.warn(dog.hairs, "hairs");
+const field = q.has("meadow") && meadow(r);
+const scene = new T.Scene(); scene.background = new T.Color(.5, .58, .44); scene.add(dog.group);
+const floor = new T.Mesh(new T.CircleGeometry(3, 48).rotateX(-Math.PI / 2), new T.ShaderMaterial({ glslVersion: T.GLSL3, uniforms: light, vertexShader: "out vec3 p; void main(){p=position;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}", fragmentShader: (await import("/page/js/light.js")).LIGHT + "in vec3 p; out vec4 o; void main(){ o=vec4(film(vec3(.2,.24,.1)*(uSky*.8+uSunColor*uSun.y*sunAt(p,3.))),1.);}" }));
+if (field) scene.add(field.group); else scene.add(floor);
+const sets = (q.get("poses") ?? q.get("pose") ?? "stand").split(",");
+const shadowScene = new T.Scene(); shadowScene.add(dog.shadow);
+const rt = new T.WebGLRenderTarget(1024, 1024); rt.depthTexture = new T.DepthTexture(1024, 1024, T.UnsignedIntType); rt.depthTexture.compareFunction = T.LessEqualCompare; rt.depthTexture.minFilter = rt.depthTexture.magFilter = T.LinearFilter;
+const sunCam = new T.OrthographicCamera(-.75, .75, .75, -.75, .1, 5);
+const VIEWS = { mouth: [[0, .5, 1.2], [0, .53, .36], 13], cheek: [[.95, .5, .5], [0, .54, .34], 14], lip: [[.55, .48, .95], [0, .53, .36], 13], phone: [[1.15, .62, 2.55], [0, .36, 0], 27], wide: [[1.5, .55, 2.6], [0, .33, 0], 24], front: [[0, .42, 2.6], [0, .33, 0], 20], three: [[1.35, .62, 2.15], [0, .31, .02], 20], side: [[2.6, .45, .05], [0, .31, -.03], 24], back: [[-1.5, .9, -2.1], [0, .3, 0], 22], face: [[.28, .6, 1.5], [0, .545, .33], 13], close: [[.42, .56, .98], [0, .55, .36], 13], top: [[.01, 3, 0], [0, 0, 0], 24], low: [[.9, .12, 1.6], [0, .25, .05], 24] };
+const views = (q.get("views") ?? q.get("view") ?? "three").split(",");
+const n = sets.length * views.length, cols = +(q.get("cols") ?? Math.ceil(Math.sqrt(n * 1.2))), rows = Math.ceil(n / cols), w = W / cols, h = H / rows;
+r.autoClear = false; r.setScissorTest(true);
+let i = 0;
+for (const name of sets) {
+  const s = { ...POSES[name], ...JSON.parse(q.get("set") ?? "{}") }, root = { at: new T.Vector3(), yaw: 0 }, look = { up: 0, left: 0, tilt: 0, ...JSON.parse(q.get("look") ?? "{}") };
+  const paws = [0, 1, 2, 3].map(newPaw);
+  for (let k = 0; k < 60; k++) { for (let j = 0; j < 4; j++) pawAt(j, s, root, rig, paws[j]); rig.solve(s, root, paws, look, 1 / 60); }
+  for (let j = 0; j < 4; j++) light.uFeet.value[j].set(paws[j].p.x, paws[j].p.y, paws[j].p.z, .05);
+  const hip = rig.p[rig.id.pelvis], chest = rig.p[rig.id.chest]; light.uFeet.value[4].set(hip.x, hip.y - .1, hip.z, .13); light.uFeet.value[5].set(chest.x, chest.y - .14, chest.z, .13);
+  const f = light.uSun.value; sunCam.position.copy(f).multiplyScalar(2.5).add(new T.Vector3(0, .25, 0)); sunCam.lookAt(0, .25, 0); sunCam.updateMatrixWorld();
+  light.uShadowMap.value.multiplyMatrices(sunCam.projectionMatrix, sunCam.matrixWorldInverse);
+  r.setScissorTest(false); r.setRenderTarget(rt); r.clear(); light.uShadow.value = null; r.render(shadowScene, sunCam); r.setRenderTarget(null); light.uShadow.value = rt.depthTexture; r.setScissorTest(true);
+  for (const v of views) {
+    const [p, t, fov] = VIEWS[v], c = new T.PerspectiveCamera(fov, w / h, .05, 20), dy = rig.p[rig.id.head].y - .508; c.position.set(...p); const tt = new T.Vector3(...t);
+    if (["face", "close", "mouth", "cheek", "lip"].includes(v)) { const at = rig.p[rig.id.head], d = new T.Vector3(at.x, at.y - .508, at.z - .28); c.position.add(d); tt.add(d); } void dy;
+    c.lookAt(tt); c.updateMatrixWorld();
+    light.uEye.value.copy(c.position); if (field) field.scale.value = h * devicePixelRatio / Math.tan(fov * Math.PI / 360) / 2; light.uPixel.value = 2 * Math.tan(fov * Math.PI / 360) / (h * devicePixelRatio);
+    dog.eye.uniforms.uCamUp.value.set(0, 1, 0).applyQuaternion(c.quaternion); dog.eye.uniforms.uCamSide.value.set(1, 0, 0).applyQuaternion(c.quaternion);
+    rig.eyes(q.has("away") ? new T.Vector3(3, .5, 2) : c.position, dog.turn);
+    const x = (i % cols) * w, y = H - (Math.floor(i / cols) + 1) * h; r.setViewport(x, y, w, h); r.setScissor(x, y, w, h); r.clear(); r.render(scene, c); i++;
+  }
+}
+document.title = "ready";
+</script>
