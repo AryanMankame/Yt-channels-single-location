@@ -9,7 +9,7 @@ import { newPaw, pawAt, POSES, Rig } from "/page/js/rig.js";
 import { meadow } from "/page/js/world.js";
 const q = new URLSearchParams(location.search), W = innerWidth, H = innerHeight;
 const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.outputColorSpace = T.LinearSRGBColorSpace; r.setPixelRatio(devicePixelRatio); r.setSize(W, H); document.body.append(r.domElement);
-const data = await load("/page/dog.bin"), rig = new Rig(data.head); window.rig = rig;
+const data = await load("/page/dog.json"), rig = new Rig(data.head); window.rig = rig;
 // A simple sky, until the real one is there.
 const sky = new Uint8Array(64 * 32 * 4); for (let y = 0; y < 32; y++) for (let x = 0; x < 64; x++) { const t = y / 31, c = t < .28 ? [70, 84, 40] : [255 - t * 120, 235 - t * 40, 205 + t * 40]; sky.set([...c, 255], (y * 64 + x) * 4); }
 const tex = new T.DataTexture(sky, 64, 32); tex.minFilter = T.LinearMipmapLinearFilter; tex.magFilter = T.LinearFilter; tex.generateMipmaps = true; tex.needsUpdate = true; light.uSurround.value = tex;

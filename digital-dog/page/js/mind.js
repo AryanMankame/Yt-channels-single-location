@@ -120,7 +120,7 @@ export class Mind {
   /** Somewhere near home, never behind the person. */
   around(r, y = 0) { const a = V().subVectors(this.home, this.eye).setY(0).normalize(), k = this.between(-2, 2), c = Math.cos(k), s = Math.sin(k); return V(this.home.x + (a.x * c + a.z * s) * r * this.between(0.6, 1), y, this.home.z + (a.z * c - a.x * s) * r * this.between(0.6, 1)); }
   mouth() { return this.moves.rig.point("head", V(MOUTH.x, MOUTH.y - 0.004, MOUTH.z)); }
-  drop() { const b = this.ball, r = this.moves.root; if (b.held !== "mouth") return; b.held = ""; b.rest = false; b.at.copy(this.mouth()); { const s = Math.sin(r.yaw * D), c = Math.cos(r.yaw * D), k = this.chance(0.5) ? 0.3 : -0.3; b.v.set(s * 0.1 + c * k, 0.1, c * 0.1 - s * k); } this.moves.mood.hold = 0; this.moves.act("lick"); }
+  drop() { const b = this.ball, r = this.moves.root; if (b.held !== "mouth") return; b.held = ""; b.rest = false; b.at.copy(this.mouth()); { const s = Math.sin(r.yaw * D), c = Math.cos(r.yaw * D), k = this.chance(0.5) ? 0.19 : -0.19; b.v.set(s * 0.1 + c * k, 0.1, c * 0.1 - s * k); } this.moves.mood.hold = 0; this.moves.act("lick"); }
   /** The person picked up the ball. */
   *tease() { if (this.asleep) yield* this.wake(); this.see(() => this.ball.at); yield* this.upright(); this.feel(KEEN); yield* this.turnTo(this.you); if (!this.still) { yield* this.pose("bow"); this.feel(KEEN, { wag: 1.1, wagRate: 4.6, tail: 0 }); } for (;;) yield 1; }
   /** Throws the ball. He goes after it. */

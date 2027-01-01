@@ -9,7 +9,7 @@ import { Rig } from "/page/js/rig.js";
 import { Moves, RUN, TROT, WALK } from "/page/js/moves.js";
 const q = new URLSearchParams(location.search), W = innerWidth, H = innerHeight, n = +(q.get("n") ?? 16), every = +(q.get("every") ?? .05), cols = +(q.get("cols") ?? 8), view = q.get("view") ?? "side";
 const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.outputColorSpace = T.LinearSRGBColorSpace; r.setPixelRatio(devicePixelRatio); r.setSize(W, H); document.body.append(r.domElement);
-const data = await load("/page/dog.bin"), rig = new Rig(data.head), m = new Moves(rig, () => .5);
+const data = await load("/page/dog.json"), rig = new Rig(data.head), m = new Moves(rig, () => .5);
 const tex = new T.DataTexture(new Uint8Array([200, 210, 190, 255]), 1, 1); tex.needsUpdate = true; light.uSurround.value = tex;
 const dog = await body(data, rig.out); wear("golden"); dog.thick(.35);
 const scene = new T.Scene(); scene.background = new T.Color(.5, .58, .44); scene.add(dog.group);

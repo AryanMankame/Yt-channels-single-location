@@ -2,10 +2,10 @@
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
 <script type="module">
 import * as T from "three";
+import { load } from "/page/js/coat.js";
 const q = new URLSearchParams(location.search), W = innerWidth, H = innerHeight;
 const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); document.body.append(r.domElement);
-const buf = await (await fetch("/page/dog.bin")).arrayBuffer(), n = new DataView(buf).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n)));
-const A = {}; for (const [k, d] of Object.entries(head.data)) A[k] = new globalThis[d.type](buf, 4 + n + d.offset, d.length);
+const { head, a: A } = await load("/page/dog.json");
 const g = new T.BufferGeometry(); g.setAttribute("position", new T.BufferAttribute(A.position, 3)); g.setAttribute("normal", new T.BufferAttribute(A.normal, 4, true)); g.setIndex(new T.BufferAttribute(A.index, 1));
 const mode = q.get("mode") ?? "clay", col = new Float32Array(A.position.length);
 const kinds = [[.78,.6,.45],[.12,.1,.1],[.7,.5,.36],[.85,.42,.42],[.95,.93,.88],[.15,.12,.1],[.75,.2,.16]];

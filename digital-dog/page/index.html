@@ -6,7 +6,7 @@
 <meta name="claude:search" content="A 3D puppy that lives in a sunny meadow. He runs up to greet you, wags, sits, lies down, gives his paw, fetches a ball, catches biscuits and rolls over when you stroke his fur. You can name him and choose his coat. A virtual pet, like a desktop or pocket pet, drawn in real time with soft golden light and thousands of hairs.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="preload" href="./dog.bin" as="fetch" crossorigin>
+<link rel="preload" href="./dog.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="./style.css">
 <script type="importmap">{ "imports": { "three": "./vendor/three.js" } }</script>
 </head>
@@ -30,6 +30,7 @@
       <fieldset><legend>Coat: <span id="worn">Golden</span></legend><div id="coats"></div></fieldset>
     </form>
   </header>
+  <claude-share></claude-share>
 
   <footer>
     <p id="hint">Stroke him. Flick the ball to throw it.</p>

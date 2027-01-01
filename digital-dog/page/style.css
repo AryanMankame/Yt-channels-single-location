@@ -39,6 +39,8 @@ fieldset { border: 0; margin: 4px 0 0; padding: 0; }
 #coats input { appearance: none; margin: 0; width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(120deg, var(--coat) 54%, var(--coat2) 55%); border: 3px solid var(--cream); box-shadow: 0 0 0 2px #dcc89c; cursor: pointer; }
 #coats input:checked { box-shadow: 0 0 0 3px var(--red); }
 
+claude-share { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); --claude-color: var(--ink); --claude-background: var(--cream); --claude-radius: 22px; --claude-height: 44px; --claude-font-family: "Baloo 2", system-ui, sans-serif; }
+
 footer { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 calc(10px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left)); display: grid; justify-items: center; gap: 10px; pointer-events: none; }
 #hint { margin: 0; padding: 6px 14px 4px; border-radius: 16px; font-size: 15px; background: rgb(56 39 15 / .78); color: #fff7e4; text-align: center; transition: opacity .6s; max-width: 100%; }
 #hint.gone { opacity: 0; }
@@ -49,6 +51,6 @@ footer { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 calc(10px 
 #ask button:active { background: #e6cf98; }
 #ask .quiet { position: absolute; left: 4px; bottom: calc(100% + 8px); padding: 3px 18px 0; background: var(--cream); opacity: 0; pointer-events: none; }
 #ask .quiet:focus-visible { opacity: 1; pointer-events: auto; }
-body:not(.here) footer, body:not(.here) header { visibility: hidden; }
+body:not(.here) :is(footer, header, claude-share) { visibility: hidden; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

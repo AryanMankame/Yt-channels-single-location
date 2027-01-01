@@ -6,12 +6,14 @@ import { light, LIGHT, SKINNING } from "./light.js";
 export async function load(url, onPart) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
-  let buf;
+  let text = "";
   if (res.body && onPart) {
-    const r = res.body.getReader(), got = []; let n = 0;
-    for (;;) { const { done, value } = await r.read(); if (done) break; got.push(value); n += value.length; onPart(n); }
-    const all = new Uint8Array(n); let o = 0; for (const g of got) { all.set(g, o); o += g.length; } buf = all.buffer;
-  } else buf = await res.arrayBuffer();
+    const r = res.body.getReader(), read = new TextDecoder(); let n = 0;
+    for (;;) { const { done, value } = await r.read(); if (done) break; text += read.decode(value, { stream: true }); n += value.length; onPart(n); }
+  } else text = await res.text();
+  // Sent as text, because claude.ai serves no plain binary files to a page.
+  const raw = atob(JSON.parse(text).dog), bytes = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+  const buf = bytes.buffer;
   const n = new DataView(buf).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n)));
   const types = { Float32Array, Int8Array, Uint8Array, Uint16Array }, a = {};
   for (const [k, d] of Object.entries(head.data)) a[k] = new types[d.type](buf, 4 + n + d.offset, d.length);

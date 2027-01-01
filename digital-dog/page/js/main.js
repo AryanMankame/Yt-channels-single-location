@@ -12,7 +12,7 @@ import { meadow } from "./world.js";
 
 const $ = (id) => document.getElementById(id), V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
 const calm = matchMedia("(prefers-reduced-motion: reduce)"), canvas = $("meadow");
-const DOG_BYTES = 689692;
+const DOG_BYTES = 919602;
 
 // How much to draw, best first. Slow devices move down the list by themselves.
 const LEVELS = [{ px: 2, hair: 1, grass: 1 }, { px: 2, hair: 0.72, grass: 0.8 }, { px: 1.6, hair: 0.52, grass: 0.62 }, { px: 1.3, hair: 0.38, grass: 0.45 }, { px: 1, hair: 0.27, grass: 0.32 }];
@@ -39,7 +39,7 @@ async function start(kept) {
   try { renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); } catch { word.textContent = "This browser can't show 3D, so he can't come out here. Try another browser, or turn on hardware acceleration."; bar.hidden = true; return; }
   renderer.outputColorSpace = T.LinearSRGBColorSpace; renderer.autoClear = false; renderer.info.autoReset = true;
   const fonts = document.fonts?.load('700 40px "Baloo 2"').catch(() => {});
-  const data = await load("./dog.bin", (n) => { bar.firstElementChild.style.width = `${Math.min(70, (n / DOG_BYTES) * 70)}%`; });
+  const data = await load("./dog.json", (n) => { bar.firstElementChild.style.width = `${Math.min(70, (n / DOG_BYTES) * 70)}%`; });
   word.textContent = "Here he comes…"; await new Promise((r) => setTimeout(r, 30));
 
   const scene = new T.Scene(), dark = new T.Scene(), camera = new T.PerspectiveCamera(28, 1, 0.05, 90), view = new View(camera);

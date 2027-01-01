@@ -363,5 +363,5 @@ let text = JSON.stringify(head); while ((Buffer.byteLength(text) + 4) % 4) text 
 const size = Buffer.alloc(4); size.writeUInt32LE(Buffer.byteLength(text));
 mkdirSync(new URL("../page/", import.meta.url), { recursive: true });
 const file = Buffer.concat([size, Buffer.from(text), ...chunks]);
-writeFileSync(new URL("../page/dog.bin", import.meta.url), file);
-say(`dog.bin ${(file.length / 1024).toFixed(0)} KB, ${count} points, ${tris} triangles, ${BONES.length} bones`);
+writeFileSync(new URL("../page/dog.json", import.meta.url), JSON.stringify({ dog: Buffer.from(file).toString("base64") }));
+say(`dog.json, before packing ${(file.length / 1024).toFixed(0)} KB, ${count} points, ${tris} triangles, ${BONES.length} bones`);

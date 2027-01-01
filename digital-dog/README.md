@@ -28,7 +28,7 @@ The page itself (`page/`) is plain files and needs no build step.
 | `page/js/world.js`, `light.js` | Grass, flowers, sky and sunlight |
 | `page/js/touch.js` | Fingers and mouse: stroking, throwing, calling him, walking round him |
 | `page/js/keep.js` | Remembers his name and coat, in the browser and in your own claude.ai data |
-| `tools/shape.mjs`, `sculpt.mjs` | His body as shapes, turned into `page/dog.bin` (run `node tools/sculpt.mjs`, about 20 seconds) |
+| `tools/shape.mjs`, `sculpt.mjs` | His body as shapes, turned into `page/dog.json` (run `node tools/sculpt.mjs`, about 20 seconds) |
 | `tools/vendor.mjs` | Rebuilds `page/vendor/three.js` with only the parts used, and copies the fonts |
 | `tools/play.mjs` | Opens the page, plays with him by script and takes pictures, for checking changes |
 
