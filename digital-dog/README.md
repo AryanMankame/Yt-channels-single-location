@@ -1,5 +1,8 @@
 # Digital dog
 
+**He has moved.** Since 2 January 2027 he lives in his own repository, `digital-dog`, on the same GitHub account, and goes
+online through Vercel from there. Change him there. This is the older copy, kept as it was.
+
 A puppy in a sunny meadow, drawn live in 3D in the browser. Stroke him and he leans in, shuts his eyes and
 rolls over. Flick the ball and he fetches it. Ask him to sit, lie down or give his paw, or give him a biscuit.
 He has a name on his tag and five coats to choose from. There is nothing to win, and he is always glad to see you.
