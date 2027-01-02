@@ -2,7 +2,9 @@
 
 The living summary of where Learn Things Fast stands: what's made, what's posted, what's next. **Update it at the end of every session** (and whenever something is made, posted or decided), then commit and push. Details live in the files linked here.
 
-_Last updated: 2026-12-31_
+_Last updated: 2027-01-02_
+
+**Film 3 redo (2027-01-02):** one film now: how the missile works, then his own simulation and its verdict. New script `production/videos/missile-escape/SCRIPT-v2.md` (about 7.5 min) awaits his approval; he generates the audio himself (Sadaltager, all blocks in one sitting). He will send a chase clip and the simulation clips. His 7 editor notes: real clip as hook, voice changed at 0:34, text over the pilot at 4:09, missile looks like a bullet at 5:07 and 5:56, poor ending.
 
 **Metrics check (Studio, 2026-12-31 ~23:35 IST):** light film: 22 views, 42 impressions, 9.5% CTR, 1:37 average (21%), 4 likes, 3 shares, 0 subs; about half leave in the first 15 s. Atoms film: 30 views, 51 impressions, 5.9% CTR, 1:03 (14%), 5 likes, 1 share; falls to ~30% by 1 min. Rename test inconclusive (too few impressions). Latest four Shorts: 1.1K-1.5K views each. Channel: 29 subs. Advice for film 3 BEFORE posting (not yet agreed): its first ~8 s are a slow blueprint while the voice says a missile was fired; open on the chase instead.
 
